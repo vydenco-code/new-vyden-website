@@ -1,9 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
-import { ArrowRight, MoveRight, Phone } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Phone } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from '../router';
+
+gsap.registerPlugin(ScrollTrigger);
 import { useInquiry } from '../inquiry';
 import { SITE } from '../data/site';
 import { getPublishedClients } from '../data/clients';
@@ -16,8 +18,11 @@ import { usePageMeta } from '../hooks/usePageMeta';
 export default function WorkPage() {
   const clients = getPublishedClients();
   const sectionRef = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const [navState, setNavState] = useState({ canPrev: false, canNext: true });
   const openInquiry = useInquiry();
   usePageMeta('Our Work', 'Case studies from Vyden Co. — social media growth, influencer campaigns, brand identity and marketing that drives real footfall.');
 
@@ -28,13 +33,20 @@ export default function WorkPage() {
   const psx = useSpring(pmx, { stiffness: 260, damping: 28 });
   const psy = useSpring(pmy, { stiffness: 260, damping: 28 });
 
-  // Desktop: pin the section and glide the track sideways. Mobile: native swipe.
-  // Layout effect on purpose: unpin cleanup must restore the DOM BEFORE React
-  // removes nodes on unmount (passive cleanup runs too late → removeChild crash).
+  // Always start at the top / first case study (RG Cellulars) when opening /work.
   useLayoutEffect(() => {
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (t: unknown, o?: Record<string, unknown>) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    window.scrollTo(0, 0);
+    if (railRef.current) railRef.current.scrollLeft = 0;
+
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return;
+    gsap.set(track, { x: 0 });
+    if (progressRef.current) gsap.set(progressRef.current, { scaleX: 0 });
+    setNavState({ canPrev: false, canNext: true });
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const mm = gsap.matchMedia();
@@ -56,22 +68,54 @@ export default function WorkPage() {
               if (progressRef.current) {
                 gsap.set(progressRef.current, { scaleX: self.progress });
               }
+              setNavState((prev) => {
+                const canPrev = self.progress > 0.01;
+                const canNext = self.progress < 0.99;
+                return prev.canPrev === canPrev && prev.canNext === canNext ? prev : { canPrev, canNext };
+              });
             },
           },
         });
-
+        stRef.current = tween.scrollTrigger ?? null;
       }, section);
-      return () => ctx.revert();
+      return () => {
+        stRef.current = null;
+        ctx.revert();
+      };
     });
 
-    return () => mm.revert();
-  }, []);
+    return () => {
+      stRef.current = null;
+      mm.revert();
+    };
+  }, [clients.length]);
+
+  const stepRail = useCallback((dir: -1 | 1) => {
+    const st = stRef.current;
+    if (window.innerWidth >= 1024 && st) {
+      const total = Math.max(1, st.end - st.start);
+      const step = total / Math.max(1, clients.length);
+      const currentY = window.scrollY;
+      // If user hasn't scrolled into the pinned section yet and clicks Next, jump to card 2.
+      const base = currentY < st.start ? st.start : currentY;
+      const targetY = Math.min(st.end, Math.max(st.start, base + dir * step));
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (t: unknown, o?: Record<string, unknown>) => void } }).__lenis;
+      if (lenis) lenis.scrollTo(targetY, { duration: 0.7 });
+      else window.scrollTo({ top: targetY, behavior: 'smooth' });
+      return;
+    }
+
+    const rail = railRef.current;
+    if (rail) {
+      rail.scrollBy({ left: dir * Math.min(rail.clientWidth * 0.85, 444), behavior: 'smooth' });
+    }
+  }, [clients.length]);
 
   return (
     <>
       <PageHeader
         label="Our Work"
-        title={<>Brands We've Built<br /><em className="italic text-gold not-italic">And Grown.</em></>}
+        title={<>Brands We've Built<br /><em className="italic text-gold">And Grown.</em></>}
         description="We partner with brands across industries to drive measurable growth, strengthen brand identity, and build high-impact marketing campaigns. Here's a closer look at that work."
       />
 
@@ -83,17 +127,48 @@ export default function WorkPage() {
         }}
         className="bg-navy-mid py-24 overflow-hidden lg:min-h-screen lg:flex lg:flex-col lg:justify-center"
       >
-        <div className="px-[5%] mb-10 flex items-end justify-between gap-6">
+        <div className="px-[5%] mb-10 flex items-center justify-between gap-4">
           <p className="text-sm sm:text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">
             Selected Work <span className="text-white/30 normal-case tracking-normal font-light">— {clients.length} case studies</span>
           </p>
-          <p className="hidden lg:flex items-center gap-2 text-sm sm:text-[0.7rem] text-white/40 uppercase tracking-[0.2em]">
-            Scroll to explore <MoveRight size={15} className="text-gold" />
-          </p>
-          <p className="lg:hidden text-sm sm:text-[0.7rem] text-white/40 uppercase tracking-[0.2em]">Swipe →</p>
+          <div className="flex items-center gap-3">
+            <span className="hidden lg:inline text-[0.68rem] text-white/40 uppercase tracking-[0.2em] mr-1">
+              Scroll or use arrows
+            </span>
+            <button
+              type="button"
+              onClick={() => stepRail(-1)}
+              disabled={!navState.canPrev}
+              aria-label="Previous case study"
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/5 text-white flex items-center justify-center hover:border-gold hover:text-gold hover:bg-gold/10 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-white/15 disabled:hover:text-white disabled:hover:bg-white/5"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => stepRail(1)}
+              disabled={!navState.canNext}
+              aria-label="Next case study"
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/5 text-white flex items-center justify-center hover:border-gold hover:text-gold hover:bg-gold/10 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-white/15 disabled:hover:text-white disabled:hover:bg-white/5"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
 
-        <div className="overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          ref={railRef}
+          onScroll={(e) => {
+            if (window.innerWidth >= 1024) return;
+            const el = e.currentTarget;
+            const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+            setNavState({
+              canPrev: el.scrollLeft > 8,
+              canNext: el.scrollLeft < maxScroll - 8,
+            });
+          }}
+          className="overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           <div ref={trackRef} className="flex gap-6 w-max px-[5%] will-change-transform">
             {clients.map((project, index) => (
               <WorkCard key={project.slug} project={project} index={index} onPreview={setPreview} />
@@ -104,7 +179,7 @@ export default function WorkPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="w-[82vw] sm:w-[400px] lg:w-[420px] shrink-0 snap-center"
+              className="w-[min(84vw,420px)] shrink-0 snap-center"
             >
               <div className="h-full min-h-[420px] bg-gold rounded-sm p-9 flex flex-col justify-center relative overflow-hidden">
                 <div
@@ -161,14 +236,14 @@ export default function WorkPage() {
                   animate={{ opacity: 1, scale: 1, rotate: 2 }}
                   exit={{ opacity: 0, scale: 0.85 }}
                   transition={{ duration: 0.22 }}
-                  className="w-64 bg-white rounded-sm p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
+                  className={`w-64 rounded-sm p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] ${preview.logoBg === 'dark' ? 'bg-black border border-gold/30' : 'bg-white'}`}
                 >
                   {preview.logoUrl ? (
                     <img src={preview.logoUrl} alt="" aria-hidden="true" className="h-16 w-auto object-contain mb-3" loading="lazy" decoding="async" />
                   ) : (
                     <p className="font-serif text-xl font-bold text-navy-deep/30 uppercase mb-3">{preview.logo}</p>
                   )}
-                  <p className="font-serif text-lg text-navy-deep leading-snug">{preview.title}</p>
+                  <p className={`font-serif text-lg leading-snug ${preview.logoBg === 'dark' ? 'text-white' : 'text-navy-deep'}`}>{preview.title}</p>
                   <p className="text-[0.62rem] text-gold font-semibold uppercase tracking-[0.2em] mt-1">{preview.tag}</p>
                 </motion.div>
               )}
@@ -191,18 +266,20 @@ function WorkCard({ project, index, onPreview }: { project: Client; index: numbe
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: Math.min(index, 2) * 0.1 }}
-      className="work-card group relative w-[82vw] sm:w-[400px] lg:w-[420px] shrink-0 snap-center"
+      className="work-card group relative w-[min(84vw,420px)] shrink-0 snap-center"
     >
       <Spotlight x={pos.x} y={pos.y} />
       <Link to={`/work/${project.slug}`} data-cursor="VIEW" className="relative z-10 block h-full bg-white/5 rounded-sm overflow-hidden transition-all hover:bg-white/10 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,0.3)]">
-        <div className="h-48 group-hover:h-60 transition-all duration-500 bg-white relative flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+        <div className={`h-48 group-hover:h-56 p-6 transition-all duration-500 relative flex items-center justify-center overflow-hidden ${project.logoBg === 'dark' ? 'bg-black' : 'bg-white'}`}>
+          {project.logoBg !== 'dark' && (
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+          )}
 
           {project.logoUrl ? (
             <img
               src={project.logoUrl}
               alt={`${project.title} Client Logo`}
-              className="h-24 w-auto object-contain relative z-10 transition-transform duration-500 group-hover:scale-125"
+              className={`max-h-24 w-auto max-w-full object-contain relative z-10 transition-transform duration-500 group-hover:scale-110 ${project.logoBg === 'dark' ? '' : 'mix-blend-multiply'}`}
               loading="lazy"
               decoding="async"
               width="200"

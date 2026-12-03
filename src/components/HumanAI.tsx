@@ -22,7 +22,7 @@ export default function HumanAI() {
             <div className="w-6 h-[1px] bg-gold"></div>
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-white leading-tight tracking-tight">
-            Instinct, Meet <em className="italic text-gold not-italic">Intelligence.</em>
+            Instinct, Meet <em className="italic text-gold">Intelligence.</em>
           </h2>
         </motion.div>
 

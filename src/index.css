@@ -18,9 +18,11 @@
   html {
     /* Native smooth scroll OFF — Lenis owns scrolling (they fight otherwise). */
     scroll-behavior: auto;
+    overflow-x: clip;
   }
   body {
-    @apply font-sans bg-off-white text-slate-800 antialiased overflow-x-hidden;
+    @apply font-sans bg-off-white text-slate-800 antialiased;
+    overflow-x: clip;
     padding-bottom: 72px;
   }
   @media (min-width: 1024px) {
@@ -96,17 +98,3 @@
   }
 }
 
-/* Specific responsiveness for Hero heading between 1126px and 1330px */
-@media (min-width: 1126px) and (max-width: 1330px) {
-  .hero-heading {
-    font-size: 4.5rem !important;
-    line-height: 1.08 !important;
-    letter-spacing: -0.02em !important;
-  }
-  
-  /* Ensure no overlap by giving more space to text column */
-  #home .grid {
-    grid-template-columns: 1.2fr 0.8fr !important;
-    gap: 4rem !important;
-  }
-}

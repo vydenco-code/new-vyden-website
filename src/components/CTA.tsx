@@ -36,18 +36,18 @@ export default function CTA() {
           You've seen what we do.
         </p>
         <h2 className="font-serif text-2xl md:text-4xl font-normal text-navy-deep leading-tight tracking-tight mb-8">
-          What can we <em className="italic not-italic">build together?</em>
+          What can we <em className="italic">build together?</em>
         </h2>
 
         <motion.p
           style={reduce ? undefined : { scale: growScale }}
-          className="font-serif font-bold text-navy-deep leading-[0.95] tracking-tight text-[19vw] md:text-[11rem] mb-2 origin-center"
+          className="font-serif font-bold text-navy-deep leading-[0.95] tracking-tight text-[clamp(3.25rem,14vw,9.5rem)] mb-2 origin-center"
         >
           LET'S GROW.
         </motion.p>
         <motion.p
           style={reduce ? undefined : { opacity: vOpacity }}
-          className="font-serif text-gold text-5xl md:text-6xl font-bold leading-none mb-10"
+          className="font-serif text-navy-deep/20 text-5xl md:text-6xl font-bold leading-none mb-8"
           aria-hidden="true"
         >
           V

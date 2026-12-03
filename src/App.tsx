@@ -68,7 +68,14 @@ export default function App() {
   });
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    try {
+      const isHome = (window.location.pathname.replace(/\/+$/, '') || '/') === '/';
+      return isHome && sessionStorage.getItem('vyden-preloaded') !== '1';
+    } catch {
+      return false;
+    }
+  });
 
   const openLegalModal = (type: string) => {
     setLegalModal({ isOpen: true, type });
@@ -108,7 +115,21 @@ export default function App() {
     };
     document.addEventListener('click', onClick);
 
+    let resizeTimer: number | undefined;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        lenis.resize();
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('orientationchange', onResize, { passive: true });
+
     return () => {
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
       document.removeEventListener('click', onClick);
       lenis.destroy();
       delete (window as unknown as { __lenis?: Lenis }).__lenis;

@@ -61,7 +61,7 @@ export default function Stats() {
           <span className="text-sm sm:text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">Proof / Growth</span>
         </div>
         <h2 className="font-serif text-3xl md:text-5xl font-normal text-navy-deep leading-tight tracking-tight mb-4">
-          Proof, Not <em className="italic text-navy-mid not-italic">Promises.</em>
+          Proof, Not <em className="italic text-navy-mid">Promises.</em>
         </h2>
         <div className="flex items-center gap-4 mb-14">
           <span className="font-serif text-gold text-2xl font-bold leading-none" aria-hidden="true">V</span>

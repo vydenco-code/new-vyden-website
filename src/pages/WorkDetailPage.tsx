@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Phone } from 'lucide-react';
 import { Link } from '../router';
 import { useInquiry } from '../inquiry';
 import { getClientBySlug, getPublishedClients } from '../data/clients';
@@ -46,21 +46,46 @@ export default function WorkDetailPage({ slug }: { slug: string }) {
               </p>
               <h1 className="font-serif text-4xl md:text-6xl font-light text-white leading-tight tracking-tight mb-5">{project.title}</h1>
               <p className="text-lg text-white/65 leading-relaxed max-w-xl font-light">{project.description}</p>
+
+              {project.services && project.services.length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-7">
+                  {project.services.map((service) => (
+                    <span
+                      key={service}
+                      className="text-[0.68rem] text-white/70 bg-white/5 border border-white/10 rounded-sm px-3 py-1.5 tracking-wide"
+                    >
+                      {service}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {project.website && (
+                <a
+                  href={project.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 mt-7 text-[0.75rem] font-medium text-gold uppercase tracking-[0.15em] border-b border-gold/50 pb-1 hover:text-gold-light hover:border-gold-light transition-colors"
+                >
+                  Visit Brand <ExternalLink size={14} />
+                </a>
+              )}
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="hidden lg:block"
             >
-              <div className="group relative bg-white h-64 flex items-center justify-center overflow-hidden rounded-sm shadow-2xl">
-                <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+              <div className={`group relative h-44 lg:h-64 p-6 flex items-center justify-center overflow-hidden rounded-sm shadow-2xl ${project.logoBg === 'dark' ? 'bg-black border border-gold/25' : 'bg-white'}`}>
+                {project.logoBg !== 'dark' && (
+                  <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+                )}
                 {project.logoUrl ? (
                   <img
                     src={project.logoUrl}
                     alt={`${project.title} Client Logo`}
-                    className="h-32 w-auto object-contain relative z-10 transition-transform duration-500 group-hover:scale-110"
+                    className={`max-h-24 lg:max-h-32 w-auto max-w-full object-contain relative z-10 transition-transform duration-500 group-hover:scale-110 ${project.logoBg === 'dark' ? '' : 'mix-blend-multiply'}`}
                     decoding="async"
                     width="256"
                     height="128"
@@ -75,13 +100,27 @@ export default function WorkDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* Optional Key Metrics */}
+      {project.metrics && project.metrics.length > 0 && (
+        <section className="bg-white py-12 px-[5%] border-b border-slate-100">
+          <div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-6">
+            {project.metrics.map((metric) => (
+              <div key={metric.label} className="border-l-[3px] border-gold pl-5">
+                <p className="font-serif text-3xl md:text-4xl font-medium text-navy-deep leading-none mb-1.5">{metric.value}</p>
+                <p className="text-[0.7rem] font-semibold text-slate-400 uppercase tracking-[0.18em]">{metric.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Results */}
       <section className="bg-off-white py-24 px-[5%]">
         <div className="max-w-4xl mx-auto">
           <div className="mb-10">
             <SectionHeader
               label="What We Delivered"
-              title={<>The Work, In <em className="italic text-navy-mid not-italic">Detail</em></>}
+              title={<>The Work, In <em className="italic text-navy-mid">Detail</em></>}
             />
           </div>
 
@@ -146,7 +185,7 @@ export default function WorkDetailPage({ slug }: { slug: string }) {
       {/* CTA */}
       <section className="bg-navy-deep py-20 px-[5%] text-center">
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-white leading-tight tracking-tight mb-4">
-          Want Results Like These<br /><em className="italic text-gold not-italic">For Your Brand?</em>
+          Want Results Like These<br /><em className="italic text-gold">For Your Brand?</em>
         </h2>
         <p className="text-base text-white/50 leading-relaxed max-w-xl mx-auto mb-9 font-light">
           Tell us where your business is today and where you want it to go. We'll show you how we'd get you there.

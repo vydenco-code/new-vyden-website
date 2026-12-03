@@ -50,7 +50,7 @@ Marketing website for **Vyden Co.**, a premium digital marketing agency. Built w
 
 ```
 ├── api/
-│   └── send-email.ts      # Serverless email handler (Vercel-style deploys)
+│   └── inquiry.ts         # Serverless email handler (Vercel-style deploys)
 ├── public/
 │   ├── clients/           # Client logo folders (drop new logos here)
 │   └── ...                # Static assets (logos, manifest, robots.txt, sitemap.xml)
@@ -93,5 +93,5 @@ npm run build
 NODE_ENV=production npm run dev   # or run server.ts with your process manager
 ```
 
-The Express server serves `dist/` (with SPA fallback for all routes) and handles inquiry submissions at `POST /api/inquiry`. For serverless platforms (e.g., Vercel), `api/send-email.ts` provides the equivalent endpoint.
+The Express server serves `dist/` (with SPA fallback for all routes) and handles inquiry submissions at `POST /api/inquiry`. For serverless platforms (e.g., Vercel), `api/inquiry.ts` provides the equivalent endpoint.
 

@@ -52,7 +52,7 @@ export default function Story({ staticMode = false }: { staticMode?: boolean }) 
               <span className="text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">About Us</span>
             </div>
             <h2 className="font-serif text-3xl md:text-5xl font-normal text-navy-deep leading-tight tracking-tight mb-8">
-              Driven by Passion.<br /><em className="italic text-navy-mid not-italic">Defined by Results.</em>
+              Driven by Passion.<br /><em className="italic text-navy-mid">Defined by Results.</em>
             </h2>
             <div className="space-y-5 text-[0.98rem] text-slate-600 leading-relaxed font-light">
               {paragraphs.map((text, i) => (

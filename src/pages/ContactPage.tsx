@@ -14,7 +14,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         label="Contact Us"
-        title={<>Let's Talk About<br /><em className="italic text-gold not-italic">Your Growth.</em></>}
+        title={<>Let's Talk About<br /><em className="italic text-gold">Your Growth.</em></>}
         description="Call, message or fill out the form — whichever suits you. We usually respond within 24–48 hours."
       />
 
@@ -104,8 +104,8 @@ export default function ContactPage() {
       <section className="bg-off-white px-[5%] pb-16">
         <div className="max-w-6xl mx-auto overflow-hidden rounded-sm border border-slate-200 shadow-sm">
           <iframe
-            title="Vyden Co. Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235013.78533098656!2d88.26495985!3d22.5726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02f9a4f4f1f1a1%3A0x1234567890abcdef!2sKolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1700000000000"
+            title="Vyden Co. Location — Kolkata, West Bengal"
+            src="https://www.google.com/maps?q=Kolkata%2C+West+Bengal%2C+India&z=12&output=embed"
             width="100%"
             height="350"
             style={{ border: 0 }}

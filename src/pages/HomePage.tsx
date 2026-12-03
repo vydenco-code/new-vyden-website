@@ -1,7 +1,5 @@
 import Hero from '../components/Hero';
-import Stats from '../components/Stats';
 import Story from '../components/Story';
-import BrandDNA from '../components/BrandDNA';
 import ServiceOrbit from '../components/ServiceOrbit';
 import SoftwareTeaser from '../components/SoftwareTeaser';
 import GrowthEngine from '../components/GrowthEngine';
@@ -19,9 +17,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Stats />
       <Story staticMode />
-      <BrandDNA />
       <ServiceOrbit />
       <SoftwareTeaser />
       <GrowthEngine />

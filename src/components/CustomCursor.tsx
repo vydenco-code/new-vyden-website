@@ -4,11 +4,13 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react
 // Desktop cursor: dot + trailing ring + contextual label pill.
 // Labels come from `data-cursor="VIEW | EXPLORE | START"` on interactive elements.
 export default function CustomCursor() {
+  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [label, setLabel] = useState<string | null>(null);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
 
   const ringX = useSpring(mouseX, { damping: 25, stiffness: 250, mass: 0.5 });
   const ringY = useSpring(mouseY, { damping: 25, stiffness: 250, mass: 0.5 });
@@ -20,13 +22,31 @@ export default function CustomCursor() {
   const pillY = useSpring(mouseY, { damping: 20, stiffness: 180, mass: 0.6 });
 
   useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const sync = () => setEnabled(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+
     const mouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX - 16);
       mouseY.set(e.clientY - 16);
+      setVisible(true);
     };
 
     const mouseOver = (e: MouseEvent) => {
       const el = e.target as HTMLElement;
+      const inField = !!el.closest?.('input, textarea, select');
+      if (inField) {
+        setVisible(false);
+        setLabel(null);
+        setIsHovering(false);
+        return;
+      }
       const tagged = el.closest?.('[data-cursor]') as HTMLElement | null;
       setLabel(tagged?.dataset.cursor ?? null);
       setIsHovering(
@@ -39,17 +59,26 @@ export default function CustomCursor() {
       );
     };
 
+    const mouseLeave = () => {
+      setVisible(false);
+      setLabel(null);
+    };
+
     window.addEventListener('mousemove', mouseMove, { passive: true });
     window.addEventListener('mouseover', mouseOver, { passive: true });
+    document.addEventListener('mouseleave', mouseLeave);
 
     return () => {
       window.removeEventListener('mousemove', mouseMove);
       window.removeEventListener('mouseover', mouseOver);
+      document.removeEventListener('mouseleave', mouseLeave);
     };
-  }, [mouseX, mouseY]);
+  }, [enabled, mouseX, mouseY]);
+
+  if (!enabled) return null;
 
   return (
-    <div aria-hidden="true">
+    <div aria-hidden="true" className={`transition-opacity duration-200 ${visible ? 'opacity-100' : 'opacity-0'}`}>
       <motion.div
         className="fixed top-0 left-0 w-8 h-8 border-2 border-gold rounded-full pointer-events-none z-[9999] hidden lg:block"
         style={{

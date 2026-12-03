@@ -21,7 +21,8 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
     }
 
     let raf = 0;
-    const duration = 2800;
+    let finishTimer: ReturnType<typeof setTimeout> | undefined;
+    const duration = 950;
     const t0 = performance.now();
     const step = (t: number) => {
       const p = Math.min(1, (t - t0) / duration);
@@ -30,18 +31,24 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       if (p < 1) {
         raf = requestAnimationFrame(step);
       } else {
-        setTimeout(() => doneRef.current(), 400);
+        finishTimer = setTimeout(() => {
+          try {
+            sessionStorage.setItem('vyden-preloaded', '1');
+          } catch {}
+          doneRef.current();
+        }, 180);
       }
     };
     raf = requestAnimationFrame(step);
 
     return () => {
       cancelAnimationFrame(raf);
+      if (finishTimer) clearTimeout(finishTimer);
       document.body.style.overflow = '';
     };
   }, [reduce]);
 
-  const lineDelay = (i: number) => (reduce ? 0 : 0.1 + i * 0.12);
+  const lineDelay = (i: number) => (reduce ? 0 : 0.05 + i * 0.06);
 
   return (
     <motion.div
@@ -128,10 +135,10 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
         className="relative z-10 text-center"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ delay: 0.25, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <p className="font-serif text-white tracking-[0.45em] text-xl pl-2">VYDEN</p>
-        <p className="text-[0.72rem] text-white/50 uppercase tracking-[0.32em] mt-2 pl-1">Digital Growth System</p>
+        <p className="text-[0.72rem] text-white/50 uppercase tracking-[0.32em] mt-2 pl-1">Marketing & Software Solutions</p>
       </motion.div>
 
       {/* Counter + progress */}
@@ -139,7 +146,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
         className="relative z-10 text-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.5 }}
+        transition={{ delay: 0.3, duration: 0.35 }}
       >
         <p className="font-mono text-white/70 text-sm tracking-[0.25em] tabular-nums">
           {String(count).padStart(3, '0')}%

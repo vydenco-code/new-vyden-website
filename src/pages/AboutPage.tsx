@@ -1,5 +1,6 @@
 import Story from '../components/Story';
 import AboutProcess from '../components/AboutProcess';
+import HumanAI from '../components/HumanAI';
 import Vision from '../components/Vision';
 import TeamValues from '../components/TeamValues';
 import CTA from '../components/CTA';
@@ -13,10 +14,11 @@ export default function AboutPage() {
     <>
       <PageHeader
         label="About Vyden Co."
-        title={<>The People Behind<br /><em className="italic text-gold not-italic">The Results.</em></>}
+        title={<>The People Behind<br /><em className="italic text-gold">The Results.</em></>}
       />
       <Story staticMode />
       <AboutProcess />
+      <HumanAI />
       <Vision />
       <TeamValues />
       <CTA />

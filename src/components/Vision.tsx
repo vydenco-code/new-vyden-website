@@ -36,7 +36,7 @@ export default function Vision() {
               <span className="text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">Our Vision</span>
             </div>
             <h2 className="font-serif text-3xl md:text-5xl font-normal text-navy-deep leading-tight tracking-tight mb-6">
-              Global Ambition.<br /><em className="italic text-navy-mid not-italic">Limitless Horizon.</em>
+              Global Ambition.<br /><em className="italic text-navy-mid">Limitless Horizon.</em>
             </h2>
             <div className="space-y-5 text-[0.98rem] text-slate-600 leading-relaxed font-light">
               <p>

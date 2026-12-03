@@ -35,7 +35,7 @@ export default function Navbar() {
       if (e.key === 'Escape') setIsOpen(false);
     };
     const onResize = () => {
-      if (window.innerWidth >= 768) setIsOpen(false);
+      if (window.innerWidth >= 1024) setIsOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', onResize);
@@ -52,11 +52,11 @@ export default function Navbar() {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 px-[5%] transition-all duration-400 flex items-center justify-between ${scrolled ? 'h-16 bg-white shadow-sm' : 'h-20 bg-white/80 backdrop-blur-md'}`}>
-      <Link to="/" className="flex items-center gap-3" ariaLabel="Vyden Co. Home">
+      <Link to="/" className="flex items-center gap-3 shrink-0" ariaLabel="Vyden Co. Home">
         <img 
           src="/vyden-logo.svg" 
           alt="Vyden Co. Logo" 
-          className="h-12 w-auto"
+          className="h-10 lg:h-12 w-auto"
           width="150"
           height="48"
           decoding="async"
@@ -64,12 +64,12 @@ export default function Navbar() {
       </Link>
 
       {/* Desktop Links */}
-      <ul className="hidden md:flex items-center gap-7 lg:gap-9">
+      <ul className="hidden lg:flex items-center gap-6 xl:gap-9">
         {navLinks.map((link) => (
           <li key={link.name}>
             <Link 
               to={link.href} 
-              className={`text-[0.8rem] font-normal uppercase tracking-[0.12em] relative group transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-4 ${isActive(link.href) ? 'text-gold' : 'text-navy'}`}
+              className={`text-[0.8rem] font-normal uppercase tracking-[0.12em] whitespace-nowrap relative group transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-4 ${isActive(link.href) ? 'text-gold' : 'text-navy'}`}
             >
               {link.name}
               <span className={`absolute -bottom-1 left-0 h-[1px] bg-gold transition-all duration-300 ${isActive(link.href) ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
@@ -80,16 +80,16 @@ export default function Navbar() {
           <button 
             onClick={() => openInquiry()}
             aria-label="Inquiry Form"
-            className="bg-gold text-navy-deep px-6 py-2.5 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(201,169,110,0.3)] transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="bg-gold text-navy-deep px-5 xl:px-6 py-2.5 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] whitespace-nowrap hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(201,169,110,0.3)] transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           >
             Get in Touch
           </button>
         </li>
       </ul>
 
-      {/* Mobile Toggle */}
+      {/* Mobile / Tablet Toggle */}
       <button 
-        className="md:hidden p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-navy"
+        className="lg:hidden p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-navy"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle menu"
       >
@@ -105,7 +105,7 @@ export default function Navbar() {
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[60] bg-navy-deep flex flex-col px-[8%] pt-24 pb-10 md:hidden"
+            className="fixed inset-0 z-[60] bg-navy-deep flex flex-col px-[8%] pt-24 pb-10 lg:hidden"
           >
             <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(rgba(201,169,110,1)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,1)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
             <button

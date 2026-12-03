@@ -13,7 +13,7 @@ export default function FAQAccordion({ faqs, title, className }: FAQAccordionPro
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className={`py-20 px-[5%] ${className ?? ''}`}>
+    <section className={`bg-off-white py-20 px-[5%] ${className ?? ''}`}>
       {title && (
         <div className="text-center mb-12">
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-navy-deep leading-tight tracking-tight mb-4">
@@ -25,7 +25,7 @@ export default function FAQAccordion({ faqs, title, className }: FAQAccordionPro
         {faqs.map((faq, index) => (
           <div
             key={index}
-            className="border border-white/10 bg-white rounded-sm overflow-hidden transition-all hover:border-gold/30"
+            className="border border-slate-200 bg-white rounded-sm overflow-hidden shadow-xs transition-all hover:border-gold/60"
           >
             <button
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
@@ -53,7 +53,7 @@ export default function FAQAccordion({ faqs, title, className }: FAQAccordionPro
                   className="overflow-hidden"
                 >
                   <div className="px-5 md:px-6 pb-5 md:pb-6 pt-0">
-                    <p className="text-[0.85rem] text-navy-deep/60 leading-relaxed font-light border-t border-white/10 pt-4">
+                    <p className="text-[0.85rem] text-navy-deep/65 leading-relaxed font-light border-t border-slate-100 pt-4">
                       {faq.answer}
                     </p>
                   </div>

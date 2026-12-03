@@ -6,14 +6,14 @@ import PageHeader from '../components/PageHeader';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function ServicesPage() {
-  usePageMeta('Our Services', 'Social media marketing, Google Business & Local SEO, branding, podcast production, WhatsApp automation, web development and more.');
+  usePageMeta('Our Services', 'Digital marketing, traditional outdoor advertising, WhatsApp automation, web development, e-commerce management, and custom internal software.');
 
   return (
     <>
       <PageHeader
         label="Our Services"
-        title={<>Everything Your Brand Needs.<br /><em className="italic text-gold not-italic">Nothing It Doesn't.</em></>}
-        description="Nine core services covering the full digital journey — plus custom internal software for businesses that need tools built around their own way of working."
+        title={<>Everything Your Brand Needs.<br /><em className="italic text-gold">Nothing It Doesn't.</em></>}
+        description="Thirteen core services across digital marketing, traditional advertising, and AI automation — plus custom internal software built around the way your team works."
       />
       <Services />
       <CTA />

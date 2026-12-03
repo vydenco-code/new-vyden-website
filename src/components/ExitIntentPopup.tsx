@@ -41,7 +41,7 @@ export default function ExitIntentPopup() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[110] flex items-center justify-center p-4"
+          className="fixed inset-0 z-[95] flex items-center justify-center p-4"
           onClick={close}
         >
           <div className="absolute inset-0 bg-navy-deep/90 backdrop-blur-md" />
@@ -69,8 +69,8 @@ export default function ExitIntentPopup() {
             </p>
             <button
               onClick={() => {
+                close();
                 openInquiry();
-                setTimeout(close, 300);
               }}
               className="inline-flex items-center gap-2.5 bg-navy-deep text-white px-7 py-3.5 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-navy-mid hover:-translate-y-0.5 transition-all cursor-pointer"
             >

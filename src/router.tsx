@@ -17,8 +17,14 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onPop = () => {
-      setPath(currentPath());
-      window.dispatchEvent(new CustomEvent("route-change", { detail: { path: currentPath() } }));
+      const next = currentPath();
+      setPath(next);
+      window.dispatchEvent(new CustomEvent("route-change", { detail: { path: next } }));
+      if (!window.location.hash) {
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: unknown, o?: Record<string, unknown>) => void } }).__lenis;
+        if (lenis) lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo(0, 0);
+      }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);

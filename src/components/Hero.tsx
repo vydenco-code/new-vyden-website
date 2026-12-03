@@ -3,24 +3,18 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Phone } from 'lucide-react';
 import { Link } from '../router';
 import { useInquiry } from '../inquiry';
+import { servicesData } from '../data/services';
 import HeroTicker from './HeroTicker';
 import Magnetic from '../motion/Magnetic';
 import VelocityType from '../motion/VelocityType';
 
 const services = [
-  "Social Media Marketing",
-  "Google Business & Local SEO",
-  "Branding & Public Relations",
-  "Podcast Production",
-  "WhatsApp Automation & AI",
-  "Web & App Development",
-  "Influencer Marketing",
-  "Graphic Design & Creative",
-  "Outdoor Advertising"
+  ...servicesData.map((s) => s.title),
+  'Custom Internal Software',
 ];
 
-// Duplicate services for infinite scroll effect
-const extendedServices = [...services, ...services, ...services];
+// Duplicate services for seamless infinite scroll effect
+const extendedServices = [...services, ...services];
 
 const lineReveal = (delay: number) => ({
   initial: { y: '110%' },
@@ -81,7 +75,7 @@ export default function Hero() {
           </motion.div>
 
           <VelocityType max={0.045}>
-          <h1 className="hero-heading font-serif text-[9vw] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[3.5rem] xl:text-[4.8rem] 2xl:text-[5.6rem] sm:whitespace-nowrap font-light text-white leading-[1.08] tracking-tight mb-6">
+          <h1 className="hero-heading font-serif text-[clamp(2.25rem,7.2vw,4.5rem)] lg:text-[clamp(3rem,4.5vw,5.4rem)] xl:whitespace-nowrap font-light text-white leading-[1.08] tracking-tight mb-6">
             <motion.span style={reduceMotion ? undefined : { y: line1Y }} className="block">
               <span className="block overflow-hidden pb-1">
                 <motion.span className="block" {...lineReveal(0.35)}>We Build Brands.</motion.span>
@@ -139,15 +133,15 @@ export default function Hero() {
         </motion.div>
 
         {/* Vertical Scrolling Carousel */}
-        <div className="hidden lg:block relative h-[500px] overflow-hidden">
+        <div className="hidden lg:block relative h-[min(500px,62vh)] overflow-hidden">
           <div className="absolute inset-0 pointer-events-none z-10 bg-gradient-to-b from-navy-deep via-transparent to-navy-deep"></div>
           <motion.div 
             className="flex flex-col gap-6 w-[115%] will-change-transform"
             animate={{
-              y: [0, -1000]
+              y: ['0%', '-50%']
             }}
             transition={{
-              duration: 30,
+              duration: 38,
               repeat: Infinity,
               ease: "linear"
             }}
@@ -155,7 +149,7 @@ export default function Hero() {
             {extendedServices.map((service, idx) => (
               <Link 
                 key={idx} 
-                to="/services"
+                to={service === 'Custom Internal Software' ? '/software' : '/services'}
                 className="bg-navy-mid/60 border border-white/10 backdrop-blur-sm p-6 rounded-sm hover:border-gold/60 hover:shadow-[0_8px_30px_rgba(201,169,110,0.15)] transition-all group cursor-pointer"
               >
                 <span className="text-gold/40 text-[0.6rem] uppercase tracking-widest mb-2 block group-hover:text-gold transition-colors">Vyden Co. Services</span>
@@ -168,7 +162,7 @@ export default function Hero() {
 
       {/* Scroll hint */}
       <motion.a
-        href="#stats"
+        href="#story"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.8 }}

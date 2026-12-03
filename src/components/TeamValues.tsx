@@ -42,7 +42,7 @@ export default function TeamValues() {
             <div className="w-6 h-[1px] bg-gold"></div>
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-white leading-tight tracking-tight">
-            The Principles Behind<br /><em className="italic text-gold not-italic">Every Project.</em>
+            The Principles Behind<br /><em className="italic text-gold">Every Project.</em>
           </h2>
         </motion.div>
 
@@ -72,10 +72,10 @@ export default function TeamValues() {
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-12"
         >
           {[
-            { label: 'Services Under One Roof', value: '13+' },
-            { label: 'Industries Served', value: '20+' },
-            { label: 'Campaigns Delivered', value: '100+' },
-            { label: 'Client Satisfaction', value: '100%' },
+            { label: 'Core Services', value: '13+' },
+            { label: 'Creator Network', value: '500+' },
+            { label: 'Organic Reach', value: '150K+' },
+            { label: 'Digital · Print · Software', value: '360°' },
           ].map((s) => (
             <div key={s.label} className="text-center">
               <p className="font-serif text-3xl md:text-4xl font-normal text-gold mb-1">{s.value}</p>

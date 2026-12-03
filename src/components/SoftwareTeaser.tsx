@@ -25,7 +25,7 @@ export default function SoftwareTeaser() {
             <span className="text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">Beyond Marketing</span>
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-navy-deep leading-tight tracking-tight mb-5">
-            We Also Build the Software<br /><em className="italic text-navy-mid not-italic">Your Business Runs On.</em>
+            We Also Build the Software<br /><em className="italic text-navy-mid">Your Business Runs On.</em>
           </h2>
           <p className="text-[0.98rem] text-slate-600 leading-relaxed font-light mb-8 max-w-lg">
             Every business has its own way of working — and off-the-shelf tools rarely fit. That's why we design and build custom internal software around your exact process: from tracking leads and stock to automating daily jobs that eat your team's time.

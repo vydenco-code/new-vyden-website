@@ -42,7 +42,7 @@ export default function GrowthEngine() {
             <span className="text-sm sm:text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">The System</span>
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-white leading-tight tracking-tight mb-5">
-            Growth Is<br />A <em className="italic text-gold not-italic">System.</em>
+            Growth Is<br />A <em className="italic text-gold">System.</em>
           </h2>
           <p className="text-[0.95rem] text-white/55 leading-relaxed font-light max-w-md mb-8">
             Not luck, not hacks. Eight links in a chain — when every link holds,

@@ -6,11 +6,12 @@ import { servicesData } from '../data/services';
 
 interface InquiryFormProps {
   defaultService?: string;
+  compact?: boolean;
 }
 
-const serviceNames = [...servicesData.map((s) => s.title), 'Other'];
+const serviceNames = [...servicesData.map((s) => s.title), 'Custom Internal Software', 'Other'];
 
-export default function InquiryForm({ defaultService = '' }: InquiryFormProps) {
+export default function InquiryForm({ defaultService = '', compact = false }: InquiryFormProps) {
   const [formData, setFormData] = useState({
     fullName: '',
     contactNumber: '',
@@ -83,16 +84,20 @@ export default function InquiryForm({ defaultService = '' }: InquiryFormProps) {
     );
   }
 
+  const inputClass = compact
+    ? 'w-full bg-slate-50 border border-slate-200 rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all'
+    : 'w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3.5 text-sm focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all';
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="mb-8 pr-8">
-        <h3 className="font-serif text-2xl md:text-3xl text-navy-deep mb-2">Project Details</h3>
-        <p className="text-slate-500 text-sm">Please provide your information below to get started.</p>
+    <form onSubmit={handleSubmit} className={compact ? 'space-y-3.5' : 'space-y-6'}>
+      <div className={compact ? 'mb-4 pr-8' : 'mb-8 pr-8'}>
+        <h3 className={compact ? 'font-serif text-2xl text-navy-deep mb-1' : 'font-serif text-2xl md:text-3xl text-navy-deep mb-2'}>Project Details</h3>
+        <p className="text-slate-500 text-xs sm:text-sm">Please provide your information below to get started.</p>
       </div>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <label htmlFor="fullName" className="text-[0.7rem] font-bold text-navy-deep uppercase tracking-widest">Full Name *</label>
+      <div className={compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-6'}>
+        <div className="space-y-1.5">
+          <label htmlFor="fullName" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Full Name *</label>
           <input
             required
             type="text"
@@ -100,12 +105,12 @@ export default function InquiryForm({ defaultService = '' }: InquiryFormProps) {
             name="fullName"
             value={formData.fullName}
             onChange={handleChange}
-            placeholder="Philip Kotler"
-            className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3.5 text-sm focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            placeholder="Your Full Name"
+            className={inputClass}
           />
         </div>
-        <div className="space-y-2">
-          <label htmlFor="contactNumber" className="text-[0.7rem] font-bold text-navy-deep uppercase tracking-widest">Contact Number *</label>
+        <div className="space-y-1.5">
+          <label htmlFor="contactNumber" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Contact Number *</label>
           <input
             required
             type="tel"
@@ -114,14 +119,14 @@ export default function InquiryForm({ defaultService = '' }: InquiryFormProps) {
             value={formData.contactNumber}
             onChange={handleChange}
             placeholder="+91 98765 43210"
-            className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3.5 text-sm focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <label htmlFor="email" className="text-[0.7rem] font-bold text-navy-deep uppercase tracking-widest">Email Address *</label>
+      <div className={compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-6'}>
+        <div className="space-y-1.5">
+          <label htmlFor="email" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Email Address *</label>
           <input
             required
             type="email"
@@ -129,12 +134,12 @@ export default function InquiryForm({ defaultService = '' }: InquiryFormProps) {
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="kotler@example.com"
-            className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3.5 text-sm focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            placeholder="you@company.com"
+            className={inputClass}
           />
         </div>
-        <div className="space-y-2">
-          <label htmlFor="companyName" className="text-[0.7rem] font-bold text-navy-deep uppercase tracking-widest">Company Name</label>
+        <div className="space-y-1.5">
+          <label htmlFor="companyName" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Company Name</label>
           <input
             type="text"
             id="companyName"
@@ -142,13 +147,13 @@ export default function InquiryForm({ defaultService = '' }: InquiryFormProps) {
             value={formData.companyName}
             onChange={handleChange}
             placeholder="Your Brand Name"
-            className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3.5 text-sm focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="service" className="text-[0.7rem] font-bold text-navy-deep uppercase tracking-widest">Service Interested In *</label>
+      <div className="space-y-1.5">
+        <label htmlFor="service" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Service Interested In *</label>
         <div className="relative">
           <select
             required
@@ -156,29 +161,29 @@ export default function InquiryForm({ defaultService = '' }: InquiryFormProps) {
             name="service"
             value={formData.service}
             onChange={handleChange}
-            className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3.5 text-sm focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all appearance-none pr-10"
+            className={`${inputClass} appearance-none pr-10`}
           >
             <option value="" disabled>Select a service</option>
             {serviceNames.map(s => (
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
-          <div className="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-400">
+          <div className="absolute inset-y-0 right-0 flex items-center px-3.5 pointer-events-none text-slate-400">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
           </div>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="requirements" className="text-[0.7rem] font-bold text-navy-deep uppercase tracking-widest">Project Requirements / Doubts</label>
+      <div className="space-y-1.5">
+        <label htmlFor="requirements" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Project Requirements / Doubts</label>
         <textarea
           id="requirements"
           name="requirements"
           value={formData.requirements}
           onChange={handleChange}
-          rows={4}
+          rows={compact ? 2 : 4}
           placeholder="Tell us more about your vision, goals, and timeline..."
-          className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3.5 text-sm focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all resize-none"
+          className={`${inputClass} resize-none`}
         />
       </div>
 
@@ -196,11 +201,11 @@ export default function InquiryForm({ defaultService = '' }: InquiryFormProps) {
         />
       </div>
 
-      <div className="pt-6">
+      <div className={compact ? 'pt-2' : 'pt-6'}>
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="w-full inline-flex items-center justify-center gap-3 bg-gold text-navy-deep px-10 py-4 rounded-sm text-sm font-bold uppercase tracking-widest hover:bg-gold-light transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_4px_14px_0_rgba(201,169,110,0.39)] hover:shadow-[0_6px_20px_rgba(201,169,110,0.23)] hover:-translate-y-0.5"
+          className={`w-full inline-flex items-center justify-center gap-3 bg-gold text-navy-deep px-10 ${compact ? 'py-3' : 'py-4'} rounded-sm text-sm font-bold uppercase tracking-widest hover:bg-gold-light transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_4px_14px_0_rgba(201,169,110,0.39)] hover:shadow-[0_6px_20px_rgba(201,169,110,0.23)] hover:-translate-y-0.5 cursor-pointer`}
         >
           {status === 'submitting' ? (
             <>

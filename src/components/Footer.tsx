@@ -109,14 +109,14 @@ export default function Footer({ onOpenLegal }: FooterProps) {
         <div className="footer-col">
           <h4 className="font-serif text-base font-semibold text-white mb-5 tracking-wide">Get in Touch</h4>
           <div className="space-y-4">
-            <div className="flex items-start gap-3">
+            <a href={`tel:${SITE.phoneRaw}`} className="flex items-start gap-3 group">
               <Phone size={16} className="text-gold mt-1 flex-shrink-0" />
-              <span className="text-sm sm:text-[0.8rem] text-white/40 font-light">{SITE.phoneDisplay}</span>
-            </div>
-            <div className="flex items-start gap-3">
+              <span className="text-sm sm:text-[0.8rem] text-white/45 group-hover:text-gold transition-colors font-light">{SITE.phoneDisplay}</span>
+            </a>
+            <a href={`mailto:${SITE.email}`} className="flex items-start gap-3 group">
               <Mail size={16} className="text-gold mt-1 flex-shrink-0" />
-              <span className="text-[0.8rem] text-white/40 font-light">{SITE.email}</span>
-            </div>
+              <span className="text-[0.8rem] text-white/45 group-hover:text-gold transition-colors font-light">{SITE.email}</span>
+            </a>
             <div className="flex items-start gap-3">
               <MapPin size={16} className="text-gold mt-1 flex-shrink-0" />
               <span className="text-[0.8rem] text-white/40 font-light">{SITE.location}</span>
@@ -138,14 +138,14 @@ export default function Footer({ onOpenLegal }: FooterProps) {
 
       <hr className="border-white/5 mb-10 max-w-7xl mx-auto" />
 
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 md:gap-4 text-center md:text-left">
-        <div className="order-3 md:order-1 flex items-center h-full">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4 text-center md:text-left md:pr-16">
+        <div className="order-2 md:order-1 flex items-center h-full">
           <p className="text-[0.75rem] text-white/25 font-light leading-none flex items-center gap-2">
             © {currentYear} Vyden Co. All rights reserved. · India
           </p>
         </div>
         
-        <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 order-1 md:order-2 h-full">
+        <div className="flex flex-wrap justify-center md:justify-end items-center gap-x-6 gap-y-3 order-1 md:order-2 h-full">
           {legalLinks.map((item) => (
             <button 
               key={item.name} 
@@ -155,12 +155,6 @@ export default function Footer({ onOpenLegal }: FooterProps) {
               {item.name}
             </button>
           ))}
-        </div>
-
-        <div className="order-2 md:order-3 flex items-center justify-center md:justify-end h-full">
-          <span className="text-[0.68rem] text-white/20 tracking-widest flex items-center gap-1.5 uppercase leading-none">
-            <span className="text-gold inline-flex items-center justify-center">✦</span> Built with Vision by Vyden Co.
-          </span>
         </div>
       </div>
     </footer>

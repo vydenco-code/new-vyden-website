@@ -72,7 +72,7 @@ export default function SoftwarePage() {
       <PageHeader
         label="Beyond Marketing"
         pattern
-        title={<>Custom Software,<br /><em className="italic text-gold not-italic">Built for Your Business.</em></>}
+        title={<>Custom Software,<br /><em className="italic text-gold">Built for Your Business.</em></>}
         description="Most businesses run on a mix of WhatsApp groups, notebooks and scattered spreadsheets. It works — until it doesn't. We build internal tools that fit the way your team already works, so daily jobs take minutes instead of hours."
       />
 
@@ -80,7 +80,7 @@ export default function SoftwarePage() {
       <section className="bg-off-white py-24 px-[5%]">
         <div className="mb-14">
           <SectionHeader
-            title={<>What We <em className="italic text-navy-mid not-italic">Build</em></>}
+            title={<>What We <em className="italic text-navy-mid">Build</em></>}
             description="These are the tools we build most often. If your problem doesn't fit a category below, that's exactly what 'custom' means for us."
           />
         </div>
@@ -111,7 +111,7 @@ export default function SoftwarePage() {
           <SectionHeader
             dark
             label="How We Work"
-            title={<>From Messy Workflow to<br /><em className="italic text-gold not-italic">Working Tool.</em></>}
+            title={<>From Messy Workflow to<br /><em className="italic text-gold">Working Tool.</em></>}
           />
         </div>
 
@@ -136,7 +136,7 @@ export default function SoftwarePage() {
       {/* CTA Band */}
       <section className="bg-white py-20 px-[5%] text-center">
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-navy-deep leading-tight tracking-tight mb-4">
-          Have a Problem No Software Solves?<br /><em className="italic text-navy-mid not-italic">That's Our Favourite Kind.</em>
+          Have a Problem No Software Solves?<br /><em className="italic text-navy-mid">That's Our Favourite Kind.</em>
         </h2>
         <p className="text-base text-slate-500 leading-relaxed max-w-xl mx-auto mb-9 font-light">
           Tell us what's slowing your team down. We'll figure out whether a custom tool makes sense — and if it does, exactly what it should do.

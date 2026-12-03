@@ -273,7 +273,7 @@ export default function ServiceFinder() {
             <Ruler size={15} className="text-gold" />
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-white leading-tight tracking-tight">
-            We Draft Your Growth Plan <em className="italic text-gold-light not-italic">in 30 Seconds.</em>
+            We Draft Your Growth Plan <em className="italic text-gold-light">in 30 Seconds.</em>
           </h2>
           <p className="text-[0.78rem] font-mono text-white/60 tracking-[0.15em] mt-3 uppercase">Answer 3 survey lines — watch the drawing build itself</p>
         </div>
@@ -415,7 +415,7 @@ export default function ServiceFinder() {
                     </motion.div>
                   </div>
                   <h3 className="font-serif text-2xl md:text-4xl text-white mb-2 leading-tight">
-                    {result.title} <em className="italic text-gold-light not-italic">for your {businessLabel?.toLowerCase()}.</em>
+                    {result.title} <em className="italic text-gold-light">for your {businessLabel?.toLowerCase()}.</em>
                   </h3>
                   <p className="text-[0.78rem] font-mono text-white/70 tracking-wider mb-6">{timelineLines[timeline]}</p>
 

@@ -1,10 +1,10 @@
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../router';
-import { getPublishedClients } from '../data/clients';
+import { getFeaturedClients } from '../data/clients';
 
 export default function ClientStrip() {
-  const clients = getPublishedClients();
+  const clients = getFeaturedClients(5);
 
   return (
     <section className="bg-off-white py-20 px-[5%]">
@@ -15,7 +15,7 @@ export default function ClientStrip() {
             <span className="text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">Trusted By</span>
           </div>
           <h2 className="font-serif text-3xl md:text-4xl font-normal text-navy-deep leading-tight tracking-tight">
-            Brands That <em className="italic text-navy-mid not-italic">Grow With Us</em>
+            Brands That <em className="italic text-navy-mid">Grow With Us</em>
           </h2>
         </div>
         <Link 
@@ -26,17 +26,19 @@ export default function ClientStrip() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         {clients.map((client, index) => (
           <RevealMask key={client.slug} index={index}>
             <Link to={`/work/${client.slug}`} data-cursor="VIEW" className="block group">
-              <div className="relative bg-white h-32 flex items-center justify-center overflow-hidden border border-slate-100 group-hover:border-gold/60 transition-all group-hover:-translate-y-1 group-hover:shadow-[0_16px_40px_rgba(13,30,51,0.08)]">
-                <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+              <div className={`relative h-32 p-4 flex items-center justify-center overflow-hidden border transition-all group-hover:-translate-y-1 group-hover:shadow-[0_16px_40px_rgba(13,30,51,0.08)] ${client.logoBg === 'dark' ? 'bg-black border-black group-hover:border-gold/80' : 'bg-white border-slate-100 group-hover:border-gold/60'}`}>
+                {client.logoBg !== 'dark' && (
+                  <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+                )}
                   {client.logoUrl ? (
                     <img
                       src={client.logoUrl}
                       alt={`${client.title} Client Logo`}
-                      className="h-14 w-auto object-contain relative z-10 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
+                      className={`max-h-16 w-auto max-w-full object-contain relative z-10 transition-all duration-500 group-hover:scale-110 ${client.logoBg === 'dark' ? 'opacity-90 group-hover:opacity-100' : 'mix-blend-multiply grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100'}`}
                       loading="lazy"
                       decoding="async"
                       width="140"

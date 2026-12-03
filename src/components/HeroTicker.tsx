@@ -37,9 +37,13 @@ function TickerNumber({ to, suffix, start }: { to: number; suffix: string; start
 export default function HeroTicker() {
   const [start, setStart] = useState(false);
 
-  // Start counting once the preloader has lifted.
+  // Start counting once the preloader has lifted (or immediately if skipped).
   useEffect(() => {
-    const id = setTimeout(() => setStart(true), 1500);
+    let delay = 250;
+    try {
+      if (sessionStorage.getItem('vyden-preloaded') !== '1') delay = 1150;
+    } catch {}
+    const id = setTimeout(() => setStart(true), delay);
     return () => clearTimeout(id);
   }, []);
 

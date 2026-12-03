@@ -89,7 +89,7 @@ export default function AboutProcess() {
             <div className="w-6 h-[1px] bg-gold"></div>
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-navy-deep leading-tight tracking-tight">
-            From Brief to <em className="italic text-navy-mid not-italic">Growth.</em>
+            From Brief to <em className="italic text-navy-mid">Growth.</em>
           </h2>
           <p className="text-[0.85rem] text-slate-500 mt-4 max-w-lg mx-auto font-light leading-relaxed">
             Six steps. One team. Every channel. Here's how we turn your ambition into measurable results.
@@ -98,9 +98,6 @@ export default function AboutProcess() {
 
         {/* Flow diagram */}
         <div className="relative">
-          {/* Connecting line — runs through all nodes */}
-          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-gold/30 to-transparent -translate-y-1/2" />
-
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-4">
             {steps.map((s, i) => (
               <motion.div

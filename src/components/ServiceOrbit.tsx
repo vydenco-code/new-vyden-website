@@ -247,9 +247,9 @@ export default function ServiceOrbit() {
             <div className="w-6 h-[1px] bg-gold"></div>
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-white leading-tight tracking-tight">
-            The Service <em className="italic text-gold not-italic">Orbit.</em>
+            The Service <em className="italic text-gold">Orbit.</em>
           </h2>
-          <p className="text-sm sm:text-[0.68rem] font-mono text-white/40 uppercase tracking-[0.3em] mt-4">Drag to spin · Hover to inspect</p>
+          <p className="text-sm sm:text-[0.68rem] font-mono text-white/40 uppercase tracking-[0.3em] mt-4">Featured 9 of 13 · Drag to spin · Hover to inspect</p>
         </div>
 
         {/* Orbit field */}
