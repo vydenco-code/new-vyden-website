@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 import helmet from "helmet";
 import compression from "compression";
 import rateLimit from "express-rate-limit";
-import { hasEmailCredentials, sendInquiryEmail } from "./lib/mailer";
+import { hasEmailCredentials, isAllowedOrigin, sendInquiryEmail, validateInquiry } from "./lib/mailer";
 import { ZodError } from "zod";
 
 dotenv.config();
@@ -17,12 +17,17 @@ const __dirname = path.dirname(__filename);
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
+  const isProd = process.env.NODE_ENV === "production";
+
+  if (isProd) {
+    app.set("trust proxy", 1);
+  }
 
   app.use(compression());
 
   app.use(helmet({
     crossOriginEmbedderPolicy: false,
-    contentSecurityPolicy: process.env.NODE_ENV === "production" ? {
+    contentSecurityPolicy: isProd ? {
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
@@ -31,11 +36,18 @@ async function startServer() {
         imgSrc: ["'self'", "data:", "https:", "blob:"],
         connectSrc: ["'self'"],
         frameSrc: ["'self'", "https://www.google.com", "https://maps.google.com"],
+        frameAncestors: ["'none'"],
+        formAction: ["'self'"],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
       },
     } : false,
   }));
+
+  app.use((_req, res, next) => {
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    next();
+  });
 
   // Limit body size — inquiry payloads are tiny.
   app.use(express.json({ limit: "10kb" }));
@@ -55,38 +67,48 @@ async function startServer() {
 
   // API Routes
   app.post("/api/inquiry", inquiryLimiter, async (req, res) => {
-    // Bot check is inside sendInquiryEmail (honeypot). Validation is via zod.
-    console.log("Received Inquiry:", { ...req.body, website: undefined });
+    if (
+      isProd &&
+      !isAllowedOrigin({
+        origin: typeof req.headers.origin === "string" ? req.headers.origin : undefined,
+        referer: typeof req.headers.referer === "string" ? req.headers.referer : undefined,
+        host: req.get("host") || undefined,
+      })
+    ) {
+      return res.status(403).json({ message: "Forbidden origin" });
+    }
+
+    let data;
+    try {
+      data = validateInquiry(req.body);
+    } catch (error) {
+      if (error instanceof ZodError) {
+        return res.status(400).json({ message: "Invalid inquiry data", issues: error.issues });
+      }
+      return res.status(400).json({ message: "Invalid inquiry data" });
+    }
+
+    if (data.website) {
+      return res.status(200).json({ message: "Inquiry received" });
+    }
+
+    // Avoid logging raw PII in server logs.
+    console.log("Received inquiry", { service: data.service });
 
     if (!hasEmailCredentials()) {
-      // Validate shape even when we are not sending, so bad payloads get 400.
-      try {
-        // Lightweight shape check without side-effect; re-use send path
-        // but avoid actually sending when creds missing.
-        const { validateInquiry } = await import("./lib/mailer");
-        const data = validateInquiry(req.body);
-        if (data.website) {
-          return res.status(200).json({ message: "Inquiry received" });
-        }
-      } catch (e) {
-        if (e instanceof ZodError) {
-          return res.status(400).json({ message: "Invalid inquiry data", issues: e.issues });
-        }
-        // fall through to generic handling
-      }
-      console.warn("Email credentials missing. Inquiry logged to console only.");
+      console.warn("Email credentials missing. Inquiry logged without sending.");
       return res.status(200).json({ message: "Inquiry received (Email not sent - credentials missing)" });
     }
 
     try {
-      await sendInquiryEmail(req.body);
+      await sendInquiryEmail(data);
       console.log("Email sent successfully");
       res.status(200).json({ message: "Inquiry sent successfully" });
     } catch (error) {
       if (error instanceof ZodError) {
         return res.status(400).json({ message: "Invalid inquiry data", issues: error.issues });
       }
-      console.error("Error sending email:", error);
+      console.error("Error sending email:", error instanceof Error ? error.message : "Unknown error");
       res.status(500).json({ message: "Failed to send inquiry email" });
     }
   });

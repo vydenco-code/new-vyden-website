@@ -14,6 +14,7 @@ export default function ExitIntentPopup() {
 
   const handleMouseLeave = useCallback((e: MouseEvent) => {
     if (hasTriggered) return;
+    if (document.querySelector('[role="dialog"]')) return;
     if (e.clientY <= 0) {
       setIsOpen(true);
       setHasTriggered(true);
@@ -27,10 +28,22 @@ export default function ExitIntentPopup() {
     try {
       if (localStorage.getItem('vyden-exit-popup') === '1') {
         setHasTriggered(true);
+        return;
       }
     } catch {}
-    document.addEventListener('mouseleave', handleMouseLeave);
-    return () => document.removeEventListener('mouseleave', handleMouseLeave);
+    let armed = false;
+    const armTimer = window.setTimeout(() => {
+      armed = true;
+    }, 15000);
+    const onLeave = (e: MouseEvent) => {
+      if (!armed) return;
+      handleMouseLeave(e);
+    };
+    document.addEventListener('mouseleave', onLeave);
+    return () => {
+      window.clearTimeout(armTimer);
+      document.removeEventListener('mouseleave', onLeave);
+    };
   }, [handleMouseLeave]);
 
   const close = useCallback(() => setIsOpen(false), []);
@@ -50,6 +63,10 @@ export default function ExitIntentPopup() {
         >
           <div className="absolute inset-0 bg-navy-deep/90 backdrop-blur-md" />
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Free Marketing Audit"
+            tabIndex={-1}
             initial={{ scale: 0.9, y: 20 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.9, y: 20 }}

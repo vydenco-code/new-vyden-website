@@ -13,6 +13,27 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
+// Strip CR/LF/NUL from plain-text email headers (Subject, Reply-To) to prevent header injection.
+function sanitizeHeader(value: string): string {
+  return value.replace(/[\r\n\0]+/g, " ").trim();
+}
+
+export function isAllowedOrigin(headers: {
+  origin?: string;
+  referer?: string;
+  host?: string;
+}): boolean {
+  const host = headers.host?.toLowerCase();
+  if (!host) return false;
+  const source = headers.origin || headers.referer;
+  if (!source) return true;
+  try {
+    return new URL(source).host.toLowerCase() === host;
+  } catch {
+    return false;
+  }
+}
+
 export const inquirySchema = z.object({
   fullName: z.string().trim().min(2).max(100),
   contactNumber: z.string().trim().min(7).max(20),
@@ -49,10 +70,14 @@ function buildInquiryMail(data: InquiryData) {
   const service = escapeHtml(data.service);
   const requirements = escapeHtml(data.requirements || "");
 
+  const safeSubjectService = sanitizeHeader(data.service);
+  const safeSubjectName = sanitizeHeader(data.fullName);
+
   return {
     from: process.env.EMAIL_USER,
     to: process.env.INQUIRY_RECIPIENT || INQUIRY_RECIPIENT_FALLBACK,
-    subject: `New Project Inquiry: ${service} from ${fullName}`,
+    replyTo: sanitizeHeader(data.email),
+    subject: `New Project Inquiry: ${safeSubjectService} from ${safeSubjectName}`,
     text: `
 Full Name: ${data.fullName}
 Contact Number: ${data.contactNumber}

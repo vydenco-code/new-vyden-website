@@ -166,7 +166,7 @@ export default function Footer({ onOpenLegal }: FooterProps) {
 
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4 text-center md:text-left md:pr-16">
         <div className="order-2 md:order-1 flex items-center h-full">
-          <p className="text-[0.75rem] text-white/25 font-light leading-none flex items-center gap-2">
+          <p className="text-[0.75rem] text-white/55 font-light leading-none flex items-center gap-2">
             © {currentYear} Vyden Co. All rights reserved. · India
           </p>
         </div>
@@ -176,7 +176,7 @@ export default function Footer({ onOpenLegal }: FooterProps) {
             <button 
               key={item.name} 
               onClick={() => onOpenLegal(item.name)} 
-              className="text-[0.72rem] text-white/25 hover:text-gold transition-colors cursor-pointer leading-none"
+              className="text-[0.72rem] text-white/55 hover:text-gold transition-colors cursor-pointer leading-none"
             >
               {item.name}
             </button>

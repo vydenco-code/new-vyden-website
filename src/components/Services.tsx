@@ -25,6 +25,7 @@ const relatedMap: Record<string, string[]> = {
 
 export default function Services() {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
+  const [pinnedIndex, setPinnedIndex] = React.useState<number | null>(null);
   const openInquiry = useInquiry();
 
   return (
@@ -51,9 +52,15 @@ export default function Services() {
             key={service.title}
             service={service}
             index={index}
-            isActive={activeIndex === index}
-            onToggle={() => setActiveIndex(activeIndex === index ? null : index)}
-            onClose={() => setActiveIndex(null)}
+            isActive={pinnedIndex === index || activeIndex === index}
+            onToggle={() => {
+              const next = pinnedIndex === index ? null : index;
+              setPinnedIndex(next);
+              setActiveIndex(next);
+            }}
+            onClose={() => {
+              setActiveIndex((cur) => (cur === index && pinnedIndex !== index ? null : cur));
+            }}
           />
         ))}
 

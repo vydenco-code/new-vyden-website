@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Mail, Phone, Copy, Check, ArrowUpRight } from 'lucide-react';
 import WhatsAppIcon from './icons/WhatsAppIcon';
@@ -17,6 +18,15 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
   useOverlay(isOpen, onClose);
   const { copiedKey, copy } = useCopy();
   const contactSocials = socialLinks.filter((s) => s.key !== 'whatsapp');
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const id = requestAnimationFrame(() => {
+      if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    });
+    return () => cancelAnimationFrame(id);
+  }, [isOpen]);
 
   return (
     <AnimatePresence>
@@ -35,15 +45,20 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
           />
 
           <motion.div
+            ref={scrollRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Project Inquiry"
+            tabIndex={-1}
             data-lenis-prevent
             initial={{ y: 40, opacity: 0.9 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-5xl bg-white rounded-t-2xl sm:rounded-sm shadow-2xl overflow-y-auto md:overflow-hidden overscroll-contain flex flex-col-reverse md:flex-row max-h-[92dvh]"
+            className="relative w-full max-w-5xl bg-white rounded-t-2xl sm:rounded-sm shadow-2xl overflow-y-auto md:overflow-hidden overscroll-contain flex flex-col md:flex-row max-h-[92dvh]"
           >
             {/* Left Pane: Clean editorial dark panel */}
-            <div className="bg-navy-deep text-white md:w-[41%] relative overflow-hidden shrink-0">
+            <div className="bg-navy-deep text-white md:w-[41%] relative overflow-hidden shrink-0 order-2 md:order-1">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none"
@@ -155,7 +170,7 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
             </div>
 
             {/* Right Pane: Form (appears FIRST on mobile bottom sheet) */}
-            <div className="md:w-[59%] bg-white relative flex flex-col">
+            <div className="md:w-[59%] bg-white relative flex flex-col order-1 md:order-2">
               {/* Mobile bottom-sheet drag indicator */}
               <div className="sm:hidden flex justify-center pt-2.5 pb-0.5" aria-hidden="true">
                 <span className="w-10 h-1 rounded-full bg-slate-200" />

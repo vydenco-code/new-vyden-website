@@ -30,6 +30,10 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
             className="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm"
           />
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Legal Information"
+            tabIndex={-1}
             initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 36 }}

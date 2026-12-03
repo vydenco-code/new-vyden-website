@@ -270,7 +270,7 @@ function WorkCard({ project, index, onPreview }: { project: Client; index: numbe
     >
       <Spotlight x={pos.x} y={pos.y} />
       <Link to={`/work/${project.slug}`} data-cursor="VIEW" className="relative z-10 block h-full bg-white/5 rounded-sm overflow-hidden transition-all hover:bg-white/10 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,0.3)]">
-        <div className={`h-48 group-hover:h-56 p-6 transition-all duration-500 relative flex items-center justify-center overflow-hidden ${project.logoBg === 'dark' ? 'bg-black' : 'bg-white'}`}>
+        <div className={`h-48 lg:group-hover:h-56 p-6 transition-all duration-500 relative flex items-center justify-center overflow-hidden ${project.logoBg === 'dark' ? 'bg-black' : 'bg-white'}`}>
           {project.logoBg !== 'dark' && (
             <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] bg-[size:20px_20px]"></div>
           )}

@@ -55,6 +55,7 @@ export default function Navbar() {
     href === '/work' ? path === '/work' || path.startsWith('/work/') : path === href;
 
   return (
+    <>
     <nav className={`fixed top-0 left-0 right-0 z-50 px-[5%] transition-all duration-400 flex items-center justify-between ${scrolled ? 'h-16 bg-white shadow-sm' : 'h-20 bg-white/80 backdrop-blur-md'}`}>
       <Link to="/" className="flex items-center gap-3 shrink-0" ariaLabel="Vyden Co. Home">
         <img 
@@ -100,7 +101,9 @@ export default function Navbar() {
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
 
-      {/* Mobile Menu — full-screen scrollable overlay */}
+    </nav>
+
+      {/* Mobile Menu — full-screen scrollable overlay (outside <nav> so backdrop-blur never traps fixed positioning) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -164,6 +167,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   );
 }

@@ -40,7 +40,7 @@ export default function CustomCursor() {
 
     const mouseOver = (e: MouseEvent) => {
       const el = e.target as HTMLElement;
-      const inField = !!el.closest?.('input, textarea, select');
+      const inField = !!el.closest?.('input, textarea, select, [role="dialog"]');
       if (inField) {
         setVisible(false);
         setLabel(null);
