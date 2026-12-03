@@ -1,11 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X } from 'lucide-react';
+import { X, Copy, Check } from 'lucide-react';
 import { useInquiry } from '../inquiry';
 import { SITE } from '../data/site';
+import { useOverlay } from '../hooks/useOverlay';
+import { useCopy } from '../hooks/useCopy';
 
 export default function ExitIntentPopup() {
   const openInquiry = useInquiry();
+  const { copiedKey, copy } = useCopy();
   const [isOpen, setIsOpen] = useState(false);
   const [hasTriggered, setHasTriggered] = useState(false);
 
@@ -30,7 +33,8 @@ export default function ExitIntentPopup() {
     return () => document.removeEventListener('mouseleave', handleMouseLeave);
   }, [handleMouseLeave]);
 
-  const close = () => setIsOpen(false);
+  const close = useCallback(() => setIsOpen(false), []);
+  useOverlay(isOpen, close);
 
   return (
     <AnimatePresence>
@@ -54,29 +58,39 @@ export default function ExitIntentPopup() {
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
               onClick={close}
-              className="absolute top-4 right-4 text-slate-400 hover:text-navy-deep transition-colors"
+              className="absolute top-4 right-4 text-slate-400 hover:text-navy-deep transition-colors cursor-pointer"
               aria-label="Close"
             >
               <X size={18} />
             </button>
-            <div className="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-5">
-              <span className="text-gold text-xl">✦</span>
-            </div>
-            <h3 className="font-serif text-2xl text-navy-deep mb-3">Wait Before You Go</h3>
-            <p className="text-[0.9rem] text-slate-500 leading-relaxed font-light mb-6">
-              Let's turn that hesitation into growth. Our team is ready to help — just share what's on your mind and we'll get back to you within 24 hours.
+            <p className="text-[0.65rem] uppercase tracking-[0.22em] text-slate-400 mb-3">Before You Go</p>
+            <h3 className="font-serif text-3xl text-navy-deep mb-3">Have a project in mind?</h3>
+            <p className="text-sm text-slate-500 leading-relaxed font-light mb-7">
+              Share what you're working on and our team will get back to you within 24 hours.
             </p>
             <button
+              type="button"
               onClick={() => {
                 close();
                 openInquiry();
               }}
-              className="inline-flex items-center gap-2.5 bg-navy-deep text-white px-7 py-3.5 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-navy-mid hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2.5 bg-navy-deep text-white px-7 py-3.5 rounded-sm text-xs font-semibold uppercase tracking-[0.14em] hover:bg-navy-mid transition-colors cursor-pointer"
             >
-              Get a Free Consultation
+              Schedule a Callback
             </button>
-            <p className="text-[0.65rem] text-slate-400 mt-4">Or call <a href={`tel:${SITE.phoneRaw}`} className="text-gold hover:underline">{SITE.phoneDisplay}</a></p>
+            <div className="mt-5 text-xs text-slate-400">
+              Or call{' '}
+              <button
+                type="button"
+                onClick={() => copy('exit-phone', SITE.phoneDisplay)}
+                className="inline-flex items-center gap-1 text-navy-deep font-medium hover:underline cursor-pointer"
+              >
+                {SITE.phoneDisplay}
+                {copiedKey === 'exit-phone' ? <Check size={12} className="text-gold" /> : <Copy size={11} className="text-slate-400" />}
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       )}

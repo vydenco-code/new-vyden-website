@@ -4,7 +4,6 @@ import { Phone } from 'lucide-react';
 import { Link } from '../router';
 import { useInquiry } from '../inquiry';
 import { servicesData } from '../data/services';
-import HeroTicker from './HeroTicker';
 import Magnetic from '../motion/Magnetic';
 import VelocityType from '../motion/VelocityType';
 
@@ -37,7 +36,7 @@ export default function Hero() {
   const line3Y = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 56]);
 
   return (
-    <section id="home" ref={sectionRef} className="relative min-h-[100dvh] flex items-center px-[5%] pt-28 pb-16 overflow-hidden bg-navy-deep">
+    <section id="home" ref={sectionRef} className="relative min-h-[100dvh] [@media(max-height:540px)_and_(orientation:landscape)]:min-h-0 flex items-center px-[5%] pt-24 pb-12 sm:pt-28 sm:pb-16 overflow-hidden bg-navy-deep">
       {/* Background Elements */}
       <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-navy-deep via-navy-deep to-navy-mid"></div>
@@ -98,7 +97,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.75 }}
-            className="text-lg text-white/70 leading-relaxed max-w-[580px] mb-8 font-light"
+            className="text-base sm:text-lg text-white/70 leading-relaxed max-w-[580px] mb-7 sm:mb-8 font-light"
           >
             Looking for the <strong className="text-gold font-normal">best digital marketing agency for your brand?</strong> Vyden Co. is a premium full-service marketing & software solutions company powered by AI, data, and relentless ambition. From strategy to execution — we deliver measurable results at scale.
           </motion.p>
@@ -107,13 +106,13 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9 }}
-            className="flex flex-wrap gap-4"
+            className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4"
           >
-            <Magnetic className="inline-flex">
+            <Magnetic className="w-full sm:w-auto sm:inline-flex">
               <button
                 onClick={() => openInquiry()}
                 data-cursor="START"
-                className="group/btn relative overflow-hidden inline-flex items-center gap-2.5 bg-gold text-navy-deep px-7 py-3.5 rounded-sm text-sm sm:text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(201,169,110,0.3)] transition-all cursor-pointer"
+                className="w-full sm:w-auto group/btn relative overflow-hidden inline-flex items-center justify-center gap-2.5 bg-gold text-navy-deep px-7 py-3.5 rounded-sm text-sm sm:text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(201,169,110,0.3)] transition-all cursor-pointer"
               >
                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/30 to-transparent" aria-hidden="true"></span>
                 <Phone size={18} className="relative z-10" />
@@ -122,13 +121,26 @@ export default function Hero() {
             </Magnetic>
             <Link 
               to="/services" 
-              className="inline-flex items-center gap-2.5 bg-transparent text-white border border-white/25 px-7 py-3.5 rounded-sm text-sm sm:text-[0.8rem] font-medium uppercase tracking-[0.12em] hover:border-gold hover:text-gold hover:-translate-y-0.5 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-transparent text-white border border-white/25 px-7 py-3.5 rounded-sm text-sm sm:text-[0.8rem] font-medium uppercase tracking-[0.12em] hover:border-gold hover:text-gold hover:-translate-y-0.5 transition-all"
             >
               Explore Services
             </Link>
           </motion.div>
 
-          <HeroTicker />
+          {/* Mobile & tablet horizontal services strip */}
+          <div className="lg:hidden mt-8 -mx-[5%] px-[5%] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex gap-2.5 w-max pb-1">
+              {services.map((service) => (
+                <Link
+                  key={service}
+                  to={service === 'Custom Internal Software' ? '/software' : '/services'}
+                  className="shrink-0 bg-white/[0.04] border border-white/15 px-3.5 py-2 rounded-sm text-xs text-white/80 whitespace-nowrap active:border-gold active:text-gold transition-colors"
+                >
+                  {service}
+                </Link>
+              ))}
+            </div>
+          </div>
 
         </motion.div>
 
@@ -162,11 +174,11 @@ export default function Hero() {
 
       {/* Scroll hint */}
       <motion.a
-        href="#story"
+        href="#stats"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.8 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2 text-white/40 hover:text-gold transition-colors"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden sm:flex [@media(max-height:680px)]:hidden flex-col items-center gap-2 text-white/40 hover:text-gold transition-colors"
         aria-label="Scroll down"
       >
         <span className="text-[0.6rem] uppercase tracking-[0.3em]">Scroll</span>

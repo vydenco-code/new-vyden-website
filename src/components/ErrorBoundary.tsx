@@ -20,7 +20,7 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         this.props.fallback ?? (
-          <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
+          <div className="min-h-[70vh] bg-navy-deep flex flex-col items-center justify-center text-center px-6 pt-24">
             <p className="font-serif text-3xl text-white mb-3">Something went wrong.</p>
             <p className="text-sm text-white/60 mb-6 max-w-md">
               An unexpected error stopped this page from loading. Please try refreshing.

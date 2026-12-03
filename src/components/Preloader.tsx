@@ -10,13 +10,21 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
   doneRef.current = onDone;
 
   useEffect(() => {
+    const lenis = (window as unknown as { __lenis?: { stop?: () => void; start?: () => void } }).__lenis;
     document.body.style.overflow = 'hidden';
+    lenis?.stop?.();
 
     if (reduce) {
-      const t = setTimeout(() => doneRef.current(), 250);
+      const t = setTimeout(() => {
+        try {
+          sessionStorage.setItem('vyden-preloaded', '1');
+        } catch {}
+        doneRef.current();
+      }, 250);
       return () => {
         clearTimeout(t);
         document.body.style.overflow = '';
+        lenis?.start?.();
       };
     }
 
@@ -45,6 +53,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       cancelAnimationFrame(raf);
       if (finishTimer) clearTimeout(finishTimer);
       document.body.style.overflow = '';
+      lenis?.start?.();
     };
   }, [reduce]);
 

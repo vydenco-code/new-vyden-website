@@ -20,10 +20,10 @@ function Section({ heading, children }: { heading: string; children: ReactNode }
   );
 }
 
-const LAST_UPDATED_PRIVACY = <p className="text-xs text-slate-400">Last Updated: March 29, 2026</p>;
-const LAST_UPDATED_TERMS = <p className="text-xs text-slate-400">Last Updated: March 29, 2026</p>;
-const LAST_UPDATED_COOKIES = <p className="text-xs text-slate-400">Last Updated: September 20, 2026</p>;
-const LAST_UPDATED_DISCLAIMER = <p className="text-xs text-slate-400">Last Updated: March 29, 2026</p>;
+const LAST_UPDATED_PRIVACY = <p className="text-xs text-slate-400">Last Updated: December 2026</p>;
+const LAST_UPDATED_TERMS = <p className="text-xs text-slate-400">Last Updated: December 2026</p>;
+const LAST_UPDATED_COOKIES = <p className="text-xs text-slate-400">Last Updated: December 2026</p>;
+const LAST_UPDATED_DISCLAIMER = <p className="text-xs text-slate-400">Last Updated: December 2026</p>;
 
 export function getLegalContent(onClose: () => void): Record<string, LegalSection> {
   const social = (key: string) => socialLinks.find((s) => s.key === key);
@@ -89,9 +89,10 @@ export function getLegalContent(onClose: () => void): Record<string, LegalSectio
 
           <Section heading="1. Service Agreement">
             <p>
-              Vyden Co. provides digital marketing, branding, and creative services. The specific
-              scope of work, timelines, and deliverables for each project will be outlined in a
-              separate signed agreement or proposal.
+              Vyden Co. provides digital marketing, traditional advertising, branding, creative, and
+              custom internal software services. The specific scope of work, timelines, and
+              deliverables for each project will be outlined in a separate signed agreement or
+              proposal.
             </p>
           </Section>
 
@@ -207,12 +208,13 @@ export function getLegalContent(onClose: () => void): Record<string, LegalSectio
                 <li><Link to="/services" onClick={onClose} className="hover:text-gold transition-colors">Services</Link></li>
                 <li><Link to="/software" onClick={onClose} className="hover:text-gold transition-colors">Custom Software</Link></li>
                 <li><Link to="/work" onClick={onClose} className="hover:text-gold transition-colors">Our Work</Link></li>
+                <li><Link to="/contact" onClick={onClose} className="hover:text-gold transition-colors">Contact Us</Link></li>
               </ul>
             </li>
             <li>
               <h4 className="font-semibold text-navy-deep mb-2">Connect</h4>
               <ul className="space-y-1">
-                {(['whatsapp', 'instagram', 'linkedin'] as const).map((key) => {
+                {(['whatsapp', 'instagram', 'facebook', 'linkedin', 'x'] as const).map((key) => {
                   const link = social(key);
                   return link ? (
                     <li key={key}>

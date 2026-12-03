@@ -1,8 +1,9 @@
 import { motion } from 'motion/react';
-import { ArrowUpRight, Phone, Mail, MapPin, Globe } from 'lucide-react';
+import { ArrowUpRight, Phone, Mail, MapPin, Globe, Copy, Check } from 'lucide-react';
 import { Link } from '../router';
 import { useInquiry } from '../inquiry';
 import { SITE, socialLinks } from '../data/site';
+import { useCopy } from '../hooks/useCopy';
 
 interface FooterProps {
   onOpenLegal: (type: string) => void;
@@ -10,6 +11,7 @@ interface FooterProps {
 
 export default function Footer({ onOpenLegal }: FooterProps) {
   const openInquiry = useInquiry();
+  const { copiedKey, copy } = useCopy();
   const currentYear = new Date().getFullYear();
 
   const legalLinks = [
@@ -21,7 +23,7 @@ export default function Footer({ onOpenLegal }: FooterProps) {
   ];
 
   return (
-    <footer className="bg-[#070f1a] pt-20 pb-20 px-[5%] border-t border-gold/15">
+    <footer className="bg-[#070f1a] pt-16 pb-12 md:pt-20 md:pb-20 px-[5%] border-t border-gold/15">
       {/* Giant CTA */}
       <div className="max-w-7xl mx-auto mb-16">
         <motion.div
@@ -71,7 +73,7 @@ export default function Footer({ onOpenLegal }: FooterProps) {
 
         <div className="footer-col">
           <h4 className="font-serif text-base font-semibold text-white mb-5 tracking-wide">Services</h4>
-          <ul className="space-y-2.5">
+          <ul className="grid grid-cols-2 sm:grid-cols-2 md:block gap-x-4 gap-y-1.5 md:space-y-2.5">
             {[
               'Social Media Marketing', 'Google Business & SEO', 'Branding & PR',
               'Podcast Production', 'WhatsApp Automation', 'Web & App Development',
@@ -80,11 +82,11 @@ export default function Footer({ onOpenLegal }: FooterProps) {
               'Website Chatbots & AI'
             ].map((item) => (
               <li key={item}>
-                <Link to="/services" className="text-sm sm:text-[0.8rem] text-white/40 hover:text-gold transition-colors font-light py-1 inline-block">{item}</Link>
+                <Link to="/services" className="text-xs sm:text-sm md:text-[0.8rem] text-white/40 hover:text-gold transition-colors font-light py-1 inline-block">{item}</Link>
               </li>
             ))}
             <li>
-              <Link to="/software" className="text-[0.8rem] text-gold/80 hover:text-gold transition-colors font-light">Custom Internal Software</Link>
+              <Link to="/software" className="text-xs sm:text-sm md:text-[0.8rem] text-gold/80 hover:text-gold transition-colors font-light py-1 inline-block">Custom Internal Software</Link>
             </li>
           </ul>
         </div>
@@ -109,20 +111,44 @@ export default function Footer({ onOpenLegal }: FooterProps) {
         <div className="footer-col">
           <h4 className="font-serif text-base font-semibold text-white mb-5 tracking-wide">Get in Touch</h4>
           <div className="space-y-4">
-            <a href={`tel:${SITE.phoneRaw}`} className="flex items-start gap-3 group">
-              <Phone size={16} className="text-gold mt-1 flex-shrink-0" />
-              <span className="text-sm sm:text-[0.8rem] text-white/45 group-hover:text-gold transition-colors font-light">{SITE.phoneDisplay}</span>
-            </a>
-            <a href={`mailto:${SITE.email}`} className="flex items-start gap-3 group">
-              <Mail size={16} className="text-gold mt-1 flex-shrink-0" />
-              <span className="text-[0.8rem] text-white/45 group-hover:text-gold transition-colors font-light">{SITE.email}</span>
-            </a>
+            <button
+              type="button"
+              onClick={() => copy('phone', SITE.phoneDisplay)}
+              className="flex items-center gap-3 group cursor-pointer text-left"
+              title="Click to copy phone number"
+            >
+              <Phone size={15} className="text-white/45 group-hover:text-white transition-colors flex-shrink-0" />
+              <span className="text-sm sm:text-[0.8rem] text-white/55 group-hover:text-white transition-colors font-light">{SITE.phoneDisplay}</span>
+              {copiedKey === 'phone' ? (
+                <span className="inline-flex items-center gap-1 text-[0.65rem] text-gold uppercase tracking-wider">
+                  <Check size={12} /> Copied
+                </span>
+              ) : (
+                <Copy size={12} className="text-white/20 group-hover:text-white/60 transition-colors" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => copy('email', SITE.email)}
+              className="flex items-center gap-3 group cursor-pointer text-left"
+              title="Click to copy email address"
+            >
+              <Mail size={15} className="text-white/45 group-hover:text-white transition-colors flex-shrink-0" />
+              <span className="text-[0.8rem] text-white/55 group-hover:text-white transition-colors font-light">{SITE.email}</span>
+              {copiedKey === 'email' ? (
+                <span className="inline-flex items-center gap-1 text-[0.65rem] text-gold uppercase tracking-wider">
+                  <Check size={12} /> Copied
+                </span>
+              ) : (
+                <Copy size={12} className="text-white/20 group-hover:text-white/60 transition-colors" />
+              )}
+            </button>
             <div className="flex items-start gap-3">
-              <MapPin size={16} className="text-gold mt-1 flex-shrink-0" />
+              <MapPin size={15} className="text-white/40 mt-0.5 flex-shrink-0" />
               <span className="text-[0.8rem] text-white/40 font-light">{SITE.location}</span>
             </div>
             <div className="flex items-start gap-3">
-              <Globe size={16} className="text-gold mt-1 flex-shrink-0" />
+              <Globe size={15} className="text-white/40 mt-0.5 flex-shrink-0" />
               <span className="text-[0.8rem] text-white/40 font-light">{SITE.scope}</span>
             </div>
           </div>

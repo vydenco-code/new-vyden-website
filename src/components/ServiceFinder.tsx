@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Bot,
   Briefcase,
+  Building2,
   CalendarCheck,
   Check,
   Coffee,
@@ -17,34 +18,38 @@ import {
   RotateCcw,
   Ruler,
   Send,
-  Stamp,
+  ShoppingBag,
   Store,
   Users,
   Zap,
 } from 'lucide-react';
+import { Link } from '../router';
 import { useInquiry } from '../inquiry';
 import { SITE } from '../data/site';
+import { getClientBySlug } from '../data/clients';
 
 /* ---------------------------------- data ---------------------------------- */
 
 const goals = [
-  { key: 'customers', label: 'More Customers', hint: 'Leads, sales & footfall', icon: Users },
-  { key: 'brand', label: 'Stronger Brand', hint: 'Identity, PR & presence', icon: Crown },
-  { key: 'automation', label: 'Save Time', hint: 'Automation & software', icon: Bot },
-  { key: 'website', label: 'New Website / App', hint: 'Build or rebuild', icon: Globe },
+  { key: 'customers', label: 'More Customers', hint: 'Footfall, leads & sales', icon: Users },
+  { key: 'brand', label: 'Stronger Brand', hint: 'Identity, PR & recall', icon: Crown },
+  { key: 'automation', label: 'Automate & Save Time', hint: 'WhatsApp, AI & custom tools', icon: Bot },
+  { key: 'website', label: 'Website, App or Store', hint: 'Launch, sell & convert online', icon: Globe },
 ] as const;
 
 const businesses = [
-  { key: 'retail', label: 'Retail / Store', hint: 'Footfall & repeat buyers', icon: Store },
-  { key: 'cafe', label: 'Café / Restaurant', hint: 'Tables, orders & buzz', icon: Coffee },
-  { key: 'services', label: 'Services / Agency', hint: 'Leads & authority', icon: Briefcase },
+  { key: 'retail', label: 'Retail / Showroom', hint: 'Local buyers & store visits', icon: Store },
+  { key: 'boutique', label: 'Boutique / Fashion', hint: 'Collections, festive & D2C', icon: ShoppingBag },
+  { key: 'cafe', label: 'Café / Restaurant', hint: 'Tables, reels & local buzz', icon: Coffee },
+  { key: 'services', label: 'Services / Clinic', hint: 'Qualified leads & authority', icon: Briefcase },
   { key: 'startup', label: 'Startup / D2C Brand', hint: 'Launch & scale fast', icon: Rocket },
+  { key: 'other', label: 'B2B / Other Business', hint: 'Custom marketing & software', icon: Building2 },
 ] as const;
 
 const timelines = [
-  { key: 'asap', label: 'ASAP', hint: 'Ready to start now', icon: Zap },
-  { key: 'month', label: 'This Month', hint: 'Planning ahead', icon: CalendarCheck },
-  { key: 'exploring', label: 'Just Exploring', hint: 'Comparing options', icon: Compass },
+  { key: 'asap', label: 'Right Away', hint: 'Ready to start this week', icon: Zap },
+  { key: 'month', label: 'This Month', hint: 'Planning a structured rollout', icon: CalendarCheck },
+  { key: 'exploring', label: 'Just Exploring', hint: 'Comparing options & ideas', icon: Compass },
 ] as const;
 
 type GoalKey = (typeof goals)[number]['key'];
@@ -53,69 +58,193 @@ type TimelineKey = (typeof timelines)[number]['key'];
 
 interface RecommendedService {
   name: string;
+  pillar: 'Digital' | 'Traditional' | 'Software' | 'Creative';
   why: string;
-  match: number;
 }
 
-const recommendations: Record<GoalKey, { title: string; services: RecommendedService[] }> = {
-  customers: {
-    title: 'A growth engine',
-    services: [
-      { name: 'Social Media Marketing', why: 'Reels + Meta ads tuned for leads, not just likes.', match: 96 },
-      { name: 'Google Business & Local SEO', why: 'Get found first when nearby buyers search.', match: 92 },
-      { name: 'Influencer Marketing', why: '500+ local creators driving trial visits.', match: 87 },
-    ],
+interface RolloutPhase {
+  phase: string;
+  title: string;
+  detail: string;
+}
+
+interface GrowthPlan {
+  headline: string;
+  services: RecommendedService[];
+  roadmap: RolloutPhase[];
+  caseStudySlug: string;
+  caseStudyNote: string;
+}
+
+const caseStudyByBusiness: Record<BusinessKey, { slug: string; note: string }> = {
+  retail: {
+    slug: 'rg-cellulars',
+    note: 'See how we grew a multi-brand mobile retailer using organic social, influencers, Meta Ads, and WhatsApp automation.',
   },
-  brand: {
-    title: 'A brand people remember',
-    services: [
-      { name: 'Branding & Public Relations', why: 'Identity + press that makes you the obvious choice.', match: 96 },
-      { name: 'Graphic Design & Creative', why: 'Scroll-stopping visuals across every touchpoint.', match: 91 },
-      { name: 'Podcast Production', why: 'Authority content that builds trust at scale.', match: 85 },
-    ],
+  boutique: {
+    slug: 'vastra-kuttimm',
+    note: 'See our work with Vastra Kuttimm — a saree & handloom boutique building a stronger festive and showroom presence.',
   },
-  automation: {
-    title: 'Your business on autopilot',
-    services: [
-      { name: 'WhatsApp Automation & AI', why: 'Never miss a lead — instant replies, follow-ups, CRM sync.', match: 97 },
-      { name: 'Custom Internal Software', why: 'Tools built around your exact workflow.', match: 93 },
-      { name: 'Website Chatbots & AI', why: '24×7 lead capture on your website.', match: 88 },
-    ],
+  cafe: {
+    slug: 'kolkata-filter-fusion',
+    note: 'See how Kolkata Filter Fusion achieved 150,000+ organic reach and direct increases in real café footfall.',
   },
-  website: {
-    title: 'A digital home that sells',
-    services: [
-      { name: 'Web & App Development', why: 'Fast, conversion-focused sites and apps.', match: 97 },
-      { name: 'E-commerce Management', why: 'Marketplace storefronts that rank and convert.', match: 90 },
-    ],
+  services: {
+    slug: 'rg-cellulars',
+    note: 'See how WhatsApp lead automation and targeted ads turned daily inquiries into predictable sales.',
+  },
+  startup: {
+    slug: 'realme',
+    note: 'See how we executed the West Bengal regional launch for the Realme 16 Pro Series with multi-creator reach.',
+  },
+  other: {
+    slug: 'mobile-station',
+    note: 'See how we structure local brand positioning and lead-focused campaigns for growing businesses.',
   },
 };
 
-const businessTips: Record<BusinessKey, string> = {
-  retail: 'SITE NOTE — 8 out of 10 retail stores surveyed filled footfall gaps with Maps visibility + Instagram offers.',
-  cafe: 'SITE NOTE — 78% of cafés surveyed filled tables fastest with Reels + a review strategy.',
-  services: 'SITE NOTE — service firms surveyed closed 2× more deals after pairing reviews with fast follow-ups.',
-  startup: 'SITE NOTE — 9 out of 10 D2C launches surveyed scaled fastest by launching lean and tracking everything.',
-};
+function buildPlan(goal: GoalKey, business: BusinessKey, timeline: TimelineKey): GrowthPlan {
+  const caseRef = caseStudyByBusiness[business];
 
-const timelineLines: Record<TimelineKey, string> = {
-  asap: 'PRIORITY: RUSH — fastest path to results, drawn first.',
-  month: 'PRIORITY: SCHEDULED — the right build order for a month-long rollout.',
-  exploring: 'PRIORITY: SURVEY — highest-ROI first move, no commitment needed.',
-};
+  let headline = 'A full-funnel growth plan';
+  let services: RecommendedService[] = [];
 
-const stepLabels = ['Survey', 'Plot', 'Scale', 'Draft', 'Plan'];
+  if (goal === 'customers') {
+    headline = 'A customer-acquisition engine';
+    if (business === 'retail') {
+      services = [
+        { name: 'Social Media Marketing', pillar: 'Digital', why: 'Local reels and geo-targeted Meta ads tuned for store inquiries and walk-ins.' },
+        { name: 'Outdoor Advertising', pillar: 'Traditional', why: 'Hoardings, bannering, and localized leafletting to dominate your store catchment.' },
+        { name: 'WhatsApp Automation & AI', pillar: 'Software', why: 'Instant replies, offer broadcasts, and automated lead follow-up so no buyer goes cold.' },
+      ];
+    } else if (business === 'boutique') {
+      services = [
+        { name: 'Social Media Marketing', pillar: 'Digital', why: 'Collection reels, festive lookbooks, and targeted Meta ads that bring shoppers in-store and online.' },
+        { name: 'Influencer Marketing', pillar: 'Digital', why: 'Curated fashion and lifestyle creators from our 500+ network showcasing your pieces authentically.' },
+        { name: 'Google Business & Local SEO', pillar: 'Digital', why: 'Rank on Google Maps when nearby buyers search for boutique and festive wear.' },
+      ];
+    } else if (business === 'cafe') {
+      services = [
+        { name: 'Social Media Marketing', pillar: 'Digital', why: 'High-impact video reels and local social campaigns that turn online views into filled tables.' },
+        { name: 'Influencer Marketing', pillar: 'Digital', why: 'Local food & lifestyle creators driving genuine discovery and weekend footfall.' },
+        { name: 'Graphic Design & Creative', pillar: 'Creative', why: 'Cohesive menu cards, promotional leaflets, and scroll-stopping ad creatives.' },
+      ];
+    } else if (business === 'services') {
+      services = [
+        { name: 'Google Business & Local SEO', pillar: 'Digital', why: 'Capture high-intent searchers on Google Search and Maps when they are ready to book.' },
+        { name: 'Social Media Marketing', pillar: 'Digital', why: 'Trust-building content paired with lead-generation Meta ads for consistent inquiries.' },
+        { name: 'WhatsApp Automation & AI', pillar: 'Software', why: 'Instant inquiry response, appointment reminders, and automated follow-ups.' },
+      ];
+    } else if (business === 'startup') {
+      services = [
+        { name: 'Social Media Marketing', pillar: 'Digital', why: 'Performance ads and rapid creative testing built around cost-per-acquisition.' },
+        { name: 'Influencer Marketing', pillar: 'Digital', why: 'UGC creators and niche influencers driving social proof and launch velocity.' },
+        { name: 'E-commerce Management', pillar: 'Digital', why: 'High-converting Amazon & Flipkart listings, A+ pages, and marketplace ads.' },
+      ];
+    } else {
+      services = [
+        { name: 'Google Business & Local SEO', pillar: 'Digital', why: 'Search visibility and Google Ads targeting decision-makers actively looking for your offering.' },
+        { name: 'Social Media Marketing', pillar: 'Digital', why: 'Consistent brand presence and targeted lead-generation campaigns.' },
+        { name: 'WhatsApp Automation & AI', pillar: 'Software', why: 'Streamlined inquiry capture and CRM-ready follow-up flows.' },
+      ];
+    }
+  } else if (goal === 'brand') {
+    headline = 'A brand people remember';
+    if (business === 'retail' || business === 'cafe' || business === 'boutique') {
+      services = [
+        { name: 'Branding & Public Relations', pillar: 'Creative', why: 'Cohesive visual identity, positioning, press coverage, and local PR alignment.' },
+        { name: 'Graphic Design & Creative', pillar: 'Creative', why: 'Packaging, store collateral, print ads, and elevated social creatives under one visual language.' },
+        {
+          name: business === 'retail' ? 'Outdoor Advertising' : 'Event Management & Activations',
+          pillar: 'Traditional',
+          why: business === 'retail'
+            ? 'High-visibility hoardings, signage, and print presence that cement local brand authority.'
+            : 'Memorable store launches, pop-ups, and on-ground activations that build word-of-mouth.',
+        },
+      ];
+    } else {
+      services = [
+        { name: 'Branding & Public Relations', pillar: 'Creative', why: 'Sharp brand identity, positioning, and strategic media outreach for lasting authority.' },
+        { name: 'Podcast Production', pillar: 'Creative', why: 'End-to-end audio & video episodes that position founders as trusted voices in their industry.' },
+        { name: 'Graphic Design & Creative', pillar: 'Creative', why: 'Consistent design language across digital decks, ads, and marketing collateral.' },
+      ];
+    }
+  } else if (goal === 'automation') {
+    headline = 'Operations on autopilot';
+    const softwareWhy =
+      business === 'retail' || business === 'boutique'
+        ? 'Custom inventory tracking, live stock alerts, and a lead CRM built around how your store team works.'
+        : business === 'services'
+          ? 'Custom booking schedules, client pipelines, and automated follow-up tracking in one clean system.'
+          : 'Replace scattered spreadsheets and WhatsApp groups with internal dashboards built around your exact workflow.';
+    services = [
+      { name: 'WhatsApp Automation & AI', pillar: 'Software', why: '24×7 AI smart replies, automated lead qualification, and broadcast campaigns tied to your pipeline.' },
+      { name: 'Custom Internal Software', pillar: 'Software', why: softwareWhy },
+      { name: 'Website Chatbots & AI', pillar: 'Software', why: 'An AI assistant trained on your business data to answer questions and capture leads round the clock.' },
+    ];
+  } else {
+    headline = 'A digital storefront built to convert';
+    if (business === 'boutique' || business === 'retail' || business === 'startup') {
+      services = [
+        { name: 'Web & App Development', pillar: 'Software', why: 'Fast, mobile-first website or e-commerce store designed for effortless browsing and checkout.' },
+        { name: 'E-commerce Management', pillar: 'Digital', why: 'Optimized marketplace storefronts, product catalogs, and ads on Amazon & Flipkart.' },
+        { name: 'Website Chatbots & AI', pillar: 'Software', why: 'Instant product answers and guided WhatsApp/checkout handoffs while shoppers are live.' },
+      ];
+    } else {
+      services = [
+        { name: 'Web & App Development', pillar: 'Software', why: 'Custom, fast-loading website or app built around clarity, trust, and lead conversion.' },
+        { name: 'Google Business & Local SEO', pillar: 'Digital', why: 'Ensure your new site ranks locally and connects seamlessly with Google Maps & reviews.' },
+        { name: 'Website Chatbots & AI', pillar: 'Software', why: 'Capture inquiries and book callbacks automatically, even outside office hours.' },
+      ];
+    }
+  }
+
+  const pace =
+    timeline === 'asap'
+      ? { p1: 'Week 1', p2: 'Week 2–3', p3: 'Month 2+' }
+      : timeline === 'month'
+        ? { p1: 'Weeks 1–2', p2: 'Weeks 3–4', p3: 'Month 2+' }
+        : { p1: 'Step 01', p2: 'Step 02', p3: 'Step 03' };
+
+  const roadmap: RolloutPhase[] = [
+    {
+      phase: pace.p1,
+      title: 'Audit & Foundation',
+      detail: `Align your brand messaging, accounts, and tracking around ${services[0].name}.`,
+    },
+    {
+      phase: pace.p2,
+      title: 'Launch Core Channels',
+      detail: `Roll out ${services[0].name} paired with ${services[1].name} to build real momentum.`,
+    },
+    {
+      phase: pace.p3,
+      title: 'Optimize & Scale',
+      detail: `Layer in ${services[2].name} and refine based on real lead, footfall, and sales data.`,
+    },
+  ];
+
+  return {
+    headline,
+    services,
+    roadmap,
+    caseStudySlug: caseRef.slug,
+    caseStudyNote: caseRef.note,
+  };
+}
+
+const stepLabels = ['Goal', 'Business', 'Timeline', 'Your Plan'];
 
 /* -------------------------------- component -------------------------------- */
 
 export default function ServiceFinder() {
   const openInquiry = useInquiry();
+  // 0 = Goal, 1 = Business, 2 = Timeline, 3 = Final Plan (instant — no fake loading bar)
   const [step, setStep] = useState(0);
   const [goal, setGoal] = useState<GoalKey | null>(null);
   const [business, setBusiness] = useState<BusinessKey | null>(null);
   const [timeline, setTimeline] = useState<TimelineKey | null>(null);
   const [flashKey, setFlashKey] = useState<string | null>(null);
-  const [draftPct, setDraftPct] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -124,26 +253,9 @@ export default function ServiceFinder() {
     };
   }, []);
 
-  // Drafting room: count 0→100 then reveal the plan
-  useEffect(() => {
-    if (step !== 3) return;
-    setDraftPct(0);
-    const started = Date.now();
-    const id = setInterval(() => {
-      const p = Math.min(100, Math.round(((Date.now() - started) / 1800) * 100));
-      setDraftPct(p);
-      if (p >= 100) {
-        clearInterval(id);
-        timer.current = setTimeout(() => setStep(4), 350);
-      }
-    }, 40);
-    return () => clearInterval(id);
-  }, [step]);
-
   const reset = () => {
     if (timer.current) clearTimeout(timer.current);
     setFlashKey(null);
-    setDraftPct(0);
     setStep(0);
     setGoal(null);
     setBusiness(null);
@@ -156,7 +268,7 @@ export default function ServiceFinder() {
     timer.current = setTimeout(() => {
       setFlashKey(null);
       commit();
-    }, 200);
+    }, 160);
   };
 
   const moveFocus = (e: KeyboardEvent<HTMLButtonElement>, index: number, total: number, cols: number) => {
@@ -172,19 +284,24 @@ export default function ServiceFinder() {
     }
   };
 
-  const result = goal ? recommendations[goal] : null;
   const goalLabel = goals.find((g) => g.key === goal)?.label;
   const businessLabel = businesses.find((b) => b.key === business)?.label;
   const timelineLabel = timelines.find((t) => t.key === timeline)?.label;
-  const planNo = goal && business ? `VDN-${goal.slice(0, 2).toUpperCase()}${business.slice(0, 2).toUpperCase()}-047` : 'VDN-XXXX-047';
-  const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  const plan = goal && business && timeline ? buildPlan(goal, business, timeline) : null;
+  const matchedClient = plan ? getClientBySlug(plan.caseStudySlug) : undefined;
+
+  const briefSummary =
+    plan && goalLabel && businessLabel && timelineLabel
+      ? `Growth Plan Request — Business: ${businessLabel} | Goal: ${goalLabel} | Timeline: ${timelineLabel}. Recommended mix: ${plan.services.map((s) => s.name).join(', ')}.`
+      : '';
 
   const whatsappText =
-    goal && business && timeline && result
-      ? `Hi Vyden Co.! I used your Service Finder — I'm a ${businessLabel}, I want ${goalLabel?.toLowerCase()} (${timelineLabel}). My plan: ${result.title} (Ref ${planNo}). Let's build it!`
+    plan && goalLabel && businessLabel && timelineLabel
+      ? `Hi Vyden Co.! I tried your Growth Plan Builder:\n• Business: ${businessLabel}\n• Goal: ${goalLabel}\n• Timeline: ${timelineLabel}\n• Suggested Services: ${plan.services.map((s) => s.name).join(', ')}\n\nLet's discuss this plan!`
       : 'Hi Vyden Co., I want to know more!';
 
-  /* Spec-sheet option card with corner registration marks */
+  const visualProgressIdx = step;
+
   const optionCard = (
     code: string,
     key: string,
@@ -198,108 +315,113 @@ export default function ServiceFinder() {
   ) => (
     <motion.button
       key={key}
-      initial={{ opacity: 0, y: 16 }}
+      type="button"
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: index * 0.07 }}
+      transition={{ duration: 0.3, delay: index * 0.05 }}
       onClick={() => pick(key, onPick)}
       onKeyDown={(e) => moveFocus(e, index, total, cols)}
-      className={`group relative text-left p-6 pt-7 transition-all duration-200 cursor-pointer border outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep ${
+      className={`group relative text-left p-5 pt-6 transition-all duration-200 cursor-pointer border outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep ${
         flashKey === key
-          ? 'bg-gold/25 border-gold scale-[1.02]'
-          : 'bg-white/[0.03] border-white/25 hover:border-gold hover:bg-gold/5 hover:-translate-y-0.5'
+          ? 'bg-white/15 border-gold scale-[1.01]'
+          : 'bg-white/[0.03] border-white/15 hover:border-white/45 hover:bg-white/[0.06] hover:-translate-y-0.5'
       }`}
     >
-      {/* corner registration marks */}
-      <span aria-hidden="true" className="absolute top-1.5 left-1.5 text-white/55 text-xs leading-none">+</span>
-      <span aria-hidden="true" className="absolute top-1.5 right-1.5 text-white/55 text-xs leading-none">+</span>
-      <span aria-hidden="true" className="absolute bottom-1.5 left-1.5 text-white/55 text-xs leading-none">+</span>
-      <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 text-white/55 text-xs leading-none">+</span>
-      <span className="absolute top-2 right-6 text-[0.6rem] tracking-[0.2em] text-white/50 font-mono">{code}</span>
+      <span aria-hidden="true" className="absolute top-1.5 left-1.5 text-white/30 text-xs leading-none">+</span>
+      <span aria-hidden="true" className="absolute top-1.5 right-1.5 text-white/30 text-xs leading-none">+</span>
+      <span aria-hidden="true" className="absolute bottom-1.5 left-1.5 text-white/30 text-xs leading-none">+</span>
+      <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 text-white/30 text-xs leading-none">+</span>
+      <span className="absolute top-2 right-5 text-[0.58rem] tracking-[0.2em] text-white/35 font-mono">{code}</span>
 
       <span className="flex items-start justify-between gap-3 mb-3">
         <span
-          className={`w-10 h-10 border flex items-center justify-center transition-colors ${
-            flashKey === key ? 'bg-gold text-navy-deep border-gold' : 'border-white/30 text-gold group-hover:bg-gold group-hover:text-navy-deep group-hover:border-gold'
+          className={`w-9 h-9 border flex items-center justify-center transition-colors ${
+            flashKey === key ? 'bg-gold text-navy-deep border-gold' : 'border-white/20 text-white/75 group-hover:border-white/50 group-hover:text-white'
           }`}
         >
-          <Icon size={19} strokeWidth={1.75} />
+          <Icon size={18} strokeWidth={1.75} />
         </span>
         <ArrowRight
-          size={16}
+          size={15}
           className={`mt-1 transition-all duration-200 ${
-            flashKey === key ? 'opacity-100 translate-x-0 text-gold' : 'opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-gold'
+            flashKey === key ? 'opacity-100 translate-x-0 text-gold' : 'opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-white/70'
           }`}
         />
       </span>
-      <span className={`font-serif text-xl transition-colors block mb-1 ${flashKey === key ? 'text-gold' : 'text-white group-hover:text-gold'}`}>
+      <span className={`font-serif text-xl transition-colors block mb-1 leading-snug ${flashKey === key ? 'text-gold' : 'text-white'}`}>
         {label}
       </span>
-      <span className="text-[0.75rem] text-white/65 font-light font-mono">{hint}</span>
+      <span className="text-[0.74rem] text-white/60 font-light">{hint}</span>
     </motion.button>
   );
 
   const pickChip = (label: string, target: number, title: string) => (
     <button
+      type="button"
       onClick={() => setStep(target)}
       title={title}
-      className="inline-flex items-center gap-2 text-[0.72rem] font-mono text-gold/90 bg-gold/10 border border-dashed border-gold/40 px-4 py-1.5 hover:bg-gold/20 transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
+      className="inline-flex items-center gap-2 text-[0.72rem] font-mono text-white/80 bg-white/[0.05] border border-white/20 px-3.5 py-1.5 hover:border-white/45 transition-colors cursor-pointer"
     >
-      <Check size={13} /> {label} <span className="text-gold/60 underline underline-offset-2">revise</span>
+      <Check size={13} className="text-gold" /> {label} <span className="text-white/45 underline underline-offset-2">change</span>
     </button>
   );
 
   const backBtn = (target: number) => (
     <button
+      type="button"
       onClick={() => setStep(target)}
-      className="inline-flex items-center gap-2 text-[0.72rem] font-mono text-white/60 uppercase tracking-[0.15em] hover:text-gold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
+      className="inline-flex items-center gap-2 text-[0.72rem] font-mono text-white/60 uppercase tracking-[0.15em] hover:text-gold transition-colors cursor-pointer"
     >
       <ArrowLeft size={14} /> Back
     </button>
   );
 
   return (
-    <section id="finder" className="relative py-24 px-[5%] overflow-hidden bg-navy-deep">
-      {/* blueprint grids: fine + major */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.055)_1px,transparent_1px)] bg-[size:22px_22px]"></div>
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.09)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.09)_1px,transparent_1px)] bg-[size:110px_110px]"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/70 pointer-events-none"></div>
+    <section id="finder" className="relative py-16 md:py-24 px-[5%] overflow-x-clip bg-navy-deep">
+      {/* Blueprint grids: fine + major */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:22px_22px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.085)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.085)_1px,transparent_1px)] bg-[size:110px_110px] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/70 pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto">
-        {/* header plate */}
+        {/* Header plate */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-3 mb-4 justify-center border border-white/25 px-5 py-2">
+          <div className="inline-flex items-center gap-3 mb-4 justify-center border border-white/20 px-5 py-2">
             <DraftingCompass size={15} className="text-gold" />
-            <span className="text-[0.7rem] font-mono text-white/80 uppercase tracking-[0.25em]">Vyden Drafting Room · Sheet 01</span>
+            <span className="text-[0.7rem] font-mono text-white/80 uppercase tracking-[0.25em]">Vyden Growth Blueprint</span>
             <Ruler size={15} className="text-gold" />
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-white leading-tight tracking-tight">
-            We Draft Your Growth Plan <em className="italic text-gold-light">in 30 Seconds.</em>
+            Get Your Tailored Growth Plan <em className="italic text-gold-light">in 30 Seconds.</em>
           </h2>
-          <p className="text-[0.78rem] font-mono text-white/60 tracking-[0.15em] mt-3 uppercase">Answer 3 survey lines — watch the drawing build itself</p>
+          <p className="text-xs sm:text-[0.78rem] font-mono text-white/55 tracking-[0.16em] mt-3 uppercase">
+            3 quick questions · Digital, traditional &amp; software matched to your business
+          </p>
         </div>
 
-        {/* progress rule */}
-        <div className="flex items-center justify-center gap-3 mb-10">
+        {/* Progress rule */}
+        <div className="flex items-center justify-center gap-4 mb-10">
           {stepLabels.map((label, i) => {
-            const done = step > i;
-            const current = step === i;
-            const clickable = i < step && step < 4;
+            const done = visualProgressIdx > i;
+            const current = visualProgressIdx === i;
+            const clickable = i < visualProgressIdx;
             return (
               <button
                 key={label}
+                type="button"
                 disabled={!clickable}
                 onClick={() => clickable && setStep(i)}
                 title={clickable ? `Back to ${label}` : label}
                 className={`group/prog flex flex-col items-center gap-1.5 ${clickable ? 'cursor-pointer' : 'cursor-default'}`}
               >
                 <span
-                  className={`h-[3px] rounded-full transition-all duration-500 ${done || current ? 'w-10 bg-gold' : 'w-6 bg-white/20'} ${
+                  className={`h-[3px] rounded-full transition-all duration-500 ${done || current ? 'w-12 bg-gold' : 'w-7 bg-white/20'} ${
                     clickable ? 'group-hover/prog:bg-gold-light' : ''
                   }`}
                 />
                 <span
-                  className={`text-[0.58rem] font-mono uppercase tracking-[0.2em] transition-colors ${
-                    current ? 'text-gold' : done ? 'text-white/70 group-hover/prog:text-gold' : 'text-white/45'
+                  className={`text-[0.6rem] font-mono uppercase tracking-[0.2em] transition-colors ${
+                    current ? 'text-gold' : done ? 'text-white/75 group-hover/prog:text-gold' : 'text-white/40'
                   }`}
                 >
                   {label}
@@ -310,21 +432,21 @@ export default function ServiceFinder() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-5 items-start">
-          {/* main sheet */}
-          <div className="relative bg-white/[0.04] border border-white/25 p-8 md:p-10 min-h-[420px] backdrop-blur-[1px]">
-            <span aria-hidden="true" className="absolute top-2 left-2 text-white/40 text-sm leading-none">+</span>
-            <span aria-hidden="true" className="absolute top-2 right-2 text-white/40 text-sm leading-none">+</span>
-            <span aria-hidden="true" className="absolute bottom-2 left-2 text-white/40 text-sm leading-none">+</span>
-            <span aria-hidden="true" className="absolute bottom-2 right-2 text-white/40 text-sm leading-none">+</span>
+          {/* Main drafting sheet */}
+          <div className="relative bg-white/[0.04] border border-white/20 p-6 sm:p-8 md:p-10 min-h-[420px] backdrop-blur-[1px]">
+            <span aria-hidden="true" className="absolute top-2 left-2 text-white/35 text-sm leading-none">+</span>
+            <span aria-hidden="true" className="absolute top-2 right-2 text-white/35 text-sm leading-none">+</span>
+            <span aria-hidden="true" className="absolute bottom-2 left-2 text-white/35 text-sm leading-none">+</span>
+            <span aria-hidden="true" className="absolute bottom-2 right-2 text-white/35 text-sm leading-none">+</span>
 
             <AnimatePresence mode="wait">
               {step === 0 && (
-                <motion.div key="step-0" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.35 }}>
-                  <p className="text-[0.7rem] font-mono text-gold uppercase tracking-[0.2em] mb-2">Survey line 1 of 3 — FIG. A</p>
-                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-8">What should this plan achieve?</h3>
+                <motion.div key="step-0" initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -32 }} transition={{ duration: 0.3 }}>
+                  <p className="text-[0.68rem] font-mono text-gold uppercase tracking-[0.22em] mb-2">Step 01 of 03</p>
+                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-7">What do you want to achieve first?</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {goals.map((g, i) =>
-                      optionCard(`A-0${i + 1}`, g.key, g.label, g.hint, g.icon, i, goals.length, 2, () => {
+                      optionCard(`01-${i + 1}`, g.key, g.label, g.hint, g.icon, i, goals.length, 2, () => {
                         setGoal(g.key);
                         setStep(1);
                       })
@@ -334,13 +456,13 @@ export default function ServiceFinder() {
               )}
 
               {step === 1 && (
-                <motion.div key="step-1" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.35 }}>
-                  <p className="text-[0.7rem] font-mono text-gold uppercase tracking-[0.2em] mb-2">Survey line 2 of 3 — FIG. B</p>
-                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">What are we drawing it for?</h3>
-                  <div className="flex flex-wrap gap-2 mb-8">{goalLabel && pickChip(goalLabel, 0, 'Revise your goal')}</div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <motion.div key="step-1" initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -32 }} transition={{ duration: 0.3 }}>
+                  <p className="text-[0.68rem] font-mono text-gold uppercase tracking-[0.22em] mb-2">Step 02 of 03</p>
+                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">What kind of business are you growing?</h3>
+                  <div className="flex flex-wrap gap-2 mb-6">{goalLabel && pickChip(goalLabel, 0, 'Change goal')}</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-7">
                     {businesses.map((b, i) =>
-                      optionCard(`B-0${i + 1}`, b.key, b.label, b.hint, b.icon, i, businesses.length, 2, () => {
+                      optionCard(`02-${i + 1}`, b.key, b.label, b.hint, b.icon, i, businesses.length, 2, () => {
                         setBusiness(b.key);
                         setStep(2);
                       })
@@ -351,16 +473,16 @@ export default function ServiceFinder() {
               )}
 
               {step === 2 && (
-                <motion.div key="step-2" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.35 }}>
-                  <p className="text-[0.7rem] font-mono text-gold uppercase tracking-[0.2em] mb-2">Survey line 3 of 3 — FIG. C</p>
-                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">At what scale do we build?</h3>
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {goalLabel && pickChip(goalLabel, 0, 'Revise your goal')}
-                    {businessLabel && pickChip(businessLabel, 1, 'Revise your business type')}
+                <motion.div key="step-2" initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -32 }} transition={{ duration: 0.3 }}>
+                  <p className="text-[0.68rem] font-mono text-gold uppercase tracking-[0.22em] mb-2">Step 03 of 03</p>
+                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">When are you looking to start?</h3>
+                  <div className="flex flex-wrap gap-2 mb-7">
+                    {goalLabel && pickChip(goalLabel, 0, 'Change goal')}
+                    {businessLabel && pickChip(businessLabel, 1, 'Change business type')}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                     {timelines.map((t, i) =>
-                      optionCard(`C-0${i + 1}`, t.key, t.label, t.hint, t.icon, i, timelines.length, 3, () => {
+                      optionCard(`03-${i + 1}`, t.key, t.label, t.hint, t.icon, i, timelines.length, 3, () => {
                         setTimeline(t.key);
                         setStep(3);
                       })
@@ -370,178 +492,165 @@ export default function ServiceFinder() {
                 </motion.div>
               )}
 
-              {/* drafting room */}
-              {step === 3 && (
-                <motion.div
-                  key="step-3"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex flex-col items-center justify-center text-center min-h-[320px]"
-                >
-                  <svg viewBox="0 0 220 140" className="w-56 h-auto mb-6" fill="none" aria-hidden="true">
-                    <motion.rect x="14" y="14" width="192" height="112" stroke="#c9a96e" strokeWidth="1.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
-                    <motion.line x1="14" y1="52" x2="206" y2="52" stroke="rgba(255,255,255,0.6)" strokeWidth="1" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.3 }} />
-                    <motion.line x1="110" y1="52" x2="110" y2="126" stroke="rgba(255,255,255,0.6)" strokeWidth="1" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8, delay: 0.7 }} />
-                    <motion.circle cx="110" cy="89" r="16" stroke="#c9a96e" strokeWidth="1.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: 0.9 }} />
-                  </svg>
-                  <p className="font-mono text-[0.75rem] text-white/85 uppercase tracking-[0.3em] mb-3">Drafting your plan — {draftPct}%</p>
-                  <div className="w-56 h-[3px] bg-white/25 overflow-hidden">
-                    <div className="h-full bg-gold transition-all duration-100" style={{ width: `${draftPct}%` }} />
-                  </div>
-                  <p className="font-mono text-[0.65rem] text-white/55 mt-4 tracking-widest">PLOTTING {planNo} · DO NOT DISTURB THE DRAFTSMAN</p>
-                </motion.div>
-              )}
-
-              {/* the stamped plan */}
-              {step === 4 && result && business && timeline && (
-                <motion.div key="step-4" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.4 }}>
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-                    <div>
-                      <p className="text-[0.7rem] font-mono text-gold uppercase tracking-[0.2em]">Approved plan — SHEET 02 / 02</p>
-                      <p className="text-[0.7rem] font-mono text-white/55 tracking-[0.15em] mt-1">REF {planNo}</p>
-                    </div>
-                    {/* approved stamp slam — inline so it can never cover the headline */}
-                    <motion.div
-                      initial={{ scale: 2.4, opacity: 0, rotate: -4 }}
-                      animate={{ scale: 1, opacity: 1, rotate: -12 }}
-                      transition={{ type: 'spring', stiffness: 320, damping: 17, delay: 0.9 }}
-                      className="border-[3px] border-gold px-4 py-2 bg-navy-deep/60 shrink-0"
-                      aria-hidden="true"
+              {/* Final tailored plan — shown immediately */}
+              {step === 3 && plan && businessLabel && (
+                <motion.div key="step-3" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}>
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <p className="text-[0.68rem] font-mono text-white/50 uppercase tracking-[0.24em]">
+                      Recommended Mix · {businessLabel}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={reset}
+                      className="inline-flex items-center gap-1.5 text-[0.7rem] font-mono text-white/55 uppercase tracking-[0.14em] hover:text-white transition-colors cursor-pointer"
                     >
-                      <p className="font-mono text-gold text-sm md:text-base font-bold tracking-[0.25em]">APPROVED</p>
-                      <p className="font-mono text-gold/80 text-[0.55rem] tracking-[0.3em] text-center">VYDEN · {today}</p>
-                    </motion.div>
+                      <RotateCcw size={13} /> Start Over
+                    </button>
                   </div>
-                  <h3 className="font-serif text-2xl md:text-4xl text-white mb-2 leading-tight">
-                    {result.title} <em className="italic text-gold-light">for your {businessLabel?.toLowerCase()}.</em>
-                  </h3>
-                  <p className="text-[0.78rem] font-mono text-white/70 tracking-wider mb-6">{timelineLines[timeline]}</p>
 
-                  <div className="space-y-3 mb-6">
-                    {result.services.map((service, i) => (
+                  <h3 className="font-serif text-2xl md:text-4xl text-white mb-6 leading-tight">
+                    {plan.headline} <em className="italic text-gold">for your {businessLabel.toLowerCase()}.</em>
+                  </h3>
+
+                  {/* Recommended services tailored to Goal + Business Type */}
+                  <div className="space-y-3 mb-7">
+                    {plan.services.map((service, i) => (
                       <motion.button
                         key={service.name}
-                        initial={{ opacity: 0, y: 14 }}
+                        type="button"
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.35, delay: 0.4 + i * 0.14 }}
-                        onClick={() => openInquiry(service.name)}
-                        className="group w-full text-left border border-white/25 bg-white/[0.03] p-5 hover:border-gold hover:bg-gold/5 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
+                        transition={{ duration: 0.3, delay: 0.06 + i * 0.07 }}
+                        onClick={() => openInquiry(service.name, briefSummary)}
+                        className="group w-full text-left border border-white/15 bg-white/[0.03] p-4 sm:p-5 hover:border-white/40 hover:bg-white/[0.06] transition-all cursor-pointer"
                       >
                         <span className="flex items-center justify-between gap-3 mb-1.5">
-                          <span className="font-mono text-[0.62rem] tracking-[0.2em] text-white/55">DETAIL {i + 1} · SPEC-{result.services.length - i}0{i + 1}</span>
-                          <span className="font-mono text-[0.68rem] text-gold tracking-widest">{service.match}% MATCH</span>
+                          <span className="font-mono text-[0.62rem] tracking-[0.2em] text-white/45">
+                            0{i + 1} · {service.pillar.toUpperCase()}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-mono text-[0.62rem] text-white/45 group-hover:text-white transition-colors uppercase tracking-widest">
+                            Inquire <ArrowRight size={11} />
+                          </span>
                         </span>
-                        <span className="font-serif text-lg text-white group-hover:text-gold transition-colors block leading-snug mb-2">
+                        <span className="font-serif text-xl text-white block leading-snug mb-1.5">
                           {service.name}
                         </span>
-                        <span className="block h-[5px] bg-white/20 mb-2 overflow-hidden">
-                          <motion.span
-                            className="block h-full bg-gold"
-                            initial={{ width: 0 }}
-                            animate={{ width: `${service.match}%` }}
-                            transition={{ duration: 0.8, delay: 0.6 + i * 0.14, ease: 'easeOut' }}
-                          />
+                        <span className="text-[0.8rem] text-white/65 font-light leading-relaxed block">
+                          {service.why}
                         </span>
-                        <span className="text-[0.76rem] text-white/65 font-light">{service.why}</span>
                       </motion.button>
                     ))}
                   </div>
 
-                  <p className="text-[0.8rem] font-mono text-gold leading-relaxed border border-dashed border-gold/50 bg-gold/5 p-4 mb-6">
-                    {businessTips[business]}
-                  </p>
-
-                  {/* title block */}
-                  <div className="grid grid-cols-2 md:grid-cols-4 border border-white/25 font-mono text-[0.65rem] mb-8">
-                    {[
-                      ['PROJECT', result.title],
-                      ['CLIENT', businessLabel ?? '—'],
-                      ['PRIORITY', timelineLabel ?? '—'],
-                      ['DRAWN', `${today} · VYDEN`],
-                    ].map(([k, v]) => (
-                      <div key={k} className="border-white/25 border-r last:border-r-0 p-3 [&:nth-child(2)]:border-r-0 md:[&:nth-child(2)]:border-r">
-                        <p className="text-white/55 tracking-[0.2em] mb-1">{k}</p>
-                        <p className="text-white leading-snug">{v}</p>
-                      </div>
-                    ))}
+                  {/* Practical 3-Phase Rollout Roadmap */}
+                  <div className="mb-7">
+                    <p className="font-mono text-[0.62rem] text-white/45 uppercase tracking-[0.24em] mb-3">
+                      Suggested Rollout
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {plan.roadmap.map((r) => (
+                        <div key={r.title} className="border border-white/12 bg-navy-mid/50 p-4">
+                          <p className="font-mono text-[0.6rem] text-white/50 uppercase tracking-[0.2em] mb-1">{r.phase}</p>
+                          <p className="font-serif text-base text-white mb-1">{r.title}</p>
+                          <p className="text-[0.74rem] text-white/55 font-light leading-relaxed">{r.detail}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-                    <button
-                      onClick={() => openInquiry(result.services[0].name)}
-                      data-cursor="START"
-                      className="inline-flex items-center gap-2.5 bg-gold text-navy-deep px-8 py-4 text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(201,169,110,0.3)] transition-all cursor-pointer"
+                  {/* Real matching Vyden Case Study proof */}
+                  {matchedClient && (
+                    <Link
+                      to={`/work/${matchedClient.slug}`}
+                      className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/15 bg-white/[0.03] hover:border-white/35 p-4 sm:p-5 mb-7 transition-colors"
                     >
-                      <Stamp size={16} /> Commission This Build
+                      <div>
+                        <p className="font-mono text-[0.6rem] text-white/50 uppercase tracking-[0.22em] mb-1">
+                          Relevant Work · {matchedClient.title}
+                        </p>
+                        <p className="text-[0.8rem] text-white/75 font-light leading-relaxed">
+                          {plan.caseStudyNote}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-mono text-white/80 group-hover:text-white uppercase tracking-[0.16em] shrink-0 group-hover:translate-x-1 transition-all">
+                        View Case Study <ArrowRight size={13} />
+                      </span>
+                    </Link>
+                  )}
+
+                  {/* Actions — pre-fills InquiryModal with their entire quiz brief */}
+                  <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => openInquiry(plan.services[0].name, briefSummary)}
+                      data-cursor="START"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold text-navy-deep px-7 py-3.5 rounded-sm text-[0.78rem] font-semibold uppercase tracking-[0.12em] hover:bg-gold-light hover:-translate-y-0.5 transition-all cursor-pointer"
+                    >
+                      Get This Plan <ArrowRight size={15} />
                     </button>
                     <a
                       href={`${SITE.whatsappUrl}?text=${encodeURIComponent(whatsappText)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-[0.75rem] font-mono text-white/60 uppercase tracking-[0.12em] hover:text-gold transition-colors"
+                      className="inline-flex items-center gap-2 text-[0.74rem] font-mono text-white/65 uppercase tracking-[0.14em] hover:text-white transition-colors py-2"
                     >
-                      <Send size={14} /> Discuss on WhatsApp
+                      <Send size={14} /> Send on WhatsApp
                     </a>
-                    <button
-                      onClick={reset}
-                      className="inline-flex items-center gap-2 text-[0.75rem] font-mono text-white/60 uppercase tracking-[0.12em] hover:text-gold transition-colors cursor-pointer"
-                    >
-                      <RotateCcw size={14} /> Redraw
-                    </button>
                   </div>
-
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* live drawing log — the profile that builds itself */}
-          <aside className="bg-navy-mid/70 border border-white/25 p-6 backdrop-blur-[1px] lg:sticky lg:top-28">
-            <p className="font-mono text-[0.65rem] text-gold uppercase tracking-[0.25em] mb-1">Drawing log</p>
-            <p className="font-mono text-[0.6rem] text-white/35 tracking-[0.2em] mb-5">REF {planNo}</p>
-            <div className="space-y-4 font-mono text-[0.75rem]">
+          {/* Right Panel: Live Growth Brief (compact bar on mobile/tablet, sticky sidebar on desktop) */}
+          <aside className="bg-navy-mid/75 border border-white/15 p-5 lg:p-6 lg:sticky lg:top-28">
+            <div className="flex items-center justify-between gap-3 mb-3 lg:block lg:mb-5">
+              <p className="font-mono text-[0.65rem] text-white/50 uppercase tracking-[0.25em] lg:mb-1">Your Brief</p>
+              <span className="lg:hidden inline-flex items-center gap-1.5 font-mono text-[0.6rem] text-white/45 tracking-[0.15em]">
+                <span className={`w-1.5 h-1.5 rounded-full ${step >= 3 ? 'bg-gold' : 'bg-white/30'}`} />
+                {step >= 3 ? 'READY' : `0${step + 1}/03`}
+              </span>
+              <p className="hidden lg:block text-[0.74rem] text-white/45 font-light">
+                Updates as you select — carried into your inquiry automatically.
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-3 lg:block lg:space-y-4 font-mono text-[0.7rem] lg:text-[0.74rem]">
               {[
-                { n: '01', k: 'OBJECTIVE', v: goalLabel },
-                { n: '02', k: 'SITE', v: businessLabel },
-                { n: '03', k: 'SCALE', v: timelineLabel },
+                { n: '01', k: 'GOAL', v: goalLabel },
+                { n: '02', k: 'BUSINESS', v: businessLabel },
+                { n: '03', k: 'TIMELINE', v: timelineLabel },
               ].map((row) => (
-                <div key={row.n} className="border-b border-dashed border-white/15 pb-3">
-                  <p className="text-white/35 tracking-[0.2em] text-[0.62rem] mb-1">
+                <div key={row.n} className="lg:border-b lg:border-white/10 lg:pb-3">
+                  <p className="text-white/40 tracking-[0.18em] text-[0.58rem] lg:text-[0.6rem] mb-1">
                     {row.n} · {row.k}
                   </p>
                   <AnimatePresence mode="wait">
                     {row.v ? (
                       <motion.p
                         key={row.v}
-                        initial={{ opacity: 0, x: 10 }}
+                        initial={{ opacity: 0, x: 8 }}
                         animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -10 }}
-                        transition={{ duration: 0.25 }}
-                        className="text-gold leading-snug"
+                        exit={{ opacity: 0, x: -8 }}
+                        transition={{ duration: 0.22 }}
+                        className="text-white leading-snug"
                       >
                         ✓ {row.v}
                       </motion.p>
                     ) : (
                       <motion.p key="blank" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-white/25">
-                        — awaiting survey —
+                        —
                       </motion.p>
                     )}
                   </AnimatePresence>
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex items-center gap-2 font-mono text-[0.62rem] text-white/35 tracking-[0.15em]">
-              <span className={`w-1.5 h-1.5 rounded-full ${step >= 4 ? 'bg-gold' : 'bg-white/25 animate-pulse'}`} />
-              {step >= 4 ? 'PLAN ISSUED' : step === 3 ? 'DRAFTING…' : 'SURVEY IN PROGRESS'}
+            <div className="hidden lg:flex mt-5 items-center gap-2 font-mono text-[0.62rem] text-white/45 tracking-[0.15em]">
+              <span className={`w-1.5 h-1.5 rounded-full ${step >= 3 ? 'bg-gold' : 'bg-white/30'}`} />
+              {step >= 3 ? 'PLAN READY' : `STEP 0${step + 1} OF 03`}
             </div>
           </aside>
         </div>
-
-        <p className="text-center text-[0.68rem] font-mono text-white/35 tracking-[0.15em] mt-8">
-          FREE · NO SIGNUP · 30 SECONDS · DRAWN AROUND YOUR ANSWERS
-        </p>
       </div>
     </section>
   );

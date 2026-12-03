@@ -48,9 +48,9 @@ export default function SoftwareTeaser() {
           {tools.map((tool, index) => (
             <div 
               key={tool}
-              className={`bg-off-white border-l-[3px] border-gold p-6 flex items-start gap-3 ${index === tools.length - 1 ? 'sm:col-span-2' : ''}`}
+              className={`bg-off-white border border-slate-200/80 p-6 flex items-baseline gap-3 ${index === tools.length - 1 ? 'sm:col-span-2' : ''}`}
             >
-              <span className="text-gold text-[0.6rem] mt-1.5 flex-shrink-0">✦</span>
+              <span className="font-mono text-[0.65rem] text-slate-400 flex-shrink-0">0{index + 1}</span>
               <span className="font-serif text-lg text-navy-deep leading-snug">{tool}</span>
             </div>
           ))}

@@ -23,35 +23,44 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10"
+          className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6 md:p-10"
         >
           <div
             onClick={onClose}
             className="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative w-full max-w-2xl bg-white rounded-sm shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 36 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full max-w-2xl bg-white rounded-t-2xl sm:rounded-sm shadow-2xl overflow-hidden flex flex-col max-h-[86dvh] sm:max-h-[82dvh]"
           >
-            <div className="p-6 flex items-center justify-between bg-off-white">
-              <h3 className="font-serif text-xl font-semibold text-navy-deep tracking-wide">{activeContent.title}</h3>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-off-white" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-slate-300" />
+            </div>
+            <div className="px-6 py-4 sm:py-5 flex items-center justify-between bg-off-white border-b border-slate-200/70 shrink-0">
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-navy-deep tracking-wide">{activeContent.title}</h3>
               <button
+                type="button"
                 onClick={onClose}
-                className="p-2 hover:bg-slate-200 rounded-full transition-colors text-navy-deep"
+                className="p-2 hover:bg-slate-200 rounded-full transition-colors text-navy-deep cursor-pointer"
                 aria-label="Close modal"
               >
                 <X size={20} />
               </button>
             </div>
-            <div className="p-8 overflow-y-auto custom-scrollbar">
+            <div
+              data-lenis-prevent
+              className="p-5 sm:p-8 overflow-y-auto overscroll-contain custom-scrollbar flex-1 min-h-0"
+            >
               {activeContent.body}
             </div>
-            <div className="p-6 bg-off-white flex justify-end">
+            <div className="px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom,0px))] bg-off-white border-t border-slate-200/70 flex justify-end shrink-0">
               <button
+                type="button"
                 onClick={onClose}
-                className="bg-navy-deep text-white px-6 py-2 rounded-sm text-xs font-semibold uppercase tracking-widest hover:bg-navy-mid transition-colors"
+                className="w-full sm:w-auto bg-navy-deep text-white px-6 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-widest hover:bg-navy-mid transition-colors cursor-pointer"
               >
                 Close
               </button>

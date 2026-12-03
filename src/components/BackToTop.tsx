@@ -24,7 +24,7 @@ export default function BackToTop() {
             else window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           aria-label="Back to top"
-          className="fixed bottom-20 left-7 z-[900] w-12 h-12 rounded-full border border-gold/50 bg-navy-deep/90 backdrop-blur-sm text-gold flex items-center justify-center hover:bg-gold hover:text-navy-deep transition-colors cursor-pointer lg:bottom-7"
+          className="fixed bottom-[calc(76px+env(safe-area-inset-bottom,0px))] right-4 z-[45] w-11 h-11 rounded-full border border-white/25 bg-navy-deep/90 backdrop-blur-sm text-white flex items-center justify-center hover:border-gold hover:text-gold transition-colors cursor-pointer lg:bottom-7 lg:left-7 lg:right-auto lg:w-12 lg:h-12 [@media(max-height:460px)_and_(orientation:landscape)]:bottom-4"
         >
           <ArrowUp size={20} />
         </motion.button>

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ExternalLink, Phone } from 'lucide-react';
 import { Link } from '../router';
@@ -12,6 +13,12 @@ export default function WorkDetailPage({ slug }: { slug: string }) {
   const project = getClientBySlug(slug);
   const published = getPublishedClients();
   const projectNo = published.findIndex((c) => c.slug === slug);
+
+  useEffect(() => {
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (t: unknown, o?: Record<string, unknown>) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    window.scrollTo(0, 0);
+  }, [slug]);
   usePageMeta(
     project ? `${project.title} — Case Study` : 'Case Study Not Found',
     project?.description

@@ -1,12 +1,15 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { Mail, Phone } from 'lucide-react';
+import { Mail, Phone, Check } from 'lucide-react';
 import { useInquiry } from '../inquiry';
+import { SITE } from '../data/site';
+import { useCopy } from '../hooks/useCopy';
 import Magnetic from '../motion/Magnetic';
 
 // The conclusion of the film: what-we-do → what-could-we-build → LET'S GROW.
 export default function CTA() {
   const openInquiry = useInquiry();
+  const { copiedKey, copy } = useCopy();
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -17,7 +20,7 @@ export default function CTA() {
   const vOpacity = useTransform(scrollYProgress, [0.35, 1], [0, 1]);
 
   return (
-    <section ref={sectionRef} id="contact" className="relative bg-gold py-28 px-[5%] text-center overflow-hidden">
+    <section ref={sectionRef} id="contact" className="relative bg-gold py-20 md:py-28 px-[5%] text-center overflow-hidden">
       {/* Pattern Overlay */}
       <div
         aria-hidden="true"
@@ -53,29 +56,39 @@ export default function CTA() {
           V
         </motion.p>
 
-        <p className="text-lg text-navy-deep/70 max-w-2xl mx-auto mb-11 font-light">
+        <p className="text-base sm:text-lg text-navy-deep/75 max-w-2xl mx-auto mb-9 sm:mb-11 font-light">
           Whether you're a startup or an established brand, we have the strategy, the team, and the tools to take you further.
         </p>
 
-        <div className="flex flex-wrap gap-4 justify-center">
-          <Magnetic className="inline-flex">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 justify-center max-w-md sm:max-w-none mx-auto">
+          <Magnetic className="w-full sm:w-auto sm:inline-flex">
             <button
               onClick={() => openInquiry()}
               data-cursor="START"
-              className="inline-flex items-center gap-2.5 bg-navy-deep text-white px-8 py-4 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-navy-mid hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(13,30,51,0.3)] transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-navy-deep text-white px-8 py-4 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-navy-mid hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(13,30,51,0.3)] transition-all cursor-pointer"
             >
               <Phone size={18} />
               Start a Project
             </button>
           </Magnetic>
-          <Magnetic className="inline-flex">
-            <a
-              href="mailto:vyden.co@gmail.com"
-              className="inline-flex items-center gap-2.5 bg-navy-deep text-white px-8 py-4 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-navy-mid hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(13,30,51,0.3)] transition-all"
+          <Magnetic className="w-full sm:w-auto sm:inline-flex">
+            <button
+              type="button"
+              onClick={() => copy('cta-email', SITE.email)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-navy-deep text-white px-8 py-4 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] hover:bg-navy-mid hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(13,30,51,0.3)] transition-all cursor-pointer"
             >
-              <Mail size={18} />
-              Send Us an Email
-            </a>
+              {copiedKey === 'cta-email' ? (
+                <>
+                  <Check size={18} className="text-gold" />
+                  Email Copied ({SITE.email})
+                </>
+              ) : (
+                <>
+                  <Mail size={18} />
+                  Copy Email
+                </>
+              )}
+            </button>
           </Magnetic>
         </div>
       </motion.div>

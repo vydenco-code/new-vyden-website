@@ -68,6 +68,7 @@ export default function App() {
   });
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
+  const [defaultRequirements, setDefaultRequirements] = useState('');
   const [loading, setLoading] = useState(() => {
     try {
       const isHome = (window.location.pathname.replace(/\/+$/, '') || '/') === '/';
@@ -85,14 +86,16 @@ export default function App() {
     setLegalModal({ ...legalModal, isOpen: false });
   };
 
-  const openInquiry = (serviceName: string = '') => {
+  const openInquiry = (serviceName: string = '', requirements: string = '') => {
     setSelectedService(serviceName);
+    setDefaultRequirements(requirements);
     setIsInquiryOpen(true);
   };
 
   const closeInquiry = () => {
     setIsInquiryOpen(false);
     setSelectedService('');
+    setDefaultRequirements('');
   };
 
   // Lenis buttery smooth scroll, kept in sync with ScrollTrigger.
@@ -181,6 +184,7 @@ export default function App() {
             isOpen={isInquiryOpen} 
             onClose={closeInquiry} 
             defaultService={selectedService}
+            defaultRequirements={defaultRequirements}
           />
         </div>
       </InquiryContext.Provider>

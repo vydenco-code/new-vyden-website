@@ -8,7 +8,7 @@ export default function WhatsAppFloat() {
       href={SITE.whatsappMessageUrl} 
       target="_blank" 
       rel="noopener noreferrer"
-      className="hidden lg:flex fixed bottom-7 right-7 w-14 h-14 bg-[#25D366] rounded-full items-center justify-center text-white shadow-[0_4px_20px_rgba(37,211,102,0.4)] z-[900] transition-all group"
+      className="hidden lg:flex fixed bottom-7 right-7 w-14 h-14 bg-[#25D366] rounded-full items-center justify-center text-white shadow-[0_4px_20px_rgba(37,211,102,0.4)] z-[45] transition-all group"
       aria-label="Chat on WhatsApp"
       whileHover={{ 
         scale: 1.15,

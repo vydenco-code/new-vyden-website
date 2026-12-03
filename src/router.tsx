@@ -43,21 +43,38 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     }
 
     const [pathname, hash] = to.split('#');
-    if (pathname && pathname !== currentPath()) {
+    const normalizedTarget = pathname ? pathname.replace(/\/+$/, '') || '/' : currentPath();
+
+    if (pathname && normalizedTarget !== currentPath()) {
       window.history.pushState({}, '', to);
       setPath(currentPath());
       window.dispatchEvent(new CustomEvent("route-change", { detail: { path: currentPath() } }));
       if (lenis) lenis.scrollTo(0, { immediate: true });
       else window.scrollTo(0, 0);
+    } else if (!hash) {
+      // Already on this route (e.g. clicking the Vyden logo or active nav link) → smoothly scroll to top.
+      if (window.location.hash) {
+        window.history.replaceState({}, '', normalizedTarget);
+      }
+      if (lenis) lenis.scrollTo(0, { duration: 0.7 });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     if (hash) {
-      setTimeout(() => {
+      let attempts = 0;
+      const scrollToHash = () => {
         const el = document.getElementById(hash);
-        if (!el) return;
-        if (lenis) lenis.scrollTo(el, { offset: -72 });
-        else el.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
+        if (el) {
+          if (lenis) lenis.scrollTo(el, { offset: -72 });
+          else el.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        if (attempts < 25) {
+          attempts += 1;
+          setTimeout(scrollToHash, 80);
+        }
+      };
+      setTimeout(scrollToHash, 100);
     }
   }, []);
 

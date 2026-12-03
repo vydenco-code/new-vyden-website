@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Globe, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, Clock, Copy, Check } from 'lucide-react';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon';
 import InquiryForm from '../components/InquiryForm';
 import PageHeader from '../components/PageHeader';
@@ -6,8 +6,10 @@ import FAQAccordion from '../components/FAQAccordion';
 import { generalFAQs } from '../data/faqs';
 import { SITE, socialLinks } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { useCopy } from '../hooks/useCopy';
 
 export default function ContactPage() {
+  const { copiedKey, copy } = useCopy();
   usePageMeta('Contact Us', 'Call, WhatsApp or email Vyden Co. — a full-service marketing and software agency based in Kolkata, serving clients globally.');
 
   return (
@@ -22,38 +24,72 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
           {/* Contact Info */}
           <div>
-            <div className="space-y-5 mb-10">
-              <a href={`tel:${SITE.phoneRaw}`} className="flex items-start gap-4 bg-white border-l-[3px] border-gold p-5 rounded-r-sm shadow-sm hover:-translate-y-0.5 transition-transform group">
-                <div className="w-11 h-11 rounded-sm bg-navy-deep/5 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/15 transition-colors">
-                  <Phone size={18} className="text-navy-deep" />
+            <div className="space-y-4 mb-10">
+              <button
+                type="button"
+                onClick={() => copy('phone', SITE.phoneDisplay)}
+                className="w-full text-left flex items-center justify-between gap-4 bg-white border border-slate-200 p-5 rounded-sm shadow-xs hover:border-navy-deep/30 transition-colors group cursor-pointer"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-sm bg-navy-deep/5 flex items-center justify-center flex-shrink-0">
+                    <Phone size={18} className="text-navy-deep" />
+                  </div>
+                  <div>
+                    <p className="text-[0.65rem] uppercase tracking-widest text-slate-400 font-bold mb-1">Call Us</p>
+                    <p className="text-navy-deep text-sm">{SITE.phoneDisplay}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[0.65rem] uppercase tracking-widest text-slate-400 font-bold mb-1">Call Us</p>
-                  <p className="text-navy-deep text-sm">{SITE.phoneDisplay}</p>
-                </div>
-              </a>
+                <span className="inline-flex items-center gap-1.5 text-[0.68rem] uppercase tracking-wider text-slate-400 group-hover:text-navy-deep transition-colors">
+                  {copiedKey === 'phone' ? (
+                    <span className="inline-flex items-center gap-1 text-navy-deep font-medium">
+                      <Check size={14} className="text-gold" /> Copied
+                    </span>
+                  ) : (
+                    <>
+                      <Copy size={14} /> Copy
+                    </>
+                  )}
+                </span>
+              </button>
 
-              <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 bg-white border-l-[3px] border-wa-green p-5 rounded-r-sm shadow-sm hover:-translate-y-0.5 transition-transform group">
-                <div className="w-11 h-11 rounded-sm bg-navy-deep/5 flex items-center justify-center flex-shrink-0 group-hover:bg-wa-green/15 transition-colors">
-                  <WhatsAppIcon size={18} className="text-navy-deep" />
+              <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 bg-white border border-slate-200 p-5 rounded-sm shadow-xs hover:border-wa-green/50 transition-colors group">
+                <div className="w-11 h-11 rounded-sm bg-navy-deep/5 flex items-center justify-center flex-shrink-0 group-hover:bg-wa-green/10 transition-colors">
+                  <WhatsAppIcon size={18} className="text-navy-deep group-hover:text-wa-green transition-colors" />
                 </div>
                 <div>
                   <p className="text-[0.65rem] uppercase tracking-widest text-slate-400 font-bold mb-1">WhatsApp</p>
-                  <p className="text-navy-deep text-sm">Chat with us instantly</p>
+                  <p className="text-navy-deep text-sm">Message us directly</p>
                 </div>
               </a>
 
-              <a href={`mailto:${SITE.email}`} className="flex items-start gap-4 bg-white border-l-[3px] border-gold p-5 rounded-r-sm shadow-sm hover:-translate-y-0.5 transition-transform group">
-                <div className="w-11 h-11 rounded-sm bg-navy-deep/5 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/15 transition-colors">
-                  <Mail size={18} className="text-navy-deep" />
+              <button
+                type="button"
+                onClick={() => copy('email', SITE.email)}
+                className="w-full text-left flex items-center justify-between gap-4 bg-white border border-slate-200 p-5 rounded-sm shadow-xs hover:border-navy-deep/30 transition-colors group cursor-pointer"
+              >
+                <div className="flex items-start gap-4 min-w-0">
+                  <div className="w-11 h-11 rounded-sm bg-navy-deep/5 flex items-center justify-center flex-shrink-0">
+                    <Mail size={18} className="text-navy-deep" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[0.65rem] uppercase tracking-widest text-slate-400 font-bold mb-1">Email Us</p>
+                    <p className="text-navy-deep text-sm truncate">{SITE.email}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[0.65rem] uppercase tracking-widest text-slate-400 font-bold mb-1">Email Us</p>
-                  <p className="text-navy-deep text-sm">{SITE.email}</p>
-                </div>
-              </a>
+                <span className="inline-flex items-center gap-1.5 text-[0.68rem] uppercase tracking-wider text-slate-400 group-hover:text-navy-deep transition-colors shrink-0">
+                  {copiedKey === 'email' ? (
+                    <span className="inline-flex items-center gap-1 text-navy-deep font-medium">
+                      <Check size={14} className="text-gold" /> Copied
+                    </span>
+                  ) : (
+                    <>
+                      <Copy size={14} /> Copy
+                    </>
+                  )}
+                </span>
+              </button>
 
-              <div className="flex items-start gap-4 bg-white border-l-[3px] border-navy-deep/30 p-5 rounded-r-sm shadow-sm">
+              <div className="flex items-start gap-4 bg-white border border-slate-200 p-5 rounded-sm shadow-xs">
                 <div className="w-11 h-11 rounded-sm bg-navy-deep/5 flex items-center justify-center flex-shrink-0">
                   <MapPin size={18} className="text-navy-deep" />
                 </div>
@@ -64,7 +100,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 bg-white border-l-[3px] border-gold p-5 rounded-r-sm shadow-sm">
+              <div className="flex items-start gap-4 bg-white border border-slate-200 p-5 rounded-sm shadow-xs">
                 <div className="w-11 h-11 rounded-sm bg-navy-deep/5 flex items-center justify-center flex-shrink-0">
                   <Clock size={18} className="text-navy-deep" />
                 </div>
@@ -94,7 +130,7 @@ export default function ContactPage() {
           </div>
 
           {/* Form */}
-          <div className="bg-white rounded-sm shadow-lg p-8 md:p-12">
+          <div className="bg-white rounded-sm shadow-lg p-5 sm:p-8 md:p-12">
             <InquiryForm />
           </div>
         </div>
@@ -107,7 +143,7 @@ export default function ContactPage() {
             title="Vyden Co. Location — Kolkata, West Bengal"
             src="https://www.google.com/maps?q=Kolkata%2C+West+Bengal%2C+India&z=12&output=embed"
             width="100%"
-            height="350"
+            className="h-[260px] sm:h-[350px] w-full block"
             style={{ border: 0 }}
             allowFullScreen
             loading="lazy"

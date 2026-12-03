@@ -1,4 +1,5 @@
 import Hero from '../components/Hero';
+import Stats from '../components/Stats';
 import Story from '../components/Story';
 import ServiceOrbit from '../components/ServiceOrbit';
 import SoftwareTeaser from '../components/SoftwareTeaser';
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Stats />
       <Story staticMode />
       <ServiceOrbit />
       <SoftwareTeaser />

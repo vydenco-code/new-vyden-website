@@ -19,13 +19,18 @@
     /* Native smooth scroll OFF — Lenis owns scrolling (they fight otherwise). */
     scroll-behavior: auto;
     overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply font-sans bg-off-white text-slate-800 antialiased;
     overflow-x: clip;
-    padding-bottom: 72px;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
   @media (min-width: 1024px) {
+    body { padding-bottom: 0; }
+  }
+  /* Short landscape phones: reclaim vertical height */
+  @media (max-height: 460px) and (orientation: landscape) and (max-width: 1023px) {
     body { padding-bottom: 0; }
   }
   
@@ -54,17 +59,25 @@
 }
 
 @layer utilities {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201, 169, 110, 0.55) transparent;
+  }
   .custom-scrollbar::-webkit-scrollbar {
-    width: 4px;
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-button {
+    display: none;
   }
   .custom-scrollbar::-webkit-scrollbar-track {
-    @apply bg-transparent;
+    background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-gold/30 rounded-full;
+    background-color: rgba(201, 169, 110, 0.45);
+    border-radius: 9999px;
   }
   .custom-scrollbar:hover::-webkit-scrollbar-thumb {
-    @apply bg-gold/60;
+    background-color: rgba(201, 169, 110, 0.75);
   }
 
   /* Giant outlined display type (hero backdrop + footer sign-off) */

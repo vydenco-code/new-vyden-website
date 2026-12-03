@@ -6,7 +6,7 @@ export interface FAQ {
 export const serviceFAQs: FAQ[] = [
   {
     question: "What makes Vyden Co. different from other agencies?",
-    answer: "We combine full-service digital marketing with custom software under one roof — so your strategy and tools are built to work together, not in silos. Based in India, serving brands worldwide."
+    answer: "We combine digital marketing, traditional outdoor advertising, and custom internal software under one roof — so your strategy, campaigns, and tools are built to work together, not in silos. Based in India, serving brands worldwide."
   },
   {
     question: "How long does a typical campaign take?",

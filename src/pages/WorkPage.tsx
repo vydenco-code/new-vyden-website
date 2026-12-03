@@ -125,7 +125,7 @@ export default function WorkPage() {
           pmx.set(e.clientX);
           pmy.set(e.clientY);
         }}
-        className="bg-navy-mid py-24 overflow-hidden lg:min-h-screen lg:flex lg:flex-col lg:justify-center"
+        className="bg-navy-mid py-14 lg:py-24 overflow-hidden lg:min-h-screen lg:flex lg:flex-col lg:justify-center"
       >
         <div className="px-[5%] mb-10 flex items-center justify-between gap-4">
           <p className="text-sm sm:text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">
@@ -298,7 +298,7 @@ function WorkCard({ project, index, onPreview }: { project: Client; index: numbe
           <div aria-hidden="true" className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-gold/25 to-transparent z-10 pointer-events-none" />
           <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gold z-20"></div>
         </div>
-        <div className="p-8">
+        <div className="p-6 sm:p-8">
           <span className="inline-block text-[0.65rem] font-semibold text-gold uppercase tracking-[0.2em] mb-3">{project.tag}</span>
           <h3
             className="font-serif text-2xl font-semibold text-white mb-2.5"
@@ -310,8 +310,8 @@ function WorkCard({ project, index, onPreview }: { project: Client; index: numbe
           <p className="text-[0.82rem] text-white/50 leading-relaxed mb-5 font-light">{project.description}</p>
           <ul className="space-y-2 mb-6">
             {project.results.slice(0, 4).map((result, i) => (
-              <li key={i} className="text-[0.78rem] text-white/65 flex items-start gap-2 leading-relaxed font-light">
-                <span className="text-gold text-[0.6rem] mt-1.5 flex-shrink-0">✦</span>
+              <li key={i} className="text-[0.78rem] text-white/65 flex items-start gap-2.5 leading-relaxed font-light">
+                <span className="text-white/30 flex-shrink-0">—</span>
                 {result}
               </li>
             ))}

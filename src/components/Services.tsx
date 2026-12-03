@@ -58,7 +58,7 @@ export default function Services() {
         ))}
 
         {/* Spanning Custom Software card — completes the final row cleanly on sm (2), lg (3), and xl (4) */}
-        <div className="sm:col-span-1 lg:col-span-2 xl:col-span-3 min-h-[310px] rounded-sm border border-gold/40 bg-gradient-to-br from-navy-mid via-navy-mid to-navy-light/80 p-8 flex flex-col justify-between relative overflow-hidden">
+        <div className="sm:col-span-1 lg:col-span-2 xl:col-span-3 min-h-[250px] sm:min-h-[310px] rounded-sm border border-white/15 bg-navy-mid/70 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
           <div className="relative z-10 max-w-xl">
             <div className="inline-flex items-center gap-2.5 mb-3">
               <div className="w-5 h-[1px] bg-gold"></div>
@@ -141,8 +141,8 @@ function ServiceCard({ service, isActive, onToggle, onClose }: ServiceCardProps)
         <Spotlight x={pos.x} y={pos.y} />
 
         {!isActive && (
-          <div className="relative z-10 flex flex-col items-center text-center p-7 h-[310px]">
-            <h3 className="font-serif text-xl font-semibold text-white mb-2.5 leading-snug min-h-[3.25rem] flex items-center justify-center">
+          <div className="relative z-10 flex flex-col items-center text-center p-6 sm:p-7 min-h-[230px] sm:h-[310px]">
+            <h3 className="font-serif text-xl font-semibold text-white mb-2.5 leading-snug sm:min-h-[3.25rem] flex items-center justify-center">
               {service.title}
             </h3>
             <p className="text-[0.82rem] text-white/55 leading-relaxed font-light line-clamp-4">

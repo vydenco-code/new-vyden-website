@@ -10,7 +10,7 @@ interface PageHeaderProps {
 
 export default function PageHeader({ label, title, description, pattern, children }: PageHeaderProps) {
   return (
-    <div className="bg-navy-deep pt-36 pb-20 px-[5%] relative overflow-hidden">
+    <div className="bg-navy-deep pt-28 pb-14 md:pt-36 md:pb-20 px-[5%] relative overflow-hidden">
       {pattern && (
         <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(rgba(201,169,110,1)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,1)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
       )}
