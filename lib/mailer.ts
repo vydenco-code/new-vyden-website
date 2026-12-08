@@ -2,6 +2,7 @@ import nodemailer from "nodemailer";
 import { z } from "zod";
 
 export const INQUIRY_RECIPIENT_FALLBACK = "vyden.co@gmail.com";
+export const RESEND_FROM_FALLBACK = "Vyden Co. <onboarding@resend.dev>";
 
 // Small HTML escaper — prevents email HTML injection from user input.
 function escapeHtml(value: string): string {
@@ -123,7 +124,37 @@ Requirements/Doubts: ${data.requirements || "N/A"}
 }
 
 export function hasEmailCredentials(): boolean {
-  return Boolean(process.env.EMAIL_USER && process.env.EMAIL_PASS);
+  return Boolean(
+    process.env.RESEND_API_KEY || (process.env.EMAIL_USER && process.env.EMAIL_PASS)
+  );
+}
+
+async function sendViaResend(mail: ReturnType<typeof buildInquiryMail>): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error("Missing RESEND_API_KEY");
+  }
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: sanitizeHeader(process.env.RESEND_FROM || RESEND_FROM_FALLBACK),
+      to: [mail.to],
+      reply_to: mail.replyTo,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
+    }),
+  });
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(`Resend API error (${response.status})${detail ? `: ${detail.slice(0, 200)}` : ""}`);
+  }
 }
 
 export async function sendInquiryEmail(raw: unknown): Promise<void> {
@@ -133,5 +164,10 @@ export async function sendInquiryEmail(raw: unknown): Promise<void> {
     console.warn("Honeypot triggered — inquiry dropped.");
     return;
   }
-  await createTransporter().sendMail(buildInquiryMail(data));
+  const mail = buildInquiryMail(data);
+  if (process.env.RESEND_API_KEY) {
+    await sendViaResend(mail);
+    return;
+  }
+  await createTransporter().sendMail(mail);
 }

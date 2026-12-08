@@ -1,6 +1,6 @@
-import { hasEmailCredentials, isAllowedOrigin, sendInquiryEmail, validateInquiry } from "../lib/mailer";
+import { hasEmailCredentials, isAllowedOrigin, sendInquiryEmail, validateInquiry } from "../lib/mailer.js";
 import { ZodError } from "zod";
-import type { InquiryData } from "../lib/mailer";
+import type { InquiryData } from "../lib/mailer.js";
 
 const MAX_BODY_BYTES = 10 * 1024;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -10,7 +10,7 @@ const ipHits = new Map<string, { count: number; resetAt: number }>();
 interface ApiRequest {
   method?: string;
   headers?: Record<string, string | string[] | undefined>;
-  body: (InquiryData & { website?: string }) | undefined;
+  body: (InquiryData & { website?: string }) | string | undefined;
 }
 
 interface ApiResponse {
@@ -73,9 +73,18 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(413).json({ message: "Payload too large" });
   }
 
+  let parsedBody: unknown = req.body;
   let bodyBytes = 0;
   try {
-    bodyBytes = Buffer.byteLength(JSON.stringify(req.body ?? {}), "utf8");
+    if (typeof req.body === "string") {
+      bodyBytes = Buffer.byteLength(req.body, "utf8");
+      if (bodyBytes > MAX_BODY_BYTES) {
+        return res.status(413).json({ message: "Payload too large" });
+      }
+      parsedBody = req.body.trim() ? JSON.parse(req.body) : {};
+    } else {
+      bodyBytes = Buffer.byteLength(JSON.stringify(req.body ?? {}), "utf8");
+    }
   } catch {
     return res.status(400).json({ message: "Invalid request body" });
   }
@@ -84,7 +93,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    const data = validateInquiry(req.body);
+    const data = validateInquiry(parsedBody);
     if (data.website) {
       return res.status(200).json({ success: true });
     }
