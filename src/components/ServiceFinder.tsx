@@ -344,7 +344,7 @@ export default function ServiceFinder() {
         <ArrowRight
           size={15}
           className={`mt-1 transition-all duration-200 ${
-            flashKey === key ? 'opacity-100 translate-x-0 text-gold' : 'opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-white/70'
+            flashKey === key ? 'opacity-100 translate-x-0 text-gold' : 'opacity-60 lg:opacity-0 lg:-translate-x-2 lg:group-hover:opacity-100 lg:group-hover:translate-x-0 text-white/70'
           }`}
         />
       </span>
@@ -400,7 +400,7 @@ export default function ServiceFinder() {
         </div>
 
         {/* Progress rule */}
-        <div className="flex items-center justify-center gap-4 mb-10">
+        <div className="flex items-center justify-center gap-2.5 sm:gap-4 mb-10">
           {stepLabels.map((label, i) => {
             const done = visualProgressIdx > i;
             const current = visualProgressIdx === i;
@@ -415,12 +415,12 @@ export default function ServiceFinder() {
                 className={`group/prog flex flex-col items-center gap-1.5 ${clickable ? 'cursor-pointer' : 'cursor-default'}`}
               >
                 <span
-                  className={`h-[3px] rounded-full transition-all duration-500 ${done || current ? 'w-12 bg-gold' : 'w-7 bg-white/20'} ${
+                  className={`h-[3px] rounded-full transition-all duration-500 ${done || current ? 'w-8 sm:w-12 bg-gold' : 'w-5 sm:w-7 bg-white/20'} ${
                     clickable ? 'group-hover/prog:bg-gold-light' : ''
                   }`}
                 />
                 <span
-                  className={`text-[0.6rem] font-mono uppercase tracking-[0.2em] transition-colors ${
+                  className={`text-[0.6rem] font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] transition-colors ${
                     current ? 'text-gold' : done ? 'text-white/75 group-hover/prog:text-gold' : 'text-white/40'
                   }`}
                 >
@@ -614,7 +614,7 @@ export default function ServiceFinder() {
                 Updates as you select — carried into your inquiry automatically.
               </p>
             </div>
-            <div className="grid grid-cols-3 gap-3 lg:block lg:space-y-4 font-mono text-[0.7rem] lg:text-[0.74rem]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:block lg:space-y-4 font-mono text-[0.7rem] lg:text-[0.74rem]">
               {[
                 { n: '01', k: 'GOAL', v: goalLabel },
                 { n: '02', k: 'BUSINESS', v: businessLabel },

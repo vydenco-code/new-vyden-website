@@ -1,10 +1,13 @@
-import { motion } from 'motion/react';
+import { useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../router';
 import { getFeaturedClients } from '../data/clients';
 
 export default function ClientStrip() {
   const clients = getFeaturedClients(5);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const revealed = useInView(stripRef, { once: true, amount: 0.1 });
 
   return (
     <section className="bg-off-white py-20 px-[5%]">
@@ -26,10 +29,10 @@ export default function ClientStrip() {
         </Link>
       </div>
 
-      <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-[5%] px-[5%] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-4">
+      <div ref={stripRef} className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-[5%] px-[5%] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-4">
         {clients.map((client, index) => (
           <div key={client.slug} className="w-[62vw] max-w-[230px] shrink-0 snap-start sm:w-auto sm:max-w-none">
-            <RevealMask index={index}>
+            <RevealMask index={index} revealed={revealed}>
               <Link to={`/work/${client.slug}`} data-cursor="VIEW" className="block group">
                 <div className={`relative h-28 sm:h-32 p-4 flex items-center justify-center overflow-hidden border transition-all group-hover:-translate-y-1 group-hover:shadow-[0_16px_40px_rgba(13,30,51,0.08)] ${client.logoBg === 'dark' ? 'bg-black border-black group-hover:border-gold/80' : 'bg-white border-slate-100 group-hover:border-gold/60'}`}>
                   {client.logoBg !== 'dark' && (
@@ -63,25 +66,23 @@ export default function ClientStrip() {
   );
 }
 
-// Gold block sweeps across, unveiling the logo mid-swipe.
-function RevealMask({ children, index }: { children: React.ReactNode; index: number }) {
-  const delay = index * 0.1;
+// Gold block sweeps across once the strip enters view, avoiding hidden off-screen swipe cards.
+function RevealMask({ children, index, revealed }: { children: React.ReactNode; index: number; revealed: boolean }) {
+  const delay = Math.min(index, 2) * 0.08;
   return (
     <div className="relative overflow-hidden">
       <motion.div
         initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.01, delay: delay + 0.28 }}
+        animate={revealed ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.01, delay: delay + 0.24 }}
       >
         {children}
       </motion.div>
       <motion.div
         aria-hidden="true"
         initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: [0, 1, 1, 0] }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.7, delay, ease: 'easeInOut', times: [0, 0.4, 0.6, 1] }}
+        animate={revealed ? { scaleX: [0, 1, 1, 0] } : { scaleX: 0 }}
+        transition={{ duration: 0.65, delay, ease: 'easeInOut', times: [0, 0.4, 0.6, 1] }}
         className="absolute inset-0 bg-gold z-30 pointer-events-none"
         style={{ transformOrigin: 'left' }}
       />

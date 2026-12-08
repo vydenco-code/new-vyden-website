@@ -36,7 +36,7 @@ export default function Hero() {
   const line3Y = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 56]);
 
   return (
-    <section id="home" ref={sectionRef} className="relative min-h-[100dvh] [@media(max-height:540px)_and_(orientation:landscape)]:min-h-0 flex items-center px-[5%] pt-24 pb-12 sm:pt-28 sm:pb-16 overflow-hidden bg-navy-deep">
+    <section id="home" ref={sectionRef} className="relative min-h-[100dvh] [@media(max-height:540px)_and_(orientation:landscape)]:min-h-0 flex items-center px-[5%] pt-24 pb-20 sm:pt-28 sm:pb-16 overflow-hidden bg-navy-deep">
       {/* Background Elements */}
       <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-navy-deep via-navy-deep to-navy-mid"></div>
@@ -128,13 +128,13 @@ export default function Hero() {
           </motion.div>
 
           {/* Mobile & tablet horizontal services strip */}
-          <div className="lg:hidden mt-8 -mx-[5%] px-[5%] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="lg:hidden mt-8 -mx-[5%] px-[5%] overflow-x-auto snap-x touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="flex gap-2.5 w-max pb-1">
               {services.map((service) => (
                 <Link
                   key={service}
                   to={service === 'Custom Internal Software' ? '/software' : '/services'}
-                  className="shrink-0 bg-white/[0.04] border border-white/15 px-3.5 py-2 rounded-sm text-xs text-white/80 whitespace-nowrap active:border-gold active:text-gold transition-colors"
+                  className="snap-start shrink-0 bg-white/[0.04] border border-white/15 px-3.5 py-2 rounded-sm text-xs text-white/80 whitespace-nowrap active:border-gold active:text-gold transition-colors"
                 >
                   {service}
                 </Link>

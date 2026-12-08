@@ -61,6 +61,10 @@ export default function Services() {
             onClose={() => {
               setActiveIndex((cur) => (cur === index && pinnedIndex !== index ? null : cur));
             }}
+            onDismiss={() => {
+              setPinnedIndex(null);
+              setActiveIndex(null);
+            }}
           />
         ))}
 
@@ -105,9 +109,10 @@ interface ServiceCardProps {
   isActive: boolean;
   onToggle: () => void;
   onClose: () => void;
+  onDismiss: () => void;
 }
 
-function ServiceCard({ service, isActive, onToggle, onClose }: ServiceCardProps) {
+function ServiceCard({ service, isActive, onToggle, onClose, onDismiss }: ServiceCardProps) {
   const openInquiry = useInquiry();
   const { ref, pos, onMouseMove } = useSpotlight<HTMLDivElement>();
   const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -180,9 +185,9 @@ function ServiceCard({ service, isActive, onToggle, onClose }: ServiceCardProps)
           <div className="relative z-10 p-7 cursor-default" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
-              onClick={onClose}
+              onClick={onDismiss}
               aria-label={`Close ${service.title}`}
-              className="absolute top-4 right-4 p-1.5 text-white/40 hover:text-gold transition-colors cursor-pointer"
+              className="absolute top-3 right-3 min-w-[40px] min-h-[40px] flex items-center justify-center text-white/40 hover:text-gold transition-colors cursor-pointer"
             >
               <X size={16} />
             </button>

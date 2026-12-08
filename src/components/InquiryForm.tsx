@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { motion } from 'motion/react';
 import { Send, CheckCircle2, Loader2 } from 'lucide-react';
@@ -52,6 +52,7 @@ export default function InquiryForm({
   onDone,
   compact = false,
 }: InquiryFormProps) {
+  const uid = useId();
   const [formData, setFormData] = useState({
     fullName: '',
     contactNumber: '',
@@ -207,12 +208,13 @@ export default function InquiryForm({
 
       <div className={compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-6'}>
         <div className="space-y-1.5">
-          <label htmlFor="fullName" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Full Name *</label>
+          <label htmlFor={`${uid}-fullName`} className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Full Name *</label>
           <input
             required
             type="text"
-            id="fullName"
+            id={`${uid}-fullName`}
             name="fullName"
+            autoComplete="name"
             value={formData.fullName}
             onChange={handleChange}
             placeholder="Your Full Name"
@@ -220,12 +222,14 @@ export default function InquiryForm({
           />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="contactNumber" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Contact Number *</label>
+          <label htmlFor={`${uid}-contactNumber`} className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Contact Number *</label>
           <input
             required
             type="tel"
-            id="contactNumber"
+            inputMode="tel"
+            id={`${uid}-contactNumber`}
             name="contactNumber"
+            autoComplete="tel"
             value={formData.contactNumber}
             onChange={handleChange}
             placeholder="+91 98765 43210"
@@ -236,12 +240,14 @@ export default function InquiryForm({
 
       <div className={compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-6'}>
         <div className="space-y-1.5">
-          <label htmlFor="email" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Email Address *</label>
+          <label htmlFor={`${uid}-email`} className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Email Address *</label>
           <input
             required
             type="email"
-            id="email"
+            inputMode="email"
+            id={`${uid}-email`}
             name="email"
+            autoComplete="email"
             value={formData.email}
             onChange={handleChange}
             placeholder="you@company.com"
@@ -249,11 +255,12 @@ export default function InquiryForm({
           />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="companyName" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Company Name</label>
+          <label htmlFor={`${uid}-companyName`} className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Company Name</label>
           <input
             type="text"
-            id="companyName"
+            id={`${uid}-companyName`}
             name="companyName"
+            autoComplete="organization"
             value={formData.companyName}
             onChange={handleChange}
             placeholder="Your Brand Name"
@@ -263,11 +270,11 @@ export default function InquiryForm({
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="service" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Service Interested In *</label>
+        <label htmlFor={`${uid}-service`} className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Service Interested In *</label>
         <div className="relative">
           <select
             required
-            id="service"
+            id={`${uid}-service`}
             name="service"
             value={formData.service}
             onChange={handleChange}
@@ -290,9 +297,9 @@ export default function InquiryForm({
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="requirements" className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Project Goals &amp; Brief</label>
+        <label htmlFor={`${uid}-requirements`} className="text-[0.68rem] font-bold text-navy-deep uppercase tracking-widest">Project Goals &amp; Brief</label>
         <textarea
-          id="requirements"
+          id={`${uid}-requirements`}
           name="requirements"
           value={formData.requirements}
           onChange={handleChange}
@@ -304,10 +311,10 @@ export default function InquiryForm({
 
       {/* Honeypot — hidden from humans, visible to bots */}
       <div className="hidden" aria-hidden="true">
-        <label htmlFor="website">Website</label>
+        <label htmlFor={`${uid}-website`}>Website</label>
         <input
           type="text"
-          id="website"
+          id={`${uid}-website`}
           name="website"
           value={formData.website}
           onChange={handleChange}

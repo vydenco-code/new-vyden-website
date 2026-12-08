@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Menu, X, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useRouter } from '../router';
 import { useInquiry } from '../inquiry';
+import { useOverlay } from '../hooks/useOverlay';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -22,33 +24,26 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Accessibility: Escape closes the menu, body scroll locks while open,
-  // and the menu resets if the viewport grows to desktop size.
+  const closeMenu = useCallback(() => setIsOpen(false), []);
+  useOverlay(isOpen, closeMenu);
+
+  // Close drawer automatically on route changes and when growing to desktop.
+  useEffect(() => {
+    setIsOpen(false);
+  }, [path]);
+
   useEffect(() => {
     if (!isOpen) return;
-
-    const lenis = (window as unknown as { __lenis?: { stop?: () => void; start?: () => void } }).__lenis;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
     const onResize = () => {
       if (window.innerWidth >= 1024) setIsOpen(false);
     };
-    document.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', onResize);
-    document.body.style.overflow = 'hidden';
-    lenis?.stop?.();
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('resize', onResize);
-      document.body.style.overflow = '';
-      lenis?.start?.();
-    };
+    return () => window.removeEventListener('resize', onResize);
   }, [isOpen]);
 
   const isActive = (href: string) =>
@@ -56,7 +51,7 @@ export default function Navbar() {
 
   return (
     <>
-    <nav className={`fixed top-0 left-0 right-0 z-50 px-[5%] transition-all duration-400 flex items-center justify-between ${scrolled ? 'h-16 bg-white shadow-sm' : 'h-20 bg-white/80 backdrop-blur-md'}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 px-[5%] pt-[env(safe-area-inset-top,0px)] transition-all duration-300 flex items-center justify-between ${scrolled ? 'h-[calc(4rem+env(safe-area-inset-top,0px))] bg-white shadow-sm' : 'h-[calc(5rem+env(safe-area-inset-top,0px))] bg-white/80 backdrop-blur-md'}`}>
       <Link to="/" className="flex items-center gap-3 shrink-0" ariaLabel="Vyden Co. Home">
         <img 
           src="/vyden-logo.svg" 
@@ -93,80 +88,94 @@ export default function Navbar() {
       </ul>
 
       {/* Mobile / Tablet Toggle */}
-      <button 
-        className="lg:hidden p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-navy"
+      <button
+        type="button"
+        className="lg:hidden p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-navy cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle menu"
+        aria-expanded={isOpen}
+        aria-controls="mobile-nav-drawer"
       >
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
 
     </nav>
 
-      {/* Mobile Menu — full-screen scrollable overlay (outside <nav> so backdrop-blur never traps fixed positioning) */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            key="mobile-menu"
-            data-lenis-prevent
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[60] bg-navy-deep flex flex-col px-[7%] pt-20 pb-[max(2rem,env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain lg:hidden"
-          >
-            <div className="fixed inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
-            <button
-              type="button"
-              className="fixed top-4 right-[5%] p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/75 hover:text-gold transition-colors cursor-pointer z-20"
-              onClick={() => setIsOpen(false)}
-              aria-label="Close menu"
-            >
-              <X size={26} />
-            </button>
-            <p className="relative font-mono text-[0.62rem] text-white/45 tracking-[0.3em] mb-6">VYDEN / MENU</p>
-            <nav className="relative flex flex-col gap-1 sm:gap-2 mb-8" aria-label="Mobile">
-              {[...navLinks, { name: 'Contact', href: '/contact' }].map((link, i) => (
-                <motion.div
-                  key={link.name}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.38, delay: 0.1 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <Link
-                    to={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`group flex items-baseline gap-4 py-2 ${isActive(link.href) ? 'text-gold' : 'text-white'}`}
-                  >
-                    <span className="font-mono text-[0.62rem] text-white/40 tracking-[0.2em]">0{i + 1}</span>
-                    <span className="font-serif text-3xl sm:text-4xl font-light tracking-tight group-hover:text-gold group-hover:translate-x-2 transition-all">
-                      {link.name}
-                    </span>
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
+      {/* Mobile Menu — portaled to body with GPU-composited fade/slide (avoids WebKit clip-path & sticky traps) */}
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {isOpen && (
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              key="mobile-menu"
+              id="mobile-nav-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
+              data-lenis-prevent
+              initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.35 }}
-              className="relative mt-auto pt-4"
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-0 h-[100dvh] z-[110] bg-navy-deep flex flex-col lg:hidden"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setIsOpen(false);
-                  openInquiry();
-                }}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gold text-navy-deep px-6 py-4 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] cursor-pointer"
-              >
-                <MessageSquare size={18} /> Get in Touch
-              </button>
-              <p className="text-center font-mono text-[0.6rem] text-white/30 tracking-[0.3em] mt-4">VYDEN CO. — VYDEN YOUR HORIZONS</p>
+              <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
+              <div className="relative z-10 shrink-0 flex items-center justify-between px-[5%] pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-3 border-b border-white/10">
+                <p className="font-mono text-[0.62rem] text-white/45 tracking-[0.3em]">VYDEN / MENU</p>
+                <button
+                  type="button"
+                  className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-white/75 hover:text-gold transition-colors cursor-pointer"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close menu"
+                >
+                  <X size={26} />
+                </button>
+              </div>
+              <div className="relative z-10 flex-1 overflow-y-auto overscroll-contain px-[7%] py-6 pb-[max(2rem,env(safe-area-inset-bottom,0px))] flex flex-col">
+                <nav className="relative flex flex-col gap-1 sm:gap-2 mb-8" aria-label="Mobile">
+                  {[...navLinks, { name: 'Contact', href: '/contact' }].map((link, i) => (
+                    <motion.div
+                      key={link.name}
+                      initial={{ opacity: 0, x: -16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.3, delay: 0.04 + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <Link
+                        to={link.href}
+                        onClick={() => setIsOpen(false)}
+                        className={`group flex items-baseline gap-4 py-2 ${isActive(link.href) ? 'text-gold' : 'text-white'}`}
+                      >
+                        <span className="font-mono text-[0.62rem] text-white/40 tracking-[0.2em]">0{i + 1}</span>
+                        <span className="font-serif text-3xl sm:text-4xl font-light tracking-tight group-hover:text-gold group-hover:translate-x-2 transition-all">
+                          {link.name}
+                        </span>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </nav>
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: 0.2 }}
+                  className="relative mt-auto pt-4"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      openInquiry();
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 bg-gold text-navy-deep px-6 py-4 rounded-sm text-[0.8rem] font-semibold uppercase tracking-[0.12em] cursor-pointer"
+                  >
+                    <MessageSquare size={18} /> Get in Touch
+                  </button>
+                  <p className="text-center font-mono text-[0.6rem] text-white/30 tracking-[0.3em] mt-4">VYDEN CO. — VYDEN YOUR HORIZONS</p>
+                </motion.div>
+              </div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { getLegalContent } from '../data/legal';
@@ -15,7 +16,9 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
   const content = getLegalContent(onClose);
   const activeContent = content[type] || { title: 'Legal Information', body: <p>Content not found.</p> };
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div 
@@ -23,11 +26,11 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6 md:p-10"
+          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6 md:p-10"
         >
           <div
             onClick={onClose}
-            className="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm touch-none"
           />
           <motion.div
             role="dialog"
@@ -48,7 +51,7 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 hover:bg-slate-200 rounded-full transition-colors text-navy-deep cursor-pointer"
+                className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-slate-200 rounded-full transition-colors text-navy-deep cursor-pointer"
                 aria-label="Close modal"
               >
                 <X size={20} />
@@ -72,6 +75,7 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

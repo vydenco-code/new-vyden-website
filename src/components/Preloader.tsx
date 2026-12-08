@@ -63,7 +63,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
     <motion.div
       exit={{ y: '-100%' }}
       transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-      className="fixed inset-0 z-[300] bg-navy-deep flex flex-col items-center justify-center gap-8"
+      className="fixed inset-0 z-[300] bg-navy-deep flex flex-col items-center justify-center gap-8 touch-none"
       aria-hidden="true"
     >
       {/* Wireframe construction + Logo reveal */}

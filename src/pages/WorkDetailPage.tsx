@@ -31,7 +31,7 @@ export default function WorkDetailPage({ slug }: { slug: string }) {
   return (
     <>
       {/* Hero */}
-      <section className="bg-navy-deep pt-36 pb-16 px-[5%] relative overflow-hidden">
+      <section className="bg-navy-deep pt-28 pb-14 md:pt-36 md:pb-16 px-[5%] relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(rgba(201,169,110,1)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,1)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
         <div className="relative z-10">
           <Link 
@@ -161,25 +161,25 @@ export default function WorkDetailPage({ slug }: { slug: string }) {
                   {prev ? (
                     <Link
                       to={`/work/${prev.slug}`}
-                      className="group flex items-center gap-3 text-left"
+                      className="group flex items-center gap-3 text-left min-w-0"
                     >
-                      <ArrowLeft size={16} className="text-gold transition-transform group-hover:-translate-x-1" />
-                      <div>
+                      <ArrowLeft size={16} className="text-gold shrink-0 transition-transform group-hover:-translate-x-1" />
+                      <div className="min-w-0">
                         <p className="text-[0.65rem] font-mono text-slate-400 uppercase tracking-widest">Previous</p>
-                        <p className="text-sm font-serif text-navy-deep group-hover:text-gold transition-colors">{prev.title}</p>
+                        <p className="text-sm font-serif text-navy-deep group-hover:text-gold transition-colors truncate">{prev.title}</p>
                       </div>
                     </Link>
                   ) : <span />}
                   {next ? (
                     <Link
                       to={`/work/${next.slug}`}
-                      className="group flex items-center gap-3 text-right"
+                      className="group flex items-center gap-3 text-right min-w-0"
                     >
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-[0.65rem] font-mono text-slate-400 uppercase tracking-widest">Next</p>
-                        <p className="text-sm font-serif text-navy-deep group-hover:text-gold transition-colors">{next.title}</p>
+                        <p className="text-sm font-serif text-navy-deep group-hover:text-gold transition-colors truncate">{next.title}</p>
                       </div>
-                      <ArrowRight size={16} className="text-gold transition-transform group-hover:translate-x-1" />
+                      <ArrowRight size={16} className="text-gold shrink-0 transition-transform group-hover:translate-x-1" />
                     </Link>
                   ) : <span />}
                 </>

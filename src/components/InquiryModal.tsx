@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Mail, Phone, Copy, Check, ArrowUpRight } from 'lucide-react';
 import WhatsAppIcon from './icons/WhatsAppIcon';
@@ -28,7 +29,9 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
     return () => cancelAnimationFrame(id);
   }, [isOpen]);
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -37,11 +40,11 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6"
+          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6"
         >
           <div
             onClick={onClose}
-            className="absolute inset-0 bg-navy-deep/90 backdrop-blur-md"
+            className="absolute inset-0 bg-navy-deep/90 backdrop-blur-md touch-none"
           />
 
           <motion.div
@@ -158,7 +161,7 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-white/70 hover:bg-white hover:text-navy-deep hover:border-white transition-all"
+                        className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-white/70 hover:bg-white hover:text-navy-deep hover:border-white transition-all"
                         aria-label={social.label}
                       >
                         {social.icon}
@@ -171,18 +174,18 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
 
             {/* Right Pane: Form (appears FIRST on mobile bottom sheet) */}
             <div className="md:w-[59%] bg-white relative flex flex-col order-1 md:order-2">
-              {/* Mobile bottom-sheet drag indicator */}
-              <div className="sm:hidden flex justify-center pt-2.5 pb-0.5" aria-hidden="true">
-                <span className="w-10 h-1 rounded-full bg-slate-200" />
+              {/* Sticky mobile header bar so handle and Close remain reachable when scrolled */}
+              <div className="sticky top-0 z-20 min-h-[44px] md:min-h-0 bg-white/95 backdrop-blur-xs md:static md:bg-transparent flex items-center justify-center md:block pt-2.5 pb-1 md:p-0">
+                <span className="sm:hidden w-10 h-1 rounded-full bg-slate-200" aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="absolute top-1.5 right-3 md:top-5 md:right-5 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-navy-deep hover:bg-slate-100 transition-colors z-10 rounded-full cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X size={20} />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="absolute top-3 right-3.5 lg:top-5 lg:right-5 p-2 text-slate-400 hover:text-navy-deep hover:bg-slate-100 transition-colors z-10 rounded-full cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X size={20} />
-              </button>
 
               <div data-lenis-prevent className="flex-grow p-5 sm:p-6 lg:p-8 md:overflow-y-auto overscroll-contain custom-scrollbar">
                 <InquiryForm
@@ -196,6 +199,7 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

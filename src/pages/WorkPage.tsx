@@ -162,6 +162,9 @@ export default function WorkPage() {
             if (window.innerWidth >= 1024) return;
             const el = e.currentTarget;
             const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+            if (progressRef.current && maxScroll > 0) {
+              gsap.set(progressRef.current, { scaleX: el.scrollLeft / maxScroll });
+            }
             setNavState({
               canPrev: el.scrollLeft > 8,
               canNext: el.scrollLeft < maxScroll - 8,
@@ -174,13 +177,7 @@ export default function WorkPage() {
               <WorkCard key={project.slug} project={project} index={index} onPreview={setPreview} />
             ))}
             {/* End-of-rail inquiry panel */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="w-[min(84vw,420px)] shrink-0 snap-center"
-            >
+            <div className="w-[min(84vw,420px)] shrink-0 snap-center">
               <div className="h-full min-h-[420px] bg-gold rounded-sm p-9 flex flex-col justify-center relative overflow-hidden">
                 <div
                   aria-hidden="true"
@@ -210,7 +207,7 @@ export default function WorkPage() {
                   or WhatsApp us <ArrowRight size={13} />
                 </a>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
