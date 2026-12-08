@@ -1,7 +1,9 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Menu, X, MessageSquare } from 'lucide-react';
+import { Menu, X, MessageSquare, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import WhatsAppIcon from './icons/WhatsAppIcon';
+import { SITE } from '../data/site';
 import { Link, useRouter } from '../router';
 import { useInquiry } from '../inquiry';
 import { useOverlay } from '../hooks/useOverlay';
@@ -19,6 +21,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { path } = useRouter();
   const openInquiry = useInquiry();
+  const drawerTouchY = useRef<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -119,7 +122,20 @@ export default function Navbar() {
               className="fixed inset-0 h-[100dvh] z-[110] bg-navy-deep flex flex-col lg:hidden"
             >
               <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
-              <div className="relative z-10 shrink-0 flex items-center justify-between px-[5%] pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-3 border-b border-white/10">
+              <div
+                onTouchStart={(e) => {
+                  drawerTouchY.current = e.touches[0]?.clientY ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  const startY = drawerTouchY.current;
+                  drawerTouchY.current = null;
+                  const endY = e.changedTouches[0]?.clientY;
+                  if (startY !== null && endY !== undefined && endY - startY < -50) {
+                    setIsOpen(false);
+                  }
+                }}
+                className="relative z-10 shrink-0 flex items-center justify-between px-[5%] pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-3 border-b border-white/10 touch-none"
+              >
                 <p className="font-mono text-[0.62rem] text-white/45 tracking-[0.3em]">VYDEN / MENU</p>
                 <button
                   type="button"
@@ -158,6 +174,24 @@ export default function Navbar() {
                   transition={{ duration: 0.3, delay: 0.2 }}
                   className="relative mt-auto pt-4"
                 >
+                  <div className="grid grid-cols-2 gap-2.5 mb-3">
+                    <a
+                      href={`tel:${SITE.phoneRaw}`}
+                      onClick={() => setIsOpen(false)}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 border border-white/20 bg-white/[0.04] text-white/90 px-4 py-3 rounded-sm text-xs font-medium uppercase tracking-[0.12em] active:border-gold active:text-gold transition-colors"
+                    >
+                      <Phone size={15} className="text-gold" /> Call
+                    </a>
+                    <a
+                      href={SITE.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsOpen(false)}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 border border-white/20 bg-white/[0.04] text-white/90 px-4 py-3 rounded-sm text-xs font-medium uppercase tracking-[0.12em] active:border-wa-green transition-colors"
+                    >
+                      <WhatsAppIcon size={15} className="text-wa-green" /> WhatsApp
+                    </a>
+                  </div>
                   <button
                     type="button"
                     onClick={() => {

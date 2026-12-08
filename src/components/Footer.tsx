@@ -176,7 +176,7 @@ export default function Footer({ onOpenLegal }: FooterProps) {
             <button 
               key={item.name} 
               onClick={() => onOpenLegal(item.name)} 
-              className="text-[0.72rem] text-white/55 hover:text-gold transition-colors cursor-pointer leading-none"
+              className="text-[0.72rem] text-white/55 hover:text-gold transition-colors cursor-pointer leading-none py-2 px-1 md:py-0 md:px-0"
             >
               {item.name}
             </button>

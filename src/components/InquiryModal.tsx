@@ -6,6 +6,7 @@ import WhatsAppIcon from './icons/WhatsAppIcon';
 import InquiryForm from './InquiryForm';
 import { SITE, socialLinks } from '../data/site';
 import { useOverlay } from '../hooks/useOverlay';
+import { useSheetSwipe } from '../hooks/useSheetSwipe';
 import { useCopy } from '../hooks/useCopy';
 
 interface InquiryModalProps {
@@ -20,6 +21,14 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
   const { copiedKey, copy } = useCopy();
   const contactSocials = socialLinks.filter((s) => s.key !== 'whatsapp');
   const scrollRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const { handleTouchProps, sheetTouchProps } = useSheetSwipe({
+    isOpen,
+    onClose,
+    sheetRef: scrollRef,
+    backdropRef,
+    scrollRef,
+  });
 
   useEffect(() => {
     if (!isOpen) return;
@@ -43,12 +52,14 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
           className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6"
         >
           <div
+            ref={backdropRef}
             onClick={onClose}
             className="absolute inset-0 bg-navy-deep/90 backdrop-blur-md touch-none"
           />
 
           <motion.div
             ref={scrollRef}
+            {...sheetTouchProps}
             role="dialog"
             aria-modal="true"
             aria-label="Project Inquiry"
@@ -175,8 +186,11 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
             {/* Right Pane: Form (appears FIRST on mobile bottom sheet) */}
             <div className="md:w-[59%] bg-white relative flex flex-col order-1 md:order-2">
               {/* Sticky mobile header bar so handle and Close remain reachable when scrolled */}
-              <div className="sticky top-0 z-20 min-h-[44px] md:min-h-0 bg-white/95 backdrop-blur-xs md:static md:bg-transparent flex items-center justify-center md:block pt-2.5 pb-1 md:p-0">
-                <span className="sm:hidden w-10 h-1 rounded-full bg-slate-200" aria-hidden="true" />
+              <div
+                {...handleTouchProps}
+                className="sticky top-0 z-20 min-h-[44px] md:min-h-0 bg-white/95 backdrop-blur-xs md:static md:bg-transparent flex items-center justify-center md:block pt-2.5 pb-1 md:p-0 touch-none select-none md:touch-auto"
+              >
+                <span className="sm:hidden w-11 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <button
                   type="button"
                   onClick={onClose}

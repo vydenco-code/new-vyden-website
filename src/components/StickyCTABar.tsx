@@ -16,7 +16,7 @@ export default function StickyCTABar() {
       <div className="grid grid-cols-4 items-center px-2 py-1.5">
         <a
           href={`tel:${SITE.phoneRaw}`}
-          className="min-h-[48px] flex flex-col items-center justify-center gap-1 text-white/80 active:text-gold transition-colors"
+          className="min-h-[48px] flex flex-col items-center justify-center gap-1 text-white/80 active:text-gold active:scale-95 transition-all"
         >
           <Phone size={19} className="text-white/90" />
           <span className="text-[0.62rem] uppercase tracking-wider font-medium">Call</span>
@@ -25,14 +25,14 @@ export default function StickyCTABar() {
           href={SITE.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-[48px] flex flex-col items-center justify-center gap-1 text-white/80 active:text-wa-green transition-colors"
+          className="min-h-[48px] flex flex-col items-center justify-center gap-1 text-white/80 active:text-wa-green active:scale-95 transition-all"
         >
           <WhatsAppIcon size={19} className="text-wa-green" />
           <span className="text-[0.62rem] uppercase tracking-wider font-medium">WhatsApp</span>
         </a>
         <Link
           to="/work"
-          className={`min-h-[48px] flex flex-col items-center justify-center gap-1 transition-colors ${
+          className={`min-h-[48px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all ${
             path === '/work' || path.startsWith('/work/') ? 'text-gold' : 'text-white/80 active:text-gold'
           }`}
         >
@@ -42,7 +42,7 @@ export default function StickyCTABar() {
         <button
           type="button"
           onClick={() => openInquiry()}
-          className="min-h-[48px] flex flex-col items-center justify-center gap-1 text-gold active:opacity-80 transition-opacity cursor-pointer"
+          className="min-h-[48px] flex flex-col items-center justify-center gap-1 text-gold active:opacity-80 active:scale-95 transition-all cursor-pointer"
         >
           <MessageSquare size={19} />
           <span className="text-[0.62rem] uppercase tracking-wider font-semibold">Inquire</span>

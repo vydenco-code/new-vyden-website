@@ -169,12 +169,12 @@ export default function InquiryForm({
         <p className="text-slate-500 text-sm max-w-md mb-7 leading-relaxed font-light">
           Thank you for reaching out. Our team will review your brief and get back to you within 24 hours.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-xs sm:max-w-none">
           <a
             href={SITE.whatsappMessageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#25D366] text-white px-5 py-3 rounded-sm text-xs font-semibold uppercase tracking-widest hover:brightness-105 transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] text-white px-5 py-3.5 rounded-sm text-xs font-semibold uppercase tracking-widest hover:brightness-105 transition-all"
           >
             <WhatsAppIcon size={15} /> Urgent? Chat on WhatsApp
           </a>
@@ -184,11 +184,14 @@ export default function InquiryForm({
               if (onDone) onDone();
               else setStatus('idle');
             }}
-            className="inline-flex items-center justify-center bg-navy-deep text-white px-6 py-3 rounded-sm text-xs font-semibold uppercase tracking-widest hover:bg-navy-mid transition-colors cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center bg-navy-deep text-white px-6 py-3.5 rounded-sm text-xs font-semibold uppercase tracking-widest hover:bg-navy-mid transition-colors cursor-pointer"
           >
             {onDone ? 'Done' : 'Send Another'}
           </button>
         </div>
+        {onDone && (
+          <p className="sm:hidden text-[0.65rem] text-slate-400 mt-5">Swipe down or tap Done to close</p>
+        )}
       </div>
     );
   }

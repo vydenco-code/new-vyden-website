@@ -19,6 +19,9 @@ export default function ServiceOrbit() {
   const openInquiry = useInquiry();
   const boxRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const cardTouchRef = useRef<{ x: number; y: number } | null>(null);
+  const didMountRef = useRef(false);
   const [active, setActive] = useState(0);
 
   // Mutable loop state — keeps animation at 60fps without React re-renders.
@@ -143,6 +146,16 @@ export default function ServiceOrbit() {
   const current = orbitServices[active];
   const stepService = (dir: -1 | 1) => setActive((a) => (a + dir + N) % N);
 
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    if (window.innerWidth < 640) {
+      tabRefs.current[active]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [active]);
+
   return (
     <section id="orbit" className="bg-navy-deep py-20 lg:py-24 px-[5%] relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.035] bg-[linear-gradient(rgba(201,169,110,1)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,1)_1px,transparent_1px)] bg-[size:60px_60px]" />
@@ -171,6 +184,9 @@ export default function ServiceOrbit() {
               return (
                 <button
                   key={s.title}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
@@ -266,8 +282,23 @@ export default function ServiceOrbit() {
             })}
           </div>
 
-          {/* Right: Clean editorial detail card */}
+          {/* Right: Clean editorial detail card (supports horizontal swipe on touch screens) */}
           <div
+            onTouchStart={(e) => {
+              const t = e.touches[0];
+              if (t) cardTouchRef.current = { x: t.clientX, y: t.clientY };
+            }}
+            onTouchEnd={(e) => {
+              const start = cardTouchRef.current;
+              cardTouchRef.current = null;
+              const t = e.changedTouches[0];
+              if (!start || !t) return;
+              const dx = t.clientX - start.x;
+              const dy = t.clientY - start.y;
+              if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                stepService(dx < 0 ? 1 : -1);
+              }
+            }}
             className="relative bg-navy-mid/75 border border-white/15 rounded-sm p-7 sm:p-9 backdrop-blur-md overflow-hidden min-h-[340px] flex flex-col justify-between"
             aria-live="polite"
           >
@@ -281,17 +312,17 @@ export default function ServiceOrbit() {
                   type="button"
                   onClick={() => stepService(-1)}
                   aria-label="Previous service"
-                  className="w-8 h-8 rounded-full border border-white/15 bg-white/5 text-white/75 flex items-center justify-center hover:border-white/40 hover:text-white transition-all cursor-pointer"
+                  className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-white/15 bg-white/5 text-white/75 flex items-center justify-center hover:border-white/40 hover:text-white transition-all cursor-pointer"
                 >
-                  <ChevronLeft size={15} />
+                  <ChevronLeft size={16} />
                 </button>
                 <button
                   type="button"
                   onClick={() => stepService(1)}
                   aria-label="Next service"
-                  className="w-8 h-8 rounded-full border border-white/15 bg-white/5 text-white/75 flex items-center justify-center hover:border-white/40 hover:text-white transition-all cursor-pointer"
+                  className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-white/15 bg-white/5 text-white/75 flex items-center justify-center hover:border-white/40 hover:text-white transition-all cursor-pointer"
                 >
-                  <ChevronRight size={15} />
+                  <ChevronRight size={16} />
                 </button>
               </div>
             </div>
@@ -327,7 +358,7 @@ export default function ServiceOrbit() {
                   type="button"
                   onClick={() => openInquiry(current.title)}
                   data-cursor="START"
-                  className="inline-flex items-center gap-2.5 bg-gold text-navy-deep px-6 py-3 rounded-sm text-[0.76rem] font-semibold uppercase tracking-[0.12em] hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(201,169,110,0.3)] transition-all cursor-pointer"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 bg-gold text-navy-deep px-6 py-3 rounded-sm text-[0.76rem] font-semibold uppercase tracking-[0.12em] hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(201,169,110,0.3)] transition-all cursor-pointer"
                 >
                   Explore {current.short} <ArrowRight size={15} />
                 </button>
