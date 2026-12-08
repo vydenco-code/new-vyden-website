@@ -40,8 +40,6 @@ export default function GrowthEngine() {
   return (
     // overflow-x-clip (instead of overflow-hidden) keeps lg:sticky working properly.
     <section id="growth-engine" className="bg-navy-deep py-16 md:py-24 px-[5%] relative overflow-x-clip">
-      <div className="absolute inset-0 opacity-[0.035] bg-[linear-gradient(rgba(201,169,110,1)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,1)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
-
       <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-start">
         {/* Sticky thesis — glides cleanly alongside steps 01–08 on desktop */}
         <div className="lg:sticky lg:top-28">

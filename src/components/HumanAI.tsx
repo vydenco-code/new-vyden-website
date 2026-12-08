@@ -6,8 +6,6 @@ const aiTraits = ['Data', 'Analysis', 'Scale', 'Speed'];
 export default function HumanAI() {
   return (
     <section className="bg-navy-deep py-28 px-[5%] relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(201,169,110,1)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,1)_1px,transparent_1px)] bg-[size:60px_60px]" />
-
       <div className="relative z-10 max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

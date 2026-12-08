@@ -121,7 +121,6 @@ export default function Navbar() {
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="fixed inset-0 h-[100dvh] z-[110] bg-navy-deep flex flex-col lg:hidden"
             >
-              <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
               <div
                 onTouchStart={(e) => {
                   drawerTouchY.current = e.touches[0]?.clientY ?? null;

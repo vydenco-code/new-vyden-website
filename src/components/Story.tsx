@@ -70,8 +70,6 @@ export default function Story({ staticMode = false }: { staticMode?: boolean }) 
             className="relative"
           >
             <div className="relative bg-navy-deep rounded-sm overflow-hidden aspect-[4/5]">
-              <div className="absolute inset-0 opacity-[0.07] bg-[linear-gradient(rgba(201,169,110,1)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,1)_1px,transparent_1px)] bg-[size:30px_30px]" />
-
               {/* Abstract geometry */}
               <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 500" fill="none" aria-hidden="true">
                 {/* Concentric circles */}

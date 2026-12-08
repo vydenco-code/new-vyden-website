@@ -32,7 +32,6 @@ export default function WorkDetailPage({ slug }: { slug: string }) {
     <>
       {/* Hero */}
       <section className="bg-navy-deep pt-28 pb-14 md:pt-36 md:pb-16 px-[5%] relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(rgba(201,169,110,1)_1px,transparent_1px),linear-gradient(90deg,rgba(201,169,110,1)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
         <div className="relative z-10">
           <Link 
             to="/work" 

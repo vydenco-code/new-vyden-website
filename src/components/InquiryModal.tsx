@@ -72,12 +72,7 @@ export default function InquiryModal({ isOpen, onClose, defaultService = '', def
             className="relative w-full max-w-5xl bg-white rounded-t-2xl sm:rounded-sm shadow-2xl overflow-y-auto md:overflow-hidden overscroll-contain flex flex-col md:flex-row max-h-[92dvh]"
           >
             {/* Left Pane: Clean editorial dark panel */}
-            <div className="bg-navy-deep text-white md:w-[41%] relative overflow-hidden shrink-0 order-2 md:order-1">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none"
-              />
-
+            <div className="bg-navy-deep text-white md:w-[41%] relative overflow-hidden md:overflow-y-auto custom-scrollbar shrink-0 order-2 md:order-1">
               <div className="relative z-10 p-6 lg:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] md:pb-6 lg:pb-8 h-full flex flex-col justify-between gap-6">
                 <div>
                   <p className="text-[0.65rem] font-medium text-white/45 uppercase tracking-[0.22em] mb-3">

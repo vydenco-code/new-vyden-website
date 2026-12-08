@@ -12,11 +12,9 @@ import {
   Coffee,
   Compass,
   Crown,
-  DraftingCompass,
   Globe,
   Rocket,
   RotateCcw,
-  Ruler,
   Send,
   ShoppingBag,
   Store,
@@ -303,7 +301,6 @@ export default function ServiceFinder() {
   const visualProgressIdx = step;
 
   const optionCard = (
-    code: string,
     key: string,
     label: string,
     hint: string,
@@ -321,18 +318,12 @@ export default function ServiceFinder() {
       transition={{ duration: 0.3, delay: index * 0.05 }}
       onClick={() => pick(key, onPick)}
       onKeyDown={(e) => moveFocus(e, index, total, cols)}
-      className={`group relative text-left p-5 pt-6 transition-all duration-200 cursor-pointer border outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep ${
+      className={`group relative text-left p-5 transition-all duration-200 cursor-pointer border outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep ${
         flashKey === key
           ? 'bg-white/15 border-gold scale-[1.01]'
           : 'bg-white/[0.03] border-white/15 hover:border-white/45 hover:bg-white/[0.06] hover:-translate-y-0.5'
       }`}
     >
-      <span aria-hidden="true" className="absolute top-1.5 left-1.5 text-white/30 text-xs leading-none">+</span>
-      <span aria-hidden="true" className="absolute top-1.5 right-1.5 text-white/30 text-xs leading-none">+</span>
-      <span aria-hidden="true" className="absolute bottom-1.5 left-1.5 text-white/30 text-xs leading-none">+</span>
-      <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 text-white/30 text-xs leading-none">+</span>
-      <span className="absolute top-2 right-5 text-[0.58rem] tracking-[0.2em] text-white/35 font-mono">{code}</span>
-
       <span className="flex items-start justify-between gap-3 mb-3">
         <span
           className={`w-9 h-9 border flex items-center justify-center transition-colors ${
@@ -360,7 +351,7 @@ export default function ServiceFinder() {
       type="button"
       onClick={() => setStep(target)}
       title={title}
-      className="inline-flex items-center gap-2 text-[0.72rem] font-mono text-white/80 bg-white/[0.05] border border-white/20 px-3.5 py-1.5 hover:border-white/45 transition-colors cursor-pointer"
+      className="inline-flex items-center gap-2 text-[0.72rem] text-white/80 bg-white/[0.05] border border-white/20 px-3.5 py-1.5 hover:border-white/45 transition-colors cursor-pointer"
     >
       <Check size={13} className="text-gold" /> {label} <span className="text-white/45 underline underline-offset-2">change</span>
     </button>
@@ -370,7 +361,7 @@ export default function ServiceFinder() {
     <button
       type="button"
       onClick={() => setStep(target)}
-      className="inline-flex items-center gap-2 text-[0.72rem] font-mono text-white/60 uppercase tracking-[0.15em] hover:text-gold transition-colors cursor-pointer"
+      className="inline-flex items-center gap-2 text-[0.72rem] font-medium text-white/60 uppercase tracking-[0.15em] hover:text-gold transition-colors cursor-pointer"
     >
       <ArrowLeft size={14} /> Back
     </button>
@@ -378,23 +369,18 @@ export default function ServiceFinder() {
 
   return (
     <section id="finder" className="relative py-16 md:py-24 px-[5%] overflow-x-clip bg-navy-deep">
-      {/* Blueprint grids: fine + major */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:22px_22px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.085)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.085)_1px,transparent_1px)] bg-[size:110px_110px] pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-transparent to-navy-deep/70 pointer-events-none" />
-
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Header plate */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-3 mb-4 justify-center border border-white/20 px-5 py-2">
-            <DraftingCompass size={15} className="text-gold" />
-            <span className="text-[0.7rem] font-mono text-white/80 uppercase tracking-[0.25em]">Vyden Growth Blueprint</span>
-            <Ruler size={15} className="text-gold" />
+          <div className="inline-flex items-center gap-3 mb-4 justify-center">
+            <div className="w-6 h-[1px] bg-gold"></div>
+            <span className="text-sm sm:text-[0.7rem] font-medium text-gold uppercase tracking-[0.25em]">Tailored Growth Plan</span>
+            <div className="w-6 h-[1px] bg-gold"></div>
           </div>
           <h2 className="font-serif text-3xl md:text-5xl font-normal text-white leading-tight tracking-tight">
-            Get Your Tailored Growth Plan <em className="italic text-gold-light">in 30 Seconds.</em>
+            Find the Right Mix for Your Brand
           </h2>
-          <p className="text-xs sm:text-[0.78rem] font-mono text-white/55 tracking-[0.16em] mt-3 uppercase">
+          <p className="text-xs sm:text-[0.78rem] text-white/55 tracking-[0.12em] mt-3 uppercase">
             3 quick questions · Digital, traditional &amp; software matched to your business
           </p>
         </div>
@@ -420,7 +406,7 @@ export default function ServiceFinder() {
                   }`}
                 />
                 <span
-                  className={`text-[0.6rem] font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] transition-colors ${
+                  className={`text-[0.62rem] font-medium uppercase tracking-[0.12em] sm:tracking-[0.2em] transition-colors ${
                     current ? 'text-gold' : done ? 'text-white/75 group-hover/prog:text-gold' : 'text-white/40'
                   }`}
                 >
@@ -432,21 +418,16 @@ export default function ServiceFinder() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-5 items-start">
-          {/* Main drafting sheet */}
-          <div className="relative bg-white/[0.04] border border-white/20 p-6 sm:p-8 md:p-10 min-h-[420px] backdrop-blur-[1px]">
-            <span aria-hidden="true" className="absolute top-2 left-2 text-white/35 text-sm leading-none">+</span>
-            <span aria-hidden="true" className="absolute top-2 right-2 text-white/35 text-sm leading-none">+</span>
-            <span aria-hidden="true" className="absolute bottom-2 left-2 text-white/35 text-sm leading-none">+</span>
-            <span aria-hidden="true" className="absolute bottom-2 right-2 text-white/35 text-sm leading-none">+</span>
-
+          {/* Main question panel */}
+          <div className="relative bg-white/[0.04] border border-white/15 p-6 sm:p-8 md:p-10 min-h-[420px]">
             <AnimatePresence mode="wait">
               {step === 0 && (
                 <motion.div key="step-0" initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -32 }} transition={{ duration: 0.3 }}>
-                  <p className="text-[0.68rem] font-mono text-gold uppercase tracking-[0.22em] mb-2">Step 01 of 03</p>
+                  <p className="text-[0.68rem] font-medium text-gold uppercase tracking-[0.22em] mb-2">Step 01 of 03</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-white mb-7">What do you want to achieve first?</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {goals.map((g, i) =>
-                      optionCard(`01-${i + 1}`, g.key, g.label, g.hint, g.icon, i, goals.length, 2, () => {
+                      optionCard(g.key, g.label, g.hint, g.icon, i, goals.length, 2, () => {
                         setGoal(g.key);
                         setStep(1);
                       })
@@ -457,12 +438,12 @@ export default function ServiceFinder() {
 
               {step === 1 && (
                 <motion.div key="step-1" initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -32 }} transition={{ duration: 0.3 }}>
-                  <p className="text-[0.68rem] font-mono text-gold uppercase tracking-[0.22em] mb-2">Step 02 of 03</p>
+                  <p className="text-[0.68rem] font-medium text-gold uppercase tracking-[0.22em] mb-2">Step 02 of 03</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">What kind of business are you growing?</h3>
                   <div className="flex flex-wrap gap-2 mb-6">{goalLabel && pickChip(goalLabel, 0, 'Change goal')}</div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-7">
                     {businesses.map((b, i) =>
-                      optionCard(`02-${i + 1}`, b.key, b.label, b.hint, b.icon, i, businesses.length, 2, () => {
+                      optionCard(b.key, b.label, b.hint, b.icon, i, businesses.length, 2, () => {
                         setBusiness(b.key);
                         setStep(2);
                       })
@@ -474,7 +455,7 @@ export default function ServiceFinder() {
 
               {step === 2 && (
                 <motion.div key="step-2" initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -32 }} transition={{ duration: 0.3 }}>
-                  <p className="text-[0.68rem] font-mono text-gold uppercase tracking-[0.22em] mb-2">Step 03 of 03</p>
+                  <p className="text-[0.68rem] font-medium text-gold uppercase tracking-[0.22em] mb-2">Step 03 of 03</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">When are you looking to start?</h3>
                   <div className="flex flex-wrap gap-2 mb-7">
                     {goalLabel && pickChip(goalLabel, 0, 'Change goal')}
@@ -482,7 +463,7 @@ export default function ServiceFinder() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                     {timelines.map((t, i) =>
-                      optionCard(`03-${i + 1}`, t.key, t.label, t.hint, t.icon, i, timelines.length, 3, () => {
+                      optionCard(t.key, t.label, t.hint, t.icon, i, timelines.length, 3, () => {
                         setTimeline(t.key);
                         setStep(3);
                       })
@@ -496,13 +477,13 @@ export default function ServiceFinder() {
               {step === 3 && plan && businessLabel && (
                 <motion.div key="step-3" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <p className="text-[0.68rem] font-mono text-white/50 uppercase tracking-[0.24em]">
+                    <p className="text-[0.68rem] font-medium text-white/50 uppercase tracking-[0.22em]">
                       Recommended Mix · {businessLabel}
                     </p>
                     <button
                       type="button"
                       onClick={reset}
-                      className="inline-flex items-center gap-1.5 text-[0.7rem] font-mono text-white/55 uppercase tracking-[0.14em] hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-white/55 uppercase tracking-[0.14em] hover:text-white transition-colors cursor-pointer"
                     >
                       <RotateCcw size={13} /> Start Over
                     </button>
@@ -525,10 +506,10 @@ export default function ServiceFinder() {
                         className="group w-full text-left border border-white/15 bg-white/[0.03] p-4 sm:p-5 hover:border-white/40 hover:bg-white/[0.06] transition-all cursor-pointer"
                       >
                         <span className="flex items-center justify-between gap-3 mb-1.5">
-                          <span className="font-mono text-[0.62rem] tracking-[0.2em] text-white/45">
+                          <span className="text-[0.64rem] font-medium tracking-[0.18em] text-white/45">
                             0{i + 1} · {service.pillar.toUpperCase()}
                           </span>
-                          <span className="inline-flex items-center gap-1 font-mono text-[0.62rem] text-white/45 group-hover:text-white transition-colors uppercase tracking-widest">
+                          <span className="inline-flex items-center gap-1 text-[0.64rem] font-medium text-white/45 group-hover:text-white transition-colors uppercase tracking-widest">
                             Inquire <ArrowRight size={11} />
                           </span>
                         </span>
@@ -544,13 +525,13 @@ export default function ServiceFinder() {
 
                   {/* Practical 3-Phase Rollout Roadmap */}
                   <div className="mb-7">
-                    <p className="font-mono text-[0.62rem] text-white/45 uppercase tracking-[0.24em] mb-3">
+                    <p className="text-[0.64rem] font-medium text-white/45 uppercase tracking-[0.22em] mb-3">
                       Suggested Rollout
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {plan.roadmap.map((r) => (
                         <div key={r.title} className="border border-white/12 bg-navy-mid/50 p-4">
-                          <p className="font-mono text-[0.6rem] text-white/50 uppercase tracking-[0.2em] mb-1">{r.phase}</p>
+                          <p className="text-[0.62rem] font-medium text-white/50 uppercase tracking-[0.18em] mb-1">{r.phase}</p>
                           <p className="font-serif text-base text-white mb-1">{r.title}</p>
                           <p className="text-[0.74rem] text-white/55 font-light leading-relaxed">{r.detail}</p>
                         </div>
@@ -565,14 +546,14 @@ export default function ServiceFinder() {
                       className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/15 bg-white/[0.03] hover:border-white/35 p-4 sm:p-5 mb-7 transition-colors"
                     >
                       <div>
-                        <p className="font-mono text-[0.6rem] text-white/50 uppercase tracking-[0.22em] mb-1">
+                        <p className="text-[0.62rem] font-medium text-white/50 uppercase tracking-[0.2em] mb-1">
                           Relevant Work · {matchedClient.title}
                         </p>
                         <p className="text-[0.8rem] text-white/75 font-light leading-relaxed">
                           {plan.caseStudyNote}
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-mono text-white/80 group-hover:text-white uppercase tracking-[0.16em] shrink-0 group-hover:translate-x-1 transition-all">
+                      <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-white/80 group-hover:text-white uppercase tracking-[0.16em] shrink-0 group-hover:translate-x-1 transition-all">
                         View Case Study <ArrowRight size={13} />
                       </span>
                     </Link>
@@ -592,7 +573,7 @@ export default function ServiceFinder() {
                       href={`${SITE.whatsappUrl}?text=${encodeURIComponent(whatsappText)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-[0.74rem] font-mono text-white/65 uppercase tracking-[0.14em] hover:text-white transition-colors py-2"
+                      className="inline-flex items-center gap-2 text-[0.74rem] font-medium text-white/65 uppercase tracking-[0.14em] hover:text-white transition-colors py-2"
                     >
                       <Send size={14} /> Send on WhatsApp
                     </a>
@@ -605,8 +586,8 @@ export default function ServiceFinder() {
           {/* Right Panel: Live Growth Brief (compact bar on mobile/tablet, sticky sidebar on desktop) */}
           <aside className="bg-navy-mid/75 border border-white/15 p-5 lg:p-6 lg:sticky lg:top-28">
             <div className="flex items-center justify-between gap-3 mb-3 lg:block lg:mb-5">
-              <p className="font-mono text-[0.65rem] text-white/50 uppercase tracking-[0.25em] lg:mb-1">Your Brief</p>
-              <span className="lg:hidden inline-flex items-center gap-1.5 font-mono text-[0.6rem] text-white/45 tracking-[0.15em]">
+              <p className="text-[0.68rem] font-medium text-white/55 uppercase tracking-[0.22em] lg:mb-1">Your Brief</p>
+              <span className="lg:hidden inline-flex items-center gap-1.5 text-[0.62rem] font-medium text-white/45 tracking-[0.15em]">
                 <span className={`w-1.5 h-1.5 rounded-full ${step >= 3 ? 'bg-gold' : 'bg-white/30'}`} />
                 {step >= 3 ? 'READY' : `0${step + 1}/03`}
               </span>
@@ -614,14 +595,14 @@ export default function ServiceFinder() {
                 Updates as you select — carried into your inquiry automatically.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:block lg:space-y-4 font-mono text-[0.7rem] lg:text-[0.74rem]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:block lg:space-y-4 text-[0.72rem] lg:text-[0.76rem]">
               {[
                 { n: '01', k: 'GOAL', v: goalLabel },
                 { n: '02', k: 'BUSINESS', v: businessLabel },
                 { n: '03', k: 'TIMELINE', v: timelineLabel },
               ].map((row) => (
                 <div key={row.n} className="lg:border-b lg:border-white/10 lg:pb-3">
-                  <p className="text-white/40 tracking-[0.18em] text-[0.58rem] lg:text-[0.6rem] mb-1">
+                  <p className="text-white/40 tracking-[0.16em] text-[0.6rem] uppercase font-medium mb-1">
                     {row.n} · {row.k}
                   </p>
                   <AnimatePresence mode="wait">
@@ -645,7 +626,7 @@ export default function ServiceFinder() {
                 </div>
               ))}
             </div>
-            <div className="hidden lg:flex mt-5 items-center gap-2 font-mono text-[0.62rem] text-white/45 tracking-[0.15em]">
+            <div className="hidden lg:flex mt-5 items-center gap-2 text-[0.64rem] font-medium text-white/45 tracking-[0.15em]">
               <span className={`w-1.5 h-1.5 rounded-full ${step >= 3 ? 'bg-gold' : 'bg-white/30'}`} />
               {step >= 3 ? 'PLAN READY' : `STEP 0${step + 1} OF 03`}
             </div>
