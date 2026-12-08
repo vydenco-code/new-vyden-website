@@ -38,13 +38,22 @@ export function useSheetSwipe({
   const resetStyles = () => {
     const sheet = sheetRef.current;
     const backdrop = backdropRef?.current;
+    const overlay = sheet?.parentElement ?? null;
     if (sheet) {
       sheet.style.transform = '';
       sheet.style.transition = '';
+      sheet.style.visibility = '';
+      sheet.style.pointerEvents = '';
     }
     if (backdrop) {
       backdrop.style.opacity = '';
       backdrop.style.transition = '';
+      backdrop.style.visibility = '';
+      backdrop.style.pointerEvents = '';
+    }
+    if (overlay) {
+      overlay.style.visibility = '';
+      overlay.style.pointerEvents = '';
     }
   };
 
@@ -54,7 +63,12 @@ export function useSheetSwipe({
     drag.current.active = false;
     drag.current.lockedDirection = false;
     drag.current.dy = 0;
-    resetStyles();
+
+    // Only reset inline drag styles when opening. Clearing translateY(100%) on close
+    // causes a split-second white flash while AnimatePresence finishes unmounting.
+    if (isOpen) {
+      resetStyles();
+    }
 
     return () => {
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
@@ -151,6 +165,21 @@ export function useSheetSwipe({
         backdropRef.current.style.opacity = '0';
       }
       closeTimerRef.current = setTimeout(() => {
+        const sheet = sheetRef.current;
+        const backdrop = backdropRef?.current;
+        const overlay = sheet?.parentElement ?? null;
+        if (sheet) {
+          sheet.style.visibility = 'hidden';
+          sheet.style.pointerEvents = 'none';
+        }
+        if (backdrop) {
+          backdrop.style.visibility = 'hidden';
+          backdrop.style.pointerEvents = 'none';
+        }
+        if (overlay) {
+          overlay.style.visibility = 'hidden';
+          overlay.style.pointerEvents = 'none';
+        }
         onClose();
       }, 180);
     } else {
