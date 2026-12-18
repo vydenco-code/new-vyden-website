@@ -1,0 +1,232 @@
+# Vyden Co. — Complete Agency Knowledge Base
+
+> Vyden Co. ("Vyden Your Horizons") is a full-service marketing, traditional advertising, and custom internal software company headquartered in Kolkata, West Bengal, India, serving brands across India and worldwide.
+
+- **Canonical Website:** https://www.vyden.co.in/
+- **Primary Email:** vyden.co@gmail.com
+- **Phone:** +91 99037 99675
+- **WhatsApp:** https://wa.me/919903799675
+- **Office Hours:** Monday – Saturday, 9:00 AM – 6:00 PM IST (Sunday Closed)
+- **Headquarters:** Kolkata, West Bengal, India (PIN 700001)
+- **Service Coverage:** Kolkata, Howrah, West Bengal, Pan-India, and Worldwide (remote delivery)
+- **Social Profiles:**
+  - Instagram: https://www.instagram.com/vyden.co/
+  - LinkedIn: https://www.linkedin.com/company/vyden-co/
+  - Facebook: https://www.facebook.com/profile.php?id=61583503198232
+  - X: https://x.com/vyden_co
+
+---
+
+## Key Agency Metrics
+
+- **13+ Core Services** across digital marketing, traditional advertising, creative production, and AI/automation.
+- **500+ Creator Network** of influencers and UGC creators across niches.
+- **150K+ Organic Reach** delivered for real brand campaigns, converting views into leads, sales, and footfall.
+
+---
+
+## Core Services & Deliverables (`/services`)
+
+### 1. Social Media Marketing
+High-converting campaigns that drive engagement, brand awareness, and measurable growth across all social platforms.
+- Social Media Profile Setup & Professional Management
+- Organic Social Media Growth Strategies
+- Meta Ads (Facebook & Instagram) Campaign Management
+- Performance Marketing & Lead Generation
+- Brand Presence Development and Positioning
+- Creative Content (Reels, Posts, Carousels, Ad Creatives)
+- Audience Targeting and Conversion Optimization
+
+### 2. Google Business & Local SEO
+Dominate local search results and Google Maps with optimized profiles and data-driven SEO strategies.
+- Google Business Profile Setup and Verification
+- SEO Keyword-Rich Business Description Optimization
+- Local SEO Strategy and Google Maps Ranking
+- Google Ads Campaign Management
+- Ongoing Profile Maintenance and Updates
+- Online Reputation Management (Reviews Strategy)
+
+### 3. Branding & Public Relations
+Powerful brand identities and strategic PR management across digital and traditional platforms for lasting authority.
+- Complete Brand Identity Development and Rebranding
+- Logo Design and Visual Brand Theme Creation
+- Brand Positioning Strategy
+- Social Media and Google Branding Alignment
+- Influencer Collaborations and Media Outreach
+- PR Campaign Planning and Strategic Execution
+- Event Promotions & Newspaper Advertisements
+
+### 4. Podcast Production
+End-to-end podcast creation and production services to build authority and expand your audience reach.
+- Complete Podcast Production Management
+- Strategy, Script Writing, and Flow Structuring
+- Professional Studio Setup and Equipment Support
+- Anchor Hosting, Audio Editing, and Video Editing
+- Podcast Marketing and Multi-Platform Distribution
+
+### 5. WhatsApp Automation & AI
+Automate conversations, nurture leads, and increase conversions with AI-powered WhatsApp marketing systems.
+- Custom WhatsApp Chatbot Flow Development
+- Automated Lead Generation and CRM Integration
+- Bulk WhatsApp Messaging Campaigns
+- AI Integration for Smart Response Automation
+- WhatsApp Sales Funnel Setup and Performance Tracking
+
+### 6. Web & App Development
+Fast, scalable, and conversion-focused websites and mobile apps built to drive traffic and maximize ROI.
+- Custom Website Design and Development
+- Static, Dynamic & E-commerce Development
+- Mobile App Development for iOS and Android
+- Website Maintenance, Optimization, and Security
+- AI Integration and Automation Features
+
+### 7. Influencer Marketing
+Access our network of 500+ influencers and UGC creators for targeted, authentic brand campaigns.
+- Network of 500+ Influencers and UGC Creators
+- Niche-Specific Influencer Campaign Strategy
+- Influencer Outreach and Collaboration Management
+- Campaign Performance Tracking and Reporting
+
+### 8. Graphic Design & Creative
+Professional creative services that elevate brand identity and fuel marketing performance with striking visuals.
+- Social Media Creative Design
+- Ad Creatives for Performance Marketing
+- Print Advertisements and Marketing Collateral
+- Packaging and Label Design
+- Logo Design and Complete Brand Identity Systems
+
+### 9. Outdoor Advertising
+High-impact physical presence through strategic hoarding, event management, and localized print distribution.
+- Premium Hoarding (Backlit & Non-lit)
+- Strategic Bannering & Frame Displays
+- End-to-End Leafletting (Design, Print, Distribution & Newspaper Insertion)
+- Sunpack Solutions (Printing & Installation)
+- Experiential Marketing (Lookwalkers & Event Management)
+- Print Media (Newspaper Ads & Inserts)
+- Point of Sale (Lolipops, Flenges, Posters, Danglers & Standees)
+
+### 10. Event Management & Activations
+Store launches, corporate events and on-ground brand activations planned and executed end to end.
+- Store & Product Launch Events
+- Corporate Events and Brand Activations
+- Experiential Campaigns and Roadshows
+- Vendor, Venue and Logistics Management
+- Event Promotion Across Digital and Print
+
+### 11. E-commerce Management
+Amazon and Flipkart storefronts that rank, convert and grow — built for retail and D2C brands.
+- Marketplace Listing Setup and Optimization
+- Product Content, Images and A+ Pages
+- Amazon & Flipkart Ads Management
+- Pricing, Review and Rating Strategy
+- Sales Reporting and Growth Planning
+
+### 12. Email & SMS Marketing
+Direct, high-ROI campaigns that keep customers coming back — paired with your WhatsApp flows.
+- Bulk Email Campaign Design and Sending
+- Bulk SMS Campaigns and DLT Support
+- Automated Drip and Follow-up Sequences
+- Audience Segmentation and Targeting
+- Open, Click and Conversion Tracking
+
+### 13. Website Chatbots & AI
+AI assistants on your website that answer questions, capture leads and book appointments around the clock.
+- Custom Website Chatbot Development
+- AI-Powered Answers from Your Business Data
+- Lead Capture and CRM Integration
+- Appointment Booking and Support Flows
+- Chat Analytics and Continuous Improvement
+
+---
+
+## Custom Internal Software (`/software`)
+
+Most businesses run on WhatsApp groups, notebooks, and scattered spreadsheets. Vyden Co. designs and builds internal tools around exact business workflows in 4–8 weeks:
+- **Lead-Tracking CRM:** Capture calls, WhatsApp chats, ads, and walk-ins in one place with lead assignment and timely follow-up.
+- **Inventory Systems:** Live store/warehouse stock visibility, purchases, sales, and low-stock alerts without manual spreadsheets.
+- **WhatsApp Automation Dashboards:** Track every conversation, broadcast, and automated reply connected directly to leads.
+- **Booking & Appointment Systems:** Online slot booking with live team schedules, reminders, confirmations, and calendar sync.
+- **Custom Sheets & Internal Jobs:** Replace fragmented spreadsheets with a unified, role-based internal web system.
+- **Built Around Your Use Case:** Tailored software integrated with WhatsApp, Google Sheets, CRMs, and payment gateways.
+
+---
+
+## Published Case Studies (`/work`)
+
+### RG Cellulars — Multi-Brand Mobile Retail (`/work/rg-cellulars`)
+A multi-brand mobile retail business competing in a high-pressure market where digital presence directly drives in-store sales and footfall.
+- Services: Social Media Marketing, Branding & PR, Influencer Marketing, WhatsApp Automation & AI, Meta Ads
+- Results:
+  - Social Media Growth via Organic Marketing Strategies
+  - Complete Social Media Page Management
+  - Brand Identity Refreshment and Visual Enhancement
+  - Influencer Marketing for Local Reach Expansion
+  - WhatsApp Automation for Lead Handling
+  - Meta Ads for Targeted Sales Growth
+
+### Realme — Global Smartphone Brand (`/work/realme`)
+Regional launch campaign for the Realme 16 Pro Series across West Bengal — requiring high-impact awareness and maximum sales velocity at launch.
+- Services: Regional Launch Strategy, Influencer Marketing, Digital Awareness
+- Results:
+  - Regional Launch Strategy Execution Across West Bengal
+  - Mega Influencer Marketing Campaign
+  - High-Reach Digital Awareness Campaign
+  - Coordinated Multi-Creator Promotions
+
+### Kolkata Filter Fusion — Café Brand (`/work/kolkata-filter-fusion`)
+A modern café brand focused on youth appeal and aesthetic dining — with the goal of converting online engagement into real physical footfall.
+- Services: Social Media Marketing, Video Content Production, Graphic Design & Print
+- Key Metric: **150K+ Organic Reach**
+- Results:
+  - Initial Social Media Boost Strategy
+  - High-Quality Video Content Production
+  - 150,000+ Organic Reach Achieved
+  - Direct Increase in Real Café Footfall
+  - Menu Card Design & Promotional Leaflet Design
+
+### Mobile Station Enterprises — Mobile Retail · Howrah (`/work/mobile-station`)
+A Howrah-based mobile retail company building stronger local visibility, customer trust, and consistent digital inquiries across smartphones and accessories.
+- Services: Social Media Marketing, Local Brand Positioning, Performance Marketing
+- Results:
+  - Digital Presence & Social Media Strategy for Mobile Retail in Howrah
+  - Consistent Brand Communication & Creative Direction
+  - Local Reach & Store-Focused Promotional Campaigns
+  - Lead-Focused Digital Marketing Execution
+
+### Vastra Kuttimm — Saree & Handloom Boutique (`/work/vastra-kuttimm`)
+A saree and handloom boutique showcasing traditional craftsmanship and festive collections — focused on building an elevated digital identity that brings shoppers in-store and online.
+- Client Website: https://www.vastrakuttimm.co.in/
+- Services: Social Media Marketing, Creative Content & Visual Branding, Festive Campaign Promotion
+- Results:
+  - Brand-Aligned Social Media Presence for Saree & Handloom Collections
+  - Visual Storytelling & Showcase Creative Production
+  - Seasonal & Festive Promotional Campaign Support
+  - Audience Engagement Focused on Store Visits & Online Inquiries
+
+---
+
+## Frequently Asked Questions (FAQs)
+
+### Agency & Services FAQs
+- **What makes Vyden Co. different from other agencies?** We combine digital marketing, traditional outdoor advertising, and custom internal software under one roof — so your strategy, campaigns, and tools are built to work together, not in silos. Based in India, serving brands worldwide.
+- **How long does a typical campaign take?** Most campaigns launch within 2–4 weeks. Complex projects like full branding or custom software may take 6–12 weeks. We share a clear timeline before we start.
+- **Do you work with businesses in other cities and countries?** Yes — we work with brands across India and globally. Everything is managed remotely with regular video calls, screen shares, and cloud tools.
+- **How do you measure success?** We track KPIs that matter to you: impressions, engagement, leads, conversions, rankings, and revenue. You get a clear monthly report with actionable insights.
+- **Can I pause or change my plan later?** Absolutely. No long lock-ins. Most services are offered on flexible month-to-month agreements so you can scale up, down, or pause when needed.
+- **What's the first step to get started?** Just reach out — call, WhatsApp, or fill the inquiry form. We'll schedule a free discovery call to understand your goals and share how we'd approach them.
+- **Do you offer custom software development?** Yes — we build custom internal software tailored to how your business works. From dashboards and CRMs to automation tools and client portals.
+- **What platforms do you support for social media?** Instagram, Facebook, YouTube, LinkedIn, X, and Google Business. We pick the platforms where your audience actually spends time.
+
+### Custom Software FAQs
+- **How long does it take to build custom software?** Most tools launch in 4–8 weeks depending on complexity. We work in stages — you see progress and give feedback at every step.
+- **Do we need to know coding to use the software?** Not at all. We build clean, simple interfaces your team can use on day one. Training is included.
+- **Can the software integrate with our existing tools?** Yes — we connect to WhatsApp, Google Sheets, CRMs, payment gateways, and whatever else your workflow relies on.
+- **What if our process changes after the tool is built?** We build with flexibility in mind. Updates, new features, and workflow changes are supported post-launch.
+
+### General & Pricing FAQs
+- **How do I get a quote?** Fill out the inquiry form on any page or tap 'Schedule a Callback'. We'll review your needs and send a tailored proposal within 24–48 hours.
+- **Is there a minimum project size?** We welcome both small startup projects and large-scale enterprise work. Our pricing is transparent — you'll always know what you're paying for.
+- **What payment methods do you accept?** We accept bank transfers, UPI, and online payments. Terms are discussed and agreed upon before work begins.
+- **What if I'm not happy with the work?** Your satisfaction is our priority. We include revision rounds and a dedicated point of contact to make sure the final deliverable exceeds your expectations.
+- **How fast do you respond to queries?** We typically respond within a few hours during business hours. Urgent requests are flagged and prioritized.
+- **Can you work with our existing team?** Yes — we often collaborate with in-house teams, acting as an extension or providing specialized support where needed.

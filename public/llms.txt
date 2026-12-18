@@ -1,0 +1,46 @@
+# Vyden Co.
+
+> Full-service marketing, traditional advertising, and custom internal software agency based in Kolkata, West Bengal, India — serving ambitious brands across India and worldwide.
+
+Vyden Co. combines digital marketing, outdoor and print advertising, creator collaborations, WhatsApp AI automation, and custom internal software under one roof so strategy, campaigns, and business tools work as one system.
+
+- **Website:** https://www.vyden.co.in/
+- **Location:** Kolkata, West Bengal, India (Serving India & Worldwide)
+- **Phone / WhatsApp:** +91 99037 99675 (https://wa.me/919903799675)
+- **Email:** vyden.co@gmail.com
+- **Hours:** Mon – Sat, 9:00 AM – 6:00 PM IST
+- **Full Documentation:** https://www.vyden.co.in/llms-full.txt
+
+## Core Pages
+
+- [Home](https://www.vyden.co.in/): Agency overview, proof metrics (13+ Core Services, 500+ Creator Network, 150K+ Organic Reach), Service Orbit, Growth Engine, and interactive Tailored Growth Plan builder.
+- [About Us](https://www.vyden.co.in/about): Agency story, 6-step Discover-to-Grow workflow, Human x AI philosophy, vision pillars, and operating principles.
+- [Services](https://www.vyden.co.in/services): All 13 core digital, creative, traditional, and automation services plus FAQs.
+- [Custom Internal Software](https://www.vyden.co.in/software): Custom CRMs, inventory trackers, WhatsApp automation dashboards, booking systems, and spreadsheet replacement tools.
+- [Our Work](https://www.vyden.co.in/work): Published client case studies across retail, D2C, cafés, and regional smartphone launches.
+- [Contact Us](https://www.vyden.co.in/contact): Direct callback scheduling, WhatsApp, email, Kolkata location, and inquiry form.
+
+## Featured Case Studies
+
+- [RG Cellulars](https://www.vyden.co.in/work/rg-cellulars): Multi-brand mobile retail — organic social growth, brand refresh, influencer marketing, WhatsApp automation, and Meta Ads driving in-store footfall.
+- [Realme](https://www.vyden.co.in/work/realme): Regional West Bengal launch campaign for the Realme 16 Pro Series across mega-creators and digital awareness.
+- [Kolkata Filter Fusion](https://www.vyden.co.in/work/kolkata-filter-fusion): Café brand — video content production, 150K+ organic reach, physical footfall growth, and print collateral.
+- [Mobile Station Enterprises](https://www.vyden.co.in/work/mobile-station): Howrah mobile retailer — local brand positioning, creative direction, and store-focused performance campaigns.
+- [Vastra Kuttimm](https://www.vyden.co.in/work/vastra-kuttimm): Saree & handloom boutique — social media branding, visual storytelling, and festive campaign support.
+
+## Core Services
+
+- Social Media Marketing (Meta Ads, Organic Growth, Reels, Content Strategy)
+- Google Business & Local SEO (Google Maps Ranking, Google Ads, Reputation Management)
+- Branding & Public Relations (Brand Identity, Rebranding, PR, Newspaper Ads)
+- Podcast Production (Audio/Video Production, Studio Support, Distribution)
+- WhatsApp Automation & AI (Smart Replies, Lead Flows, CRM Integration, Broadcasts)
+- Web & App Development (Custom Websites, E-commerce, iOS/Android Apps)
+- Influencer Marketing (500+ Creators & UGC Network)
+- Graphic Design & Creative (Ad Creatives, Packaging, Print Collateral)
+- Outdoor Advertising (Hoardings, Banners, Leafletting, Sunpack, POS Displays)
+- Event Management & Activations (Store Launches, Roadshows, Corporate Events)
+- E-commerce Management (Amazon & Flipkart Optimization, A+ Pages, Ads)
+- Email & SMS Marketing (Drip Sequences, DLT Bulk SMS, Segmentation)
+- Website Chatbots & AI (24/7 AI Lead Capture & Appointment Booking)
+- Custom Internal Software (Lead CRMs, Inventory Systems, Booking Portals)

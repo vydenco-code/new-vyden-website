@@ -1,0 +1,5 @@
+Contact: mailto:vyden.co@gmail.com
+Contact: https://www.vyden.co.in/contact
+Expires: 2027-12-18T18:30:00.000Z
+Preferred-Languages: en
+Canonical: https://www.vyden.co.in/.well-known/security.txt

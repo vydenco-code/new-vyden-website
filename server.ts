@@ -122,14 +122,14 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    // Assets (hashed filenames) — cache for a year
+    // Assets (hashed filenames) — cache for a year; static HTML resolves extensionless clean URLs
     app.use(express.static(distPath, {
       maxAge: "1y",
       immutable: true,
       index: false,
+      extensions: ["html"],
       setHeaders(res, filePath) {
-        // index.html must not be cached long — SPA entry
-        if (filePath.endsWith("index.html")) {
+        if (filePath.endsWith(".html")) {
           res.setHeader("Cache-Control", "no-cache");
         }
       },

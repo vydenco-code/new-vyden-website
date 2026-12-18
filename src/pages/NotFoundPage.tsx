@@ -2,7 +2,7 @@ import { Link } from '../router';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function NotFoundPage() {
-  usePageMeta('Page Not Found');
+  usePageMeta('Page Not Found', undefined, { robots: 'noindex, follow' });
 
   return (
     <section className="bg-navy-deep min-h-[80vh] flex flex-col items-center justify-center px-[5%] text-center pt-24">

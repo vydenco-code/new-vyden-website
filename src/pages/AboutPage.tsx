@@ -8,7 +8,30 @@ import PageHeader from '../components/PageHeader';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function AboutPage() {
-  usePageMeta('About Us', 'Learn about Vyden Co. — a team of young, passionate marketers and developers delivering measurable results for brands in Kolkata and globally.');
+  usePageMeta(
+    'About Us',
+    'Learn about Vyden Co. — a team of young, passionate marketers and developers delivering measurable results for brands in Kolkata and globally.',
+    {
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.vyden.co.in/' },
+              { '@type': 'ListItem', position: 2, name: 'About Us', item: 'https://www.vyden.co.in/about' },
+            ],
+          },
+          {
+            '@type': 'AboutPage',
+            name: 'About Vyden Co.',
+            url: 'https://www.vyden.co.in/about',
+            about: { '@id': 'https://www.vyden.co.in/#organization' },
+          },
+        ],
+      },
+    }
+  );
 
   return (
     <>

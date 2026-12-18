@@ -24,7 +24,38 @@ export default function WorkPage() {
   const stRef = useRef<ScrollTrigger | null>(null);
   const [navState, setNavState] = useState({ canPrev: false, canNext: true });
   const openInquiry = useInquiry();
-  usePageMeta('Our Work', 'Case studies from Vyden Co. — social media growth, influencer campaigns, brand identity and marketing that drives real footfall.');
+  usePageMeta(
+    'Our Work',
+    'Case studies from Vyden Co. — social media growth, influencer campaigns, brand identity and marketing that drives real footfall.',
+    {
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.vyden.co.in/' },
+              { '@type': 'ListItem', position: 2, name: 'Our Work', item: 'https://www.vyden.co.in/work' },
+            ],
+          },
+          {
+            '@type': 'CollectionPage',
+            name: 'Vyden Co. Case Studies',
+            url: 'https://www.vyden.co.in/work',
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: clients.map((c, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: c.title,
+                url: `https://www.vyden.co.in/work/${c.slug}`,
+              })),
+            },
+          },
+        ],
+      },
+    }
+  );
 
   // Floating logo preview chasing the cursor over card titles (desktop).
   const [preview, setPreview] = useState<Client | null>(null);

@@ -6,7 +6,32 @@ import PageHeader from '../components/PageHeader';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function ServicesPage() {
-  usePageMeta('Our Services', 'Digital marketing, traditional outdoor advertising, WhatsApp automation, web development, e-commerce management, and custom internal software.');
+  usePageMeta(
+    'Our Services',
+    'Digital marketing, traditional outdoor advertising, WhatsApp automation, web development, e-commerce management, and custom internal software.',
+    {
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.vyden.co.in/' },
+              { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.vyden.co.in/services' },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: serviceFAQs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ],
+      },
+    }
+  );
 
   return (
     <>

@@ -65,7 +65,40 @@ const process = [
 
 export default function SoftwarePage() {
   const openInquiry = useInquiry();
-  usePageMeta('Custom Internal Software', 'We design and build custom internal software for businesses — lead-tracking CRMs, inventory systems, WhatsApp dashboards, booking systems and more.');
+  usePageMeta(
+    'Custom Internal Software',
+    'We design and build custom internal software for businesses — lead-tracking CRMs, inventory systems, WhatsApp dashboards, booking systems and more.',
+    {
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.vyden.co.in/' },
+              { '@type': 'ListItem', position: 2, name: 'Custom Software', item: 'https://www.vyden.co.in/software' },
+            ],
+          },
+          {
+            '@type': 'Service',
+            name: 'Custom Internal Software Development',
+            serviceType: 'Custom Internal Software, Lead-Tracking CRM, Inventory Systems, WhatsApp Automation Dashboards',
+            provider: { '@id': 'https://www.vyden.co.in/#organization' },
+            areaServed: 'IN',
+            url: 'https://www.vyden.co.in/software',
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: softwareFAQs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ],
+      },
+    }
+  );
 
   return (
     <>

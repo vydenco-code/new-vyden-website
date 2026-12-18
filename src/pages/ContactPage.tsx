@@ -10,7 +10,38 @@ import { useCopy } from '../hooks/useCopy';
 
 export default function ContactPage() {
   const { copiedKey, copy } = useCopy();
-  usePageMeta('Contact Us', 'Call, WhatsApp or email Vyden Co. — a full-service marketing and software agency based in Kolkata, serving clients globally.');
+  usePageMeta(
+    'Contact Us',
+    'Call, WhatsApp or email Vyden Co. — a full-service marketing and software agency based in Kolkata, serving clients globally.',
+    {
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.vyden.co.in/' },
+              { '@type': 'ListItem', position: 2, name: 'Contact Us', item: 'https://www.vyden.co.in/contact' },
+            ],
+          },
+          {
+            '@type': 'ContactPage',
+            name: 'Contact Vyden Co.',
+            url: 'https://www.vyden.co.in/contact',
+            mainEntity: { '@id': 'https://www.vyden.co.in/#business' },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: generalFAQs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ],
+      },
+    }
+  );
 
   return (
     <>

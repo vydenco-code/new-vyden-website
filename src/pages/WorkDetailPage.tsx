@@ -21,7 +21,31 @@ export default function WorkDetailPage({ slug }: { slug: string }) {
   }, [slug]);
   usePageMeta(
     project ? `${project.title} — Case Study` : 'Case Study Not Found',
-    project?.description
+    project?.description,
+    project
+      ? {
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.vyden.co.in/' },
+                  { '@type': 'ListItem', position: 2, name: 'Our Work', item: 'https://www.vyden.co.in/work' },
+                  { '@type': 'ListItem', position: 3, name: project.title, item: `https://www.vyden.co.in/work/${project.slug}` },
+                ],
+              },
+              {
+                '@type': 'CreativeWork',
+                name: `${project.title} — ${project.tag}`,
+                description: project.description,
+                url: `https://www.vyden.co.in/work/${project.slug}`,
+                creator: { '@id': 'https://www.vyden.co.in/#organization' },
+              },
+            ],
+          },
+        }
+      : { robots: 'noindex, follow' }
   );
 
   if (!project) {
