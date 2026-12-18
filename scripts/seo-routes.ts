@@ -293,7 +293,7 @@ function applyRouteMeta(template: string, route: RouteSpec): string {
   html = html.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, () => `<meta property="og:description" content="${safeDesc}" />`);
   html = html.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, () => `<meta name="twitter:title" content="${safeTitle}" />`);
   html = html.replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, () => `<meta name="twitter:description" content="${safeDesc}" />`);
-  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, () => `<noscript>\n      ${route.noscriptHtml}\n    </noscript>`);
+  html = html.replace(/<!--seo-fallback-start-->[\s\S]*?<!--seo-fallback-end-->/, () => `<!--seo-fallback-start-->\n      ${route.noscriptHtml}\n    <!--seo-fallback-end-->`);
   html = html.replace('</head>', () => `  ${jsonLdScript}\n  </head>`);
   return html;
 }

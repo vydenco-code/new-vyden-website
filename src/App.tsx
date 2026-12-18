@@ -22,8 +22,8 @@ import CustomCursor from './components/CustomCursor';
 import LegalModal from './components/LegalModal';
 import InquiryModal from './components/InquiryModal';
 import ErrorBoundary from './components/ErrorBoundary';
+import HomePage from './pages/HomePage';
 
-const HomePage = lazy(() => import('./pages/HomePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const SoftwarePage = lazy(() => import('./pages/SoftwarePage'));

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { trackPageView } from '../lib/analytics';
 
 export const BASE_TITLE = 'Vyden Co.';
 export const SITE_ORIGIN = 'https://www.vyden.co.in';
@@ -19,6 +20,7 @@ export function usePageMeta(title: string, description?: string, options?: PageM
 
     const cleanPath = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '');
     const canonicalUrl = `${SITE_ORIGIN}${cleanPath}`;
+    trackPageView(cleanPath, fullTitle);
 
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);

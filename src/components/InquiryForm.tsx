@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Send, CheckCircle2, Loader2 } from 'lucide-react';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import { SITE } from '../data/site';
+import { trackLead } from '../lib/analytics';
 
 interface InquiryFormProps {
   defaultService?: string;
@@ -120,6 +121,7 @@ export default function InquiryForm({
       });
 
       if (response.ok) {
+        trackLead(formData.service);
         setStatus('success');
         setFormData({
           fullName: '',
