@@ -26,7 +26,7 @@
       ]
     },
     {
-      "source": "/(og-image\\.png|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|vyden-logo\\.svg|vyden-v-gold\\.svg|vyden-v-white\\.svg)",
+      "source": "/(og-image\\.png|240-px-logo\\.png|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|vyden-logo\\.svg|vyden-v-gold\\.svg|vyden-v-white\\.svg|mobile-station\\.svg|vastra-kuttimm\\.svg)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
       ]

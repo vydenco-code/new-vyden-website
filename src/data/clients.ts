@@ -94,7 +94,7 @@ export const clientsData: Client[] = [
   {
     slug: 'mobile-station',
     logo: 'Mobile Station',
-    logoUrl: '/clients/mobile-station/logo.png',
+    logoUrl: '/mobile-station.svg',
     tag: 'Mobile Retail · Howrah',
     title: 'Mobile Station Enterprises',
     description:
@@ -115,7 +115,7 @@ export const clientsData: Client[] = [
   {
     slug: 'vastra-kuttimm',
     logo: 'Vastra Kuttimm',
-    logoUrl: '/clients/vastra-kuttimm/logo.jpeg',
+    logoUrl: '/vastra-kuttimm.svg',
     tag: 'Saree & Handloom Boutique',
     title: 'Vastra Kuttimm',
     website: 'https://www.vastrakuttimm.co.in/',
